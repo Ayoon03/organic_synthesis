@@ -11,6 +11,12 @@ If step 2 finds something, the fix is to edit skill/solar-synthesis-report/SKILL
 and rerun with the next --revision.  Nothing here edits the report text: the
 assignment requires every sentence in the report to be Solar Pro 4's own.
 """
+
+import io as _io
+import sys as _sys
+if hasattr(_sys.stdout, "reconfigure"):
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 import argparse
 import json
 import os

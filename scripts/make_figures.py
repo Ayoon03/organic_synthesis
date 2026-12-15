@@ -4,6 +4,12 @@
 Every figure is drawn from the SMILES that actually appear in the evidence JSON,
 so a figure can never show a structure the models did not see.
 """
+
+import io as _io
+import sys as _sys
+if hasattr(_sys.stdout, "reconfigure"):
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 import argparse
 import hashlib
 import json

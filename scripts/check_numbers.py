@@ -15,6 +15,12 @@ Exit code 0 = clean, 1 = findings.  Findings are advisory for a human reader of
 the report; they are never auto-edited into the report, because the report text
 must stay exactly as Solar Pro 4 wrote it.
 """
+
+import io as _io
+import sys as _sys
+if hasattr(_sys.stdout, "reconfigure"):
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 import argparse
 import json
 import re

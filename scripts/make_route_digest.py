@@ -8,6 +8,12 @@ depth, its leaf precursors, their stock availability and the reaction templates
 used — and drops nothing else that a claim could rest on.  The raw files stay on
 disk and stay the authority.
 """
+
+import io as _io
+import sys as _sys
+if hasattr(_sys.stdout, "reconfigure"):
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 import argparse
 import json
 from pathlib import Path

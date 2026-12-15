@@ -8,6 +8,12 @@ has to be made by editing the skill prompt and regenerating, not here.
 Supported Markdown: ATX headings, paragraphs, bullet and numbered lists, pipe
 tables, fenced code, images, and inline **bold** / *italic* / `code`.
 """
+
+import io as _io
+import sys as _sys
+if hasattr(_sys.stdout, "reconfigure"):
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 import argparse
 import json
 import re

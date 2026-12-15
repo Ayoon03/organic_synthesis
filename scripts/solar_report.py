@@ -52,3 +52,10 @@ provenance={'author_model':model,'requested_model':payload['model'],'provider':'
  'usage':response.get('usage'),'evidence':[{'file':e['file'],'sha256':e['sha256']} for e in evidence]}
 out.with_suffix('.provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8')
 print('Solar Pro 4 report saved:',out)
+
+
+import io as _io
+import sys as _sys
+if hasattr(_sys.stdout, "reconfigure"):
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
