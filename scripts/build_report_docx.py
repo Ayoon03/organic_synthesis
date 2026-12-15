@@ -119,6 +119,11 @@ def build(md_path, out_path, figdir, title):
                     if trial.exists():
                         candidate = trial
                         break
+                else:
+                    # Figures in a subfolder, such as figures/cpk/x.png.
+                    found = next(Path(figdir).rglob(candidate.name), None)
+                    if found is not None:
+                        candidate = found.resolve()
             if candidate.exists():
                 p = doc.add_paragraph()
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER

@@ -12,49 +12,72 @@
 |---|---|
 | `skill/solar-synthesis-report/SKILL.md` | 제출 skill. Solar Pro 4가 읽고 보고서를 쓴다. |
 | `skill/solar-synthesis-report/references/runbook.md` | 모델 설치·실행·재현 안내 |
-| `scripts/` | 모델 실행기, 그림 생성, 수치 검증, docx 빌드, 보고서 파이프라인 |
+| `solar-synthesis-report-skill.zip` | 위 폴더를 그대로 묶은 제출용 ZIP. `scripts/make_skill_zip.py`가 만든다. |
+| `scripts/` | 모델 실행기, 추가 분석, 그림 생성, 수치 검증, docx 빌드, 보고서 파이프라인 |
 | `results/` | 각 모델의 실제 실행 결과 JSON |
+| `results/extra-analysis/` | 추가 분석 결과. 물성·온도 상태 판정, 3차원 접근성, MOPAC 입출력 |
 | `results/figures/` | 보고서에 들어가는 구조·반응식 그림과 manifest |
+| `results/figures/cpk/` | CPK 공간 채움 그림, manifest, Discovery Studio용 SDF |
 | `results/report/` | 생성된 보고서(Markdown, docx)와 provenance |
+| `docs/harness-comparison-plan.md` | 같은 skill을 다른 하네스에 넣었을 때의 차이를 비교하는 설계 |
 | `docs/START-HERE.ko.md` | 모델별 설치 위치와 검증 상태 |
 | `docs/SOURCES.md` | 원본 저장소·고정 커밋, 그리고 **커밋하지 않은 1 GB 가중치의 출처와 sha256** |
 | `docs/runtime-fixes.json` | 실행을 위해 원본 코드에 적용한 수정과 그 출처 |
 | `installation-status.json` | 모델별 커밋, 가중치 해시, 검증 결과 |
 | `source-manifests/`, `runtime-locks/` | 받은 소스 파일 목록과 설치된 패키지 버전 |
 
-모델 가중치, 재고 데이터베이스(`zinc_stock.hdf5` 663 MB), 가상환경, 저장소 체크아웃은 올리지 않았다. 합계 1 GB가 넘고, 재현에는 파일 자체보다 출처와 해시가 유용하다. `docs/SOURCES.md`를 참고한다. API 키는 어떤 파일에도 들어 있지 않다.
+올리지 않은 큰 파일은 아래 "커밋하지 않은 파일"에 받는 곳을 적어 두었다. API 키는 어떤 파일에도 들어 있지 않다.
 
 ## 사용한 예측 모델
 
-| 역할 | 모델 | 원본 저장소 | 이번 과제에서의 실행 상태 |
+| 역할 | 모델 | 원본 저장소 | 고정 커밋 | 이번 과제에서의 실행 상태 |
+|---|---|---|---|---|
+| 합성 경로 | AiZynthFinder 4.4.1 | https://github.com/MolecularAI/aizynthfinder | `21ff546d5f22` | 실제 탐색 실행 |
+| 합성 경로 | SynthEx (`submission`) | https://github.com/schwallergroup/synthex/tree/submission | `e4ff392ef0e9` | **미실행.** Gemini API 키가 없어 실제 계획 생성을 하지 못했다. 오프라인 replay는 모의 응답 재생이므로 예측 결과로 인용하지 않는다. |
+| 합성 조건 | ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | `d3422bf7681d` | 실제 추론 실행 (v1, v2 FP) |
+| 합성 조건 | Parrot (USPTO Condition enhance) | https://github.com/wangxr0526/Parrot | `0fb2325567e2` | 실제 추론 실행 |
+| 산출율 | rxn_yields | https://github.com/rxn4chemistry/rxn_yields | `d9e6b87ce1b8` | 실제 추론 실행 |
+| 반응 지문 + 수율 회귀기 | DRFP | https://github.com/reymond-group/drfp | `f3b713446a3c` | 실제 추론 실행 |
+
+커밋 전체 해시와 가중치 sha256, 검증 증거 파일은 `installation-status.json`에 있다. ASKCOS의 공식 제공 위치는 GitLab이다. QUARC는 별개 모델이며 같은 것으로 표기하지 않는다.
+
+추가 분석에 쓴 도구는 예측 모델이 아니라 계산·조회 도구이므로 따로 적는다.
+
+| 역할 | 도구 | 버전 | 출처 |
 |---|---|---|---|
-| 합성 경로 | AiZynthFinder 4.4.1 | https://github.com/MolecularAI/aizynthfinder | 실제 탐색 실행 |
-| 합성 경로 | SynthEx (`submission`) | https://github.com/schwallergroup/synthex/tree/submission | **미실행.** Gemini API 키가 없어 실제 계획 생성을 하지 못했다. 오프라인 replay는 모의 응답 재생이므로 예측 결과로 인용하지 않는다. |
-| 합성 조건 | ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | 실제 추론 실행 |
-| 합성 조건 | Parrot (USPTO Condition enhance) | https://github.com/wangxr0526/Parrot | 실제 추론 실행 |
-| 산출율 | rxn_yields | https://github.com/rxn4chemistry/rxn_yields | 실제 추론 실행 |
-| 반응 지문 + 수율 회귀기 | DRFP | https://github.com/reymond-group/drfp | 실제 추론 실행 |
+| 반쪽 경험적 양자 계산 | MOPAC | 23.2.6 | https://github.com/openmopac/mopac |
+| 물성 추정 | EPA EPI Suite, MPBPWIN 모듈 | v1.44 (4.11 배포판) | https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface |
+| 실측 물성 조회 | PubChem | — | https://pubchem.ncbi.nlm.nih.gov |
+| 3차원 구조·노출 면적 | RDKit | 2024.03.5 | https://github.com/rdkit/rdkit |
+| 3차원 구조 열람 | BIOVIA Discovery Studio Visualizer | 2025 | 상용 무료 배포판 |
 
-ASKCOS의 공식 제공 위치는 GitLab이다. QUARC는 별개 모델이며 같은 것으로 표기하지 않는다.
+## 재현 절차
 
-## skill 사용법
+처음부터 끝까지 다시 돌리는 순서다. 1~2단계는 모델 설치가 끝난 환경을 전제로 한다.
 
-1. 모델을 설치한다. `docs/START-HERE.ko.md`와 `install.ps1`을 따른다.
-2. 대상 물질의 모델을 실행해 `results/`에 근거 JSON을 만든다.
-3. 그림을 만든다.
+1. **모델을 설치한다.** `docs/START-HERE.ko.md`와 `install.ps1`을 따른다. 가중치와 재고 데이터베이스는 저장소에 없으므로 `docs/SOURCES.md`의 다운로드 주소와 sha256으로 받는다.
+2. **예측 모델을 돌려 근거 JSON을 만든다.** `run-model.ps1`이 모델별 전용 환경을 고른다. 결과는 `results/`에 쌓인다.
+3. **반응식 그림을 만든다.**
+
+   ```powershell
+   python scripts\make_figures.py --from-routes results\vortioxetine-routes.json --route-rank 1
+   ```
+
+4. **추가 분석을 돌린다.** 아래 "추가 분석" 절의 여섯 명령을 순서대로 실행한다. 보고서의 5장이 여기서 나온다.
+5. **보고서를 생성하고 검증하고 docx로 만든다.** `UPSTAGE_API_KEY`가 필요하다.
+
+   ```powershell
+   $env:UPSTAGE_API_KEY = "<발급받은 키>"
+   python scripts\run_report_pipeline.py --revision 1
+   ```
+
+   이 한 줄이 Solar Pro 4 호출, 수치 검증, docx 빌드를 차례로 한다. 키 없이 실행하면 전송 없이 요청 자료만 만든다.
+
+skill만 따로 쓰려면 `solar-synthesis-report-skill.zip`을 Solar Pro 4에 올리고 `results/`의 근거 JSON을 함께 준다. skill을 고쳤으면 ZIP을 다시 만든다.
 
 ```powershell
-python scripts\make_figures.py --from-routes results\vortioxetine-routes.json --route-rank 1
+python scripts\make_skill_zip.py
 ```
-
-4. 보고서를 생성하고 검증하고 docx로 만든다. `UPSTAGE_API_KEY`가 필요하다.
-
-```powershell
-$env:UPSTAGE_API_KEY = "<발급받은 키>"
-python scripts\run_report_pipeline.py --revision 1
-```
-
-이 한 줄이 Solar Pro 4 호출, 수치 검증, docx 빌드를 차례로 한다. 키 없이 실행하면 전송 없이 요청 자료만 만든다.
 
 ## 보고서 문장을 고치는 방법
 
@@ -98,11 +121,24 @@ MOPAC은 `synthesis-models/tools/mopac-23.2.6`에, EPI Suite 4.11은 `synthesis-
 
 `--write-sdf`가 만든 SDF는 Discovery Studio Visualizer에서 같은 구조를 열어 보기 위한 것이다. 보고서에 넣는 그림은 GUI 화면 캡처가 아니라 이 스크립트가 그린 `results/figures/cpk/`의 PNG이며, 그래야 저장소를 돌리는 것만으로 같은 그림이 다시 나온다.
 
-하네스별 결과물 비교는 `docs/harness-comparison-plan.md`에 설계를 두고, 채점은 `scripts/compare_harness_reports.py`가 한다. 보고서 생성이 선행되어야 하므로 `UPSTAGE_API_KEY`가 들어온 뒤에 실행한다.
+하네스별 결과물 비교는 `docs/harness-comparison-plan.md`에 설계를 두고, 채점은 `scripts/compare_harness_reports.py`가 한다. 보고서 생성이 선행되어야 하므로 보고서가 나온 뒤에 실행한다.
+
+## 커밋하지 않은 파일
+
+모델 가중치, 재고 데이터베이스(`zinc_stock.hdf5` 663 MB), 가상환경, 원본 저장소 체크아웃, MOPAC과 EPI Suite 프로그램 본체는 올리지 않았다. 합계 1 GB가 넘고, 재현에는 파일 자체보다 출처와 해시가 유용하다.
+
+| 받을 것 | 어디서 | 확인 |
+|---|---|---|
+| 모델 가중치, 재고 DB | `docs/SOURCES.md`의 다운로드 주소 | 같은 문서의 sha256 |
+| 원본 저장소 | 위 "사용한 예측 모델" 표의 고정 커밋 | `installation-status.json` |
+| MOPAC 23.2.6 | https://github.com/openmopac/mopac 릴리스 zip | 설치 프로그램 불필요 |
+| EPI Suite 4.11 | EPA 배포 페이지 | 데스크톱판은 GUI 전용 |
 
 ## 재현 정보
 
-- 환경: Windows 11, CPU
-- 모델별 커밋·가중치 해시: `installation-status.json`
+- 환경: Windows 11, CPU. ASKCOS는 WSL Ubuntu Docker.
+- 모델별 커밋·가중치 해시·검증 증거: `installation-status.json`
+- 원본 코드에 적용한 수정과 그 출처: `docs/runtime-fixes.json`
+- 설치된 패키지 버전: `runtime-locks/`
 - Solar 응답 모델 ID, 요청 해시, 토큰 사용량: `results/report/*.provenance.json`
 - API 키는 어떤 파일에도 저장하지 않는다. 환경변수로만 전달한다.

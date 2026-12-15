@@ -34,6 +34,8 @@ EVIDENCE = [
     "results/vortioxetine-routes-digest.json",
     "results/vortioxetine-context-v2-step1-CS.json",
     "results/vortioxetine-context-v2-step2-bromo.json",
+    "results/vortioxetine-context-step1-CS.json",
+    "results/vortioxetine-context-step2-bromo.json",
     "results/vortioxetine-context-step2-iodo.json",
     "results/vortioxetine-parrot-step1-CS.json",
     "results/vortioxetine-parrot-step2-bromo.json",
@@ -43,6 +45,13 @@ EVIDENCE = [
     "results/vortioxetine-yield-drfp-ordercheck.json",
     "results/vortioxetine-domain-scope.json",
     "results/figures/figures.manifest.json",
+    # 추가 분석. 보고서의 "구조와 물성으로 본 검토" 장이 이 파일들에서 나온다.
+    "results/extra-analysis/state-analysis.json",
+    "results/extra-analysis/steric-analysis.json",
+    "results/extra-analysis/mopac-pm6-charges.json",
+    "results/extra-analysis/substance-properties-pubchem.json",
+    "results/extra-analysis/substance-properties-episuite.json",
+    "results/figures/cpk/cpk.manifest.json",
 ]
 
 

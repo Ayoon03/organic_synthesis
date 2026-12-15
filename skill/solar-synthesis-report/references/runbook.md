@@ -24,6 +24,29 @@ Solar API 호출 전 준비:
 
 `--prepare-only`를 제거하면 환경변수 `UPSTAGE_API_KEY`를 사용해 공식 Upstage API를 호출한다. 이때 이 skill, 원시 결과, 요청 물질을 Solar Pro 4에 전달한다. 응답 모델 ID, 요청 해시와 usage는 보고서 옆의 provenance JSON에 기록한다. 다른 작성 모델로 자동 전환하지 않는다.
 
+## 추가 분석 실행
+
+예측 모델이 답하지 않는 두 가지, 곧 추천 온도에서의 물질 상태와 반응 자리 선택성을 따로 확인한다. 여섯 스크립트가 순서대로 돈다.
+
+```powershell
+python scripts\collect_substance_properties.py
+python scripts\episuite_properties.py
+python scripts\state_analysis.py
+python scripts\steric_analysis.py
+python scripts\mopac_charges.py --mopac "$env:USERPROFILE\synthesis-models\tools\mopac-23.2.6\mopac-23.2.6-win\bin\mopac.exe"
+python scripts\make_cpk_figures.py --write-sdf
+```
+
+앞의 둘은 인터넷이 필요하다. `collect_substance_properties.py`는 PubChem에서 실측 녹는점·끓는점을 받고, `episuite_properties.py`는 EPA가 운영하는 EPI Suite 서비스로 같은 물성을 추정한다. 둘 다 키가 필요 없다. `state_analysis.py`는 실측값을 먼저 쓰고 실측값이 없는 물질만 추정값으로 채우며, 추정값에는 추정기의 실제 오차를 함께 기록한다.
+
+MOPAC은 https://github.com/openmopac/mopac 의 릴리스 zip을 풀어 쓴다. 설치 프로그램이 필요 없다. MOPAC이 없으면 `mopac_charges.py`를 건너뛰고 보고서에 전하 분석을 미실행으로 적는다. 추정으로 메우지 않는다.
+
+EPI Suite 데스크톱판(4.11)은 GUI 전용이라 명령줄에서 부를 수 없다. 설치 프로그램이 관리자 권한을 요구하면 `msiexec /a <msi> /qn TARGETDIR=<폴더>`로 파일만 펼쳐 둘 수 있으나, 어느 쪽이든 스크립트는 웹 서비스를 쓴다.
+
+`make_cpk_figures.py --write-sdf`는 CPK 그림과 함께 같은 구조의 SDF를 내보낸다. SDF는 Discovery Studio Visualizer에서 열어 보기 위한 것이고, 보고서에 들어가는 그림은 스크립트가 그린 PNG다. 화면 캡처를 쓰지 않는 이유는 그래야 저장소를 돌리는 것만으로 같은 그림이 다시 나오기 때문이다.
+
+결과는 `results\extra-analysis\`와 `results\figures\cpk\`에 생기며, 보고서 생성 때 근거 목록에 포함된다.
+
 교수에게는 skill ZIP과 설치 안내를 제공한다. 대형 가중치를 skill ZIP에 넣는 대신 원본 다운로드 주소·고정 커밋·로컬 해시를 제공한다. 로컬 파일 경로는 교수의 PC에서 자동으로 공유되지 않는다.
 
 ## 보고서 생성 파이프라인

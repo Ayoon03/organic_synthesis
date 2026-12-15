@@ -30,13 +30,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTRA = ROOT / "results" / "extra-analysis"
-FIGURE_MANIFEST = ROOT / "results" / "figures" / "figures.manifest.json"
+FIGURE_MANIFESTS = [ROOT / "results" / "figures" / "figures.manifest.json",
+                    ROOT / "results" / "figures" / "cpk" / "cpk.manifest.json"]
 
 REQUIRED_CHAPTERS = [
     "물질 선택 배경",
     "합성 경로 예측",
     "합성 조건 예측",
     "산출율 예측",
+    "구조와 물성으로 본 검토",
     "합성 실험에 대한 결론",
     "AI 모델의 성능과 한계",
     "재현 정보",
@@ -61,15 +63,17 @@ def evidence_files():
 
 
 def figure_names():
-    if not FIGURE_MANIFEST.exists():
-        return []
-    data = json.loads(FIGURE_MANIFEST.read_text(encoding="utf-8"))
-    figures = data.get("figures", data if isinstance(data, list) else [])
+    """Every figure the skill tells the report to include, both manifests."""
     names = []
-    for fig in figures:
-        name = fig.get("file") or fig.get("filename") or fig.get("path")
-        if name:
-            names.append(Path(name).name)
+    for manifest in FIGURE_MANIFESTS:
+        if not manifest.exists():
+            continue
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        figures = data.get("figures", data if isinstance(data, list) else [])
+        for fig in figures:
+            name = fig.get("file") or fig.get("filename") or fig.get("path")
+            if name:
+                names.append(Path(name).name)
     return names
 
 

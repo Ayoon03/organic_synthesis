@@ -160,7 +160,10 @@ def main():
     for m in re.finditer(r"!\[[^\]]*\]\(([^)]+)\)", text):
         ref = m.group(1).strip()
         name = Path(ref).name
-        if not (figdir / name).exists():
+        # Figures live in results/figures and in subfolders of it, such as
+        # figures/cpk for the space-filling models.  Match on the file name so a
+        # report that writes figures/cpk/x.png is checked against the real file.
+        if not (figdir / name).exists() and not any(figdir.rglob(name)):
             findings.append({
                 "severity": "error",
                 "kind": "missing_figure",
