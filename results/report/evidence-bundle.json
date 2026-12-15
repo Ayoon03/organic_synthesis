@@ -1,6 +1,6 @@
 {
  "what_this_is": "보티옥세틴 보고서를 쓰기 위한 실행 근거 전부를 한 파일로 묶은 것이다. 여기 있는 수치만 보고서에 쓴다. 여기 없는 수치는 쓰지 않는다.",
- "built_on": "2026-12-15",
+ "built_on": "2026-12-16",
  "generator": "scripts/make_evidence_bundle.py",
  "target": {
   "name_ko": "보티옥세틴 (vortioxetine)",

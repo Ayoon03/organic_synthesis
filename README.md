@@ -22,7 +22,8 @@
 | `docs/SOLAR-CONSOLE.ko.md` | **API 키 없이 Solar 콘솔에서 손으로 보고서를 만드는 절차** |
 | `docs/harness-comparison-plan.md` | 같은 skill을 다른 하네스에 넣었을 때의 차이를 비교하는 설계 |
 | `docs/START-HERE.ko.md` | 모델별 설치 위치와 검증 상태 |
-| `docs/SOURCES.md` | 원본 저장소·고정 커밋, 그리고 **커밋하지 않은 1 GB 가중치의 출처와 sha256** |
+| `docs/MODEL-LOG.md` | **보고서에 들어가는 모든 수치의 출처.** 모델별 실행 결과와 답한 비율, 조건 모델이 갈린 지점, 수율과 적용 범위, 경로 제외 기준을 한 문서에 모았다 |
+| `docs/SOURCES.md` | 원본 저장소·고정 커밋, **없으면 무엇이 안 되는지**, 그리고 커밋하지 않은 1 GB 가중치의 출처와 sha256 |
 | `docs/runtime-fixes.json` | 실행을 위해 원본 코드에 적용한 수정과 그 출처 |
 | `installation-status.json` | 모델별 커밋, 가중치 해시, 검증 결과 |
 | `source-manifests/`, `runtime-locks/` | 받은 소스 파일 목록과 설치된 패키지 버전 |
@@ -101,6 +102,8 @@ python scripts\run_report_pipeline.py --revision 2
 `scripts/build_report_docx.py`는 Markdown을 docx 서식으로 옮기기만 하고 문장을 바꾸지 않는다. `scripts/check_numbers.py`도 지적만 하고 고치지 않는다.
 
 ## 수치 검증
+
+보고서에 적힌 수치가 어디서 왔는지는 **[docs/MODEL-LOG.md](docs/MODEL-LOG.md)** 한 문서에 모아 두었다. 사람이 읽고 확인하는 통로는 이 문서고, 자동 대조는 아래 스크립트가 한다.
 
 `scripts/check_numbers.py`는 보고서에 적힌 모든 백분율·온도 값을 근거 JSON과 대조한다. 보고서가 쓴 자릿수 그대로 비교하므로 근거에 없는 수치는 통과하지 못한다. 또한 입력 순서 오류로 폐기된 예측값이 다시 등장하면 실패시키고, 보고서가 참조한 그림 파일이 실제로 있는지 확인한다.
 
