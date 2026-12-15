@@ -6,3 +6,12 @@ envs/
 repos/
 wheelhouse/
 *.zip
+
+# 대용량 산출물 (docs/SOURCES.md에 출처와 sha256 기록)
+*.onnx
+*.hdf5
+*.h5
+*.bin
+*.pkl
+*.pickle
+public-data/

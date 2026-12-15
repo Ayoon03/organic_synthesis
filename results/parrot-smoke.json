@@ -1,0 +1,129 @@
+{
+  "model": "Parrot USPTO Condition enhance",
+  "repository": "https://github.com/wangxr0526/Parrot",
+  "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+  "conditions": [
+    {
+      "catalyst1": "O=S(=O)(O)O",
+      "solvent1": "O",
+      "solvent2": "",
+      "reagent1": "",
+      "reagent2": "",
+      "score": -2.0705718994140625
+    },
+    {
+      "catalyst1": "O=S(=O)(O)O",
+      "solvent1": "",
+      "solvent2": "",
+      "reagent1": "",
+      "reagent2": "",
+      "score": -2.1301398277282715
+    },
+    {
+      "catalyst1": "",
+      "solvent1": "O",
+      "solvent2": "",
+      "reagent1": "O=S(=O)(O)O",
+      "reagent2": "",
+      "score": -2.6146650314331055
+    },
+    {
+      "catalyst1": "",
+      "solvent1": "O",
+      "solvent2": "",
+      "reagent1": "Cl",
+      "reagent2": "[Na+].[OH-]",
+      "score": -2.966758966445923
+    },
+    {
+      "catalyst1": "O=S(=O)(O)O",
+      "solvent1": "CC(=O)OC(C)=O",
+      "solvent2": "",
+      "reagent1": "",
+      "reagent2": "",
+      "score": -3.1410953998565674
+    },
+    {
+      "catalyst1": "",
+      "solvent1": "c1ccncc1",
+      "solvent2": "",
+      "reagent1": "",
+      "reagent2": "",
+      "score": -3.3356921672821045
+    },
+    {
+      "catalyst1": "",
+      "solvent1": "O",
+      "solvent2": "",
+      "reagent1": "[Na+].[OH-]",
+      "reagent2": "",
+      "score": -3.3910675048828125
+    },
+    {
+      "catalyst1": "",
+      "solvent1": "[Na+]",
+      "solvent2": "[OH-]",
+      "reagent1": "",
+      "reagent2": "",
+      "score": -4.1594977378845215
+    },
+    {
+      "catalyst1": "",
+      "solvent1": "[Na+]",
+      "solvent2": "[OH-]",
+      "reagent1": "Cl",
+      "reagent2": "",
+      "score": -4.555253028869629
+    },
+    {
+      "catalyst1": "O=S(=O)(O)O",
+      "solvent1": "CC(=O)OC(C)=O",
+      "solvent2": "",
+      "reagent1": "O",
+      "reagent2": "",
+      "score": -4.6819939613342285
+    },
+    {
+      "catalyst1": "O=S(=O)(O)O",
+      "solvent1": "",
+      "solvent2": "",
+      "reagent1": "[Na+].[OH-]",
+      "reagent2": "",
+      "score": -4.685361862182617
+    },
+    {
+      "catalyst1": "O=S(=O)(O)O",
+      "solvent1": "",
+      "solvent2": "",
+      "reagent1": "O",
+      "reagent2": "",
+      "score": -4.888936519622803
+    },
+    {
+      "catalyst1": "O=S(=O)(O)O",
+      "solvent1": "O",
+      "solvent2": "",
+      "reagent1": "[Na+].[OH-]",
+      "reagent2": "",
+      "score": -4.950631618499756
+    },
+    {
+      "catalyst1": "O=S(=O)(O)O",
+      "solvent1": "O",
+      "solvent2": "",
+      "reagent1": "Cl",
+      "reagent2": "[Na+].[OH-]",
+      "score": -4.958554267883301
+    },
+    {
+      "catalyst1": "",
+      "solvent1": "c1ccncc1",
+      "solvent2": "",
+      "reagent1": "Cl",
+      "reagent2": "",
+      "score": -4.98969841003418
+    }
+  ],
+  "temperature_c": null,
+  "note": "This USPTO checkpoint predicts condition categories, not temperature. Scores are not measured yields."
+}

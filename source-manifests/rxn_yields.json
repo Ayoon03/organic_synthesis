@@ -1,0 +1,291 @@
+{
+  "repository": "https://github.com/rxn4chemistry/rxn_yields",
+  "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+  "checkout": "inference subset; not a complete Git checkout",
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf9238fc8e7140515699db202504f0c0764f1acc",
+      "size": 1625,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/bf9238fc8e7140515699db202504f0c0764f1acc"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38fbde548847377b547aeb7e695dedc2e928f5a2",
+      "size": 2348,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/38fbde548847377b547aeb7e695dedc2e928f5a2"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f70e7c222a089e503fc5e61e8fb27f6d7e6bb4b",
+      "size": 1078,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/9f70e7c222a089e503fc5e61e8fb27f6d7e6bb4b"
+    },
+    {
+      "path": "MANIFEST.in",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c0e7ced193cb35aee60cbadc3e022a1da0fd8cc",
+      "size": 111,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/5c0e7ced193cb35aee60cbadc3e022a1da0fd8cc"
+    },
+    {
+      "path": "Makefile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1889655d1ead04c5073220c4357d26e4aff3a4a3",
+      "size": 383,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/1889655d1ead04c5073220c4357d26e4aff3a4a3"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88bab0a7d33762526c4489ff61c5c48c0e123659",
+      "size": 13562,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/88bab0a7d33762526c4489ff61c5c48c0e123659"
+    },
+    {
+      "path": "data/Buchwald-Hartwig/Dreher_and_Doyle_input_data.xlsx",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "36487d7ed4f9d5c0d24d3684d7a219a75be5e64f",
+      "size": 2134762,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/36487d7ed4f9d5c0d24d3684d7a219a75be5e64f"
+    },
+    {
+      "path": "rxn_yields/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f102a9cadfa89ce554b3b26d2b90bfba2e05273c",
+      "size": 22,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/f102a9cadfa89ce554b3b26d2b90bfba2e05273c"
+    },
+    {
+      "path": "rxn_yields/_nbdev.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a790975811af9e142efbf5a0667f6732a13b7815",
+      "size": 786,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/a790975811af9e142efbf5a0667f6732a13b7815"
+    },
+    {
+      "path": "rxn_yields/augmentation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aead97541378952c3c416e8713058843431f945",
+      "size": 4898,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/9aead97541378952c3c416e8713058843431f945"
+    },
+    {
+      "path": "rxn_yields/core.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3ba8f966710db344f7558fd852e963fe919853d",
+      "size": 242,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/a3ba8f966710db344f7558fd852e963fe919853d"
+    },
+    {
+      "path": "rxn_yields/data.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "145cd0fb1cf980de0494f60f51857962fadbb050",
+      "size": 2121,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/145cd0fb1cf980de0494f60f51857962fadbb050"
+    },
+    {
+      "path": "settings.ini",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e3a238daaa72f640ea8864118426a90f42222b2",
+      "size": 2357,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/6e3a238daaa72f640ea8864118426a90f42222b2"
+    },
+    {
+      "path": "setup.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "697569884c1ef487ad872a4613871899e16204f6",
+      "size": 1978,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/697569884c1ef487ad872a4613871899e16204f6"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bddc7cee99e056b3e3ce9c1938df22905414eda",
+      "size": 547,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/5bddc7cee99e056b3e3ce9c1938df22905414eda"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/eval_results.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a01a04cb33f9be3f4affa9c5d99a8b9a5d7b18ba",
+      "size": 56,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/a01a04cb33f9be3f4affa9c5d99a8b9a5d7b18ba"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/model_args.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8026aef5cc01126957fde8c406acb2c01472bb3d",
+      "size": 1704,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/8026aef5cc01126957fde8c406acb2c01472bb3d"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/pytorch_model.bin",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b04f021750c5c4c16fd6634c88a929a283c2ec3c",
+      "size": 26749031,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/b04f021750c5c4c16fd6634c88a929a283c2ec3c"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/scheduler.pt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74517905b6988075221c67f8a77570ae564d8ce1",
+      "size": 326,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/74517905b6988075221c67f8a77570ae564d8ce1"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/special_tokens_map.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5",
+      "size": 112,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/tokenizer_config.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c24c1ba238514cd80bc8f5b0f93b6280c02b68a",
+      "size": 44,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/5c24c1ba238514cd80bc8f5b0f93b6280c02b68a"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/training_args.bin",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da9eea4df965d21ceddad318378221cb1efa0daa",
+      "size": 1918,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/da9eea4df965d21ceddad318378221cb1efa0daa"
+    },
+    {
+      "path": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2/vocab.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aef4e92087b2a4ea91420f38ba938e7ead9f4dbd",
+      "size": 3525,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/aef4e92087b2a4ea91420f38ba938e7ead9f4dbd"
+    },
+    {
+      "path": "training_scripts/example_wandb_hyperparam_sweep.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac4d9a1d3f8d4d58520aa0d6436d6ed93a810317",
+      "size": 2553,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/ac4d9a1d3f8d4d58520aa0d6436d6ed93a810317"
+    },
+    {
+      "path": "training_scripts/launch_buchwald_hartwig_training.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30b7e069e728ad719c321233a3e32c532accd807",
+      "size": 5073,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/30b7e069e728ad719c321233a3e32c532accd807"
+    },
+    {
+      "path": "training_scripts/launch_suzuki_miyaura_training.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87d7df039b38511cdddba20af7a43325261adbc1",
+      "size": 4800,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/87d7df039b38511cdddba20af7a43325261adbc1"
+    },
+    {
+      "path": "training_scripts/launch_uspto_training.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a91cb3e5bfaa24ee702fd6101d79bf40856abef5",
+      "size": 4557,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/a91cb3e5bfaa24ee702fd6101d79bf40856abef5"
+    },
+    {
+      "path": "training_scripts/repro_neurips_buchwald_hartwig_experiments.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77f29d7a1107475c220a20907ab7ff54d002c168",
+      "size": 12666,
+      "url": "https://api.github.com/repos/rxn4chemistry/rxn_yields/git/blobs/77f29d7a1107475c220a20907ab7ff54d002c168"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/config.json",
+      "type": "blob",
+      "size": 547,
+      "sha": "65b33add75204575ae38456719825f70d02fb975"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/eval_results.txt",
+      "type": "blob",
+      "size": 83,
+      "sha": "a99c3cd3edf7bd372d46e78e11dccf85c41e81fb"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/model_args.json",
+      "type": "blob",
+      "size": 1713,
+      "sha": "5a9619e0c9ca858e912562a1383f01974786062c"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/pytorch_model.bin",
+      "type": "blob",
+      "size": 26749031,
+      "sha": "b6249a1b13d435392ef46a3cb20d8543f9d42073"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/scheduler.pt",
+      "type": "blob",
+      "size": 326,
+      "sha": "5724310f1da4d1eee41cf3cdc55a20c4256a800b"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/special_tokens_map.json",
+      "type": "blob",
+      "size": 112,
+      "sha": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/tokenizer_config.json",
+      "type": "blob",
+      "size": 44,
+      "sha": "5c24c1ba238514cd80bc8f5b0f93b6280c02b68a"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/training_args.bin",
+      "type": "blob",
+      "size": 1926,
+      "sha": "8d9789b3fa0b35ebfa9431cb47fafd09ab1dd6bd"
+    },
+    {
+      "path": "trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15/vocab.txt",
+      "type": "blob",
+      "size": 3525,
+      "sha": "aef4e92087b2a4ea91420f38ba938e7ead9f4dbd"
+    },
+    {
+      "path": "data/Suzuki-Miyaura/random_splits/random_split_0.tsv",
+      "type": "blob",
+      "size": 1269870,
+      "sha": "c430e4f2127fb519215006491cf7138d39763dc7"
+    }
+  ]
+}

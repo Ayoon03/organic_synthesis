@@ -1,0 +1,9 @@
+{
+  "model": "DRFP + upstream Buchwald-Hartwig XGBoost",
+  "repository": "https://github.com/reymond-group/drfp",
+  "reaction_smiles": "Brc1ccccc1.Nc1ccccc1>>c1ccc(Nc2ccccc2)cc1",
+  "yield_percent_raw": 58.39100646972656,
+  "fingerprint_bits": 2048,
+  "domain": "Buchwald-Hartwig HTE dataset; other reaction classes are outside the demonstrated training domain",
+  "interpretation": "Prediction only. Input should include all reagents and catalysts. Values are not clipped or measured yields."
+}

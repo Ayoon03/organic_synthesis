@@ -1,0 +1,855 @@
+{
+  "repository": "https://github.com/wangxr0526/Parrot",
+  "commit": "0fb2325567e21011589641544e32427c8244e2a9",
+  "checkout": "inference subset; not a complete Git checkout",
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a95fe3c0a1e0ffdf01b1f759a7775f7749641c99",
+      "size": 1345,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/a95fe3c0a1e0ffdf01b1f759a7775f7749641c99"
+    },
+    {
+      "path": ".gitpod.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d442938613df4446a66ee2cb9cdc3e36912d29c5",
+      "size": 761,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/d442938613df4446a66ee2cb9cdc3e36912d29c5"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffcf86b9e0cc5f1afe960cb3bb988619aa6ac5b3",
+      "size": 1069,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/ffcf86b9e0cc5f1afe960cb3bb988619aa6ac5b3"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21786e2655d28607c64f6ee7549c0146697ea915",
+      "size": 9310,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/21786e2655d28607c64f6ee7549c0146697ea915"
+    },
+    {
+      "path": "configs/.keep",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c693f138c8109c954f7924104ea8e7fccde96d47",
+      "size": 4,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/c693f138c8109c954f7924104ea8e7fccde96d47"
+    },
+    {
+      "path": "configs/config_for_ood_test_supercls.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f267ff26461a16491c9df08d5c80906bce7bd06",
+      "size": 1017,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/0f267ff26461a16491c9df08d5c80906bce7bd06"
+    },
+    {
+      "path": "configs/config_for_ood_test_supercls_uspto_condition.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c590b85a9232f933de0a5c6da0257ad390e6bfa",
+      "size": 1019,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/3c590b85a9232f933de0a5c6da0257ad390e6bfa"
+    },
+    {
+      "path": "configs/config_inference_use_reaxys.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "857143e3e16496797dfb6ea2a5c34f32a8833b42",
+      "size": 1005,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/857143e3e16496797dfb6ea2a5c34f32a8833b42"
+    },
+    {
+      "path": "configs/config_inference_use_uspto.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d388b17c94dca09cc76b077f9c0490176beba9c",
+      "size": 916,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/4d388b17c94dca09cc76b077f9c0490176beba9c"
+    },
+    {
+      "path": "configs/config_reaxys_totalsyn_condition.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07afcc9e7cfc1286f7fee9cf561dc298ff72bb84",
+      "size": 983,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/07afcc9e7cfc1286f7fee9cf561dc298ff72bb84"
+    },
+    {
+      "path": "configs/config_reaxys_totalsyn_condition_loss_constant.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee1223966de0d21dff2c5fa90e6eb181b4d71ab7",
+      "size": 1082,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/ee1223966de0d21dff2c5fa90e6eb181b4d71ab7"
+    },
+    {
+      "path": "configs/config_transfer_to_uspto_suzuki_condition.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e866780606e3b084c83e2f216076afbd9263fe23",
+      "size": 1177,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/e866780606e3b084c83e2f216076afbd9263fe23"
+    },
+    {
+      "path": "configs/config_transfer_to_uspto_suzuki_condition_auto_by_hyperopt.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31f55934d6ba765ab894b1a9cc702b21f92c6a91",
+      "size": 1235,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/31f55934d6ba765ab894b1a9cc702b21f92c6a91"
+    },
+    {
+      "path": "configs/config_uspto_condition.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e63740c44fed9263d5d72465b39a6afce05fd98c",
+      "size": 1109,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/e63740c44fed9263d5d72465b39a6afce05fd98c"
+    },
+    {
+      "path": "configs/config_uspto_condition_aug_n5_lr_low.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4db8fa15cf01975ed55a16e26a7c4ad9932cb47",
+      "size": 1152,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/b4db8fa15cf01975ed55a16e26a7c4ad9932cb47"
+    },
+    {
+      "path": "configs/config_uspto_condition_rcm_pretrain.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa0ebe7950baf7cfaea979177f09a2155990cd10",
+      "size": 1169,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/fa0ebe7950baf7cfaea979177f09a2155990cd10"
+    },
+    {
+      "path": "configs/hyperopt/hyperopt_in_transfer_to_uspto_suzuki.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aeed16316734aaf1404df5ad6c76f88d5b36e236",
+      "size": 45,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/aeed16316734aaf1404df5ad6c76f88d5b36e236"
+    },
+    {
+      "path": "configs/hyperopt/hyperopt_in_transfer_to_uspto_suzuki_1.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "383172ba19d20e7ed5b7f58f751e9a70a2116541",
+      "size": 45,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/383172ba19d20e7ed5b7f58f751e9a70a2116541"
+    },
+    {
+      "path": "configs/pretrain_mlm_config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bab25637d658344afc83611f19b471e61866b374",
+      "size": 831,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/bab25637d658344afc83611f19b471e61866b374"
+    },
+    {
+      "path": "configs/pretrain_rcm_config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00735687abd834bb6e271821611d4462a74308f0",
+      "size": 841,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/00735687abd834bb6e271821611d4462a74308f0"
+    },
+    {
+      "path": "dataset/source_dataset/Reaxys_total_syn_condition_final/Reaxys_total_syn_condition_alldata_idx.pkl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "761aa386fefb937e987c587457c7b9471f89af2c",
+      "size": 56256,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/761aa386fefb937e987c587457c7b9471f89af2c"
+    },
+    {
+      "path": "dataset/source_dataset/Reaxys_total_syn_condition_final/Reaxys_total_syn_condition_condition_labels.pkl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d388e5d54651f6833305a3353156aa45cbfeee2",
+      "size": 4711629,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/0d388e5d54651f6833305a3353156aa45cbfeee2"
+    },
+    {
+      "path": "envs.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fbba7067429c8eed3c343f049a7e68412d4a38c",
+      "size": 7711,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/5fbba7067429c8eed3c343f049a7e68412d4a38c"
+    },
+    {
+      "path": "envs_cpu.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f596ee6e5292b7c670ad5bfcb5ad2a07d0ed744",
+      "size": 6354,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/7f596ee6e5292b7c670ad5bfcb5ad2a07d0ed744"
+    },
+    {
+      "path": "inference.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "162261d7361e23fca878aca0bbb507d51349576b",
+      "size": 3950,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/162261d7361e23fca878aca0bbb507d51349576b"
+    },
+    {
+      "path": "models/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "models/model_layer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d324e687169e5223a77fc42047ba92f73e61c0ad",
+      "size": 18856,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/d324e687169e5223a77fc42047ba92f73e61c0ad"
+    },
+    {
+      "path": "models/parrot_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d725a1f59a97f37d9c2c017cfe72c9e5ae17f5c4",
+      "size": 99981,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/d725a1f59a97f37d9c2c017cfe72c9e5ae17f5c4"
+    },
+    {
+      "path": "models/pretrain_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9472ee964d71440014cfbdf7f140e570a6123e08",
+      "size": 60932,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/9472ee964d71440014cfbdf7f140e570a6123e08"
+    },
+    {
+      "path": "models/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f925631192762a3fde192be4e03788dc7ced08c4",
+      "size": 48181,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/f925631192762a3fde192be4e03788dc7ced08c4"
+    },
+    {
+      "path": "preprocess_script/download_data.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f427581d10461e0ba30f5ff0460290a72a9e8b5b",
+      "size": 1510,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/f427581d10461e0ba30f5ff0460290a72a9e8b5b"
+    },
+    {
+      "path": "preprocess_script/pistachio_rxnclass2name.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81698dd33ef22284e54aaf9de650d210c39a0f5c",
+      "size": 43444,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/81698dd33ef22284e54aaf9de650d210c39a0f5c"
+    },
+    {
+      "path": "preprocess_script/pretrain_data_script/extract_general_template.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9b45d27fd484fea17e7002b0672177fa3682bbc",
+      "size": 2644,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/b9b45d27fd484fea17e7002b0672177fa3682bbc"
+    },
+    {
+      "path": "preprocess_script/pretrain_data_script/get_pretrain_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2969d728ed894be79b642d7b6c4e96722790c1cb",
+      "size": 886,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/2969d728ed894be79b642d7b6c4e96722790c1cb"
+    },
+    {
+      "path": "preprocess_script/pretrain_data_script/get_pretrain_dataset_with_rxn_center.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "148f78c88f59a19c2ae055eadd97b9ea346133b4",
+      "size": 6495,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/148f78c88f59a19c2ae055eadd97b9ea346133b4"
+    },
+    {
+      "path": "preprocess_script/reagent_Ionic_compound.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ef7c20801a6647a9e14649dcc78f378707bf71d",
+      "size": 1852,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/5ef7c20801a6647a9e14649dcc78f378707bf71d"
+    },
+    {
+      "path": "preprocess_script/reagent_unknown.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30627fbbb595113b5c8cb333ee0164dddb1ad810",
+      "size": 353,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/30627fbbb595113b5c8cb333ee0164dddb1ad810"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/1.0.get_reaxys_total_syn_condition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1c9cde38ae2d3d24019dbc6225ab77c0b0a3794",
+      "size": 11918,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/a1c9cde38ae2d3d24019dbc6225ab77c0b0a3794"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/1.1.data_balance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d4f36efe4fbe47f06d9f49ce02cffbffdcb7d26",
+      "size": 4862,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/2d4f36efe4fbe47f06d9f49ce02cffbffdcb7d26"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/2.0.convert_context_tokens.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42fa79447cf95bf7ff587c3df3a2aa66040a2549",
+      "size": 2633,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/42fa79447cf95bf7ff587c3df3a2aa66040a2549"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/calculate_dataset_similarity.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e53a408d435f2be58ea5aba99af4a76ea1ad875f",
+      "size": 10082,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/e53a408d435f2be58ea5aba99af4a76ea1ad875f"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/convert_condition_name_to_smiles.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97411446ed6021a4fccff83fe5e7146dd06aa370",
+      "size": 1492,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/97411446ed6021a4fccff83fe5e7146dd06aa370"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/convert_condition_name_to_smiles_.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff03819545bad1e09476559f9d6bf856672cf0a7",
+      "size": 2005,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/ff03819545bad1e09476559f9d6bf856672cf0a7"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/figure/Similarity_difference.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40c2091dbe2331f8cca26600b0e275b7500eddac",
+      "size": 100926,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/40c2091dbe2331f8cca26600b0e275b7500eddac"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/figure/Similarity_difference_1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c1053d4ce97c2d1b21104994d30aaa6d46f89a1",
+      "size": 99400,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/4c1053d4ce97c2d1b21104994d30aaa6d46f89a1"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/figure/Similarity_difference_2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "460f8f04d19186e2699959113cacc48a309c36c0",
+      "size": 99895,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/460f8f04d19186e2699959113cacc48a309c36c0"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/get_condition_name_from_reaxys_export.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca6553fb8498b367ba72098d2bb5c01c8f89e07c",
+      "size": 1954,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/ca6553fb8498b367ba72098d2bb5c01c8f89e07c"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7befbb18e3620c5fe4467f280fc349f53cf74c06",
+      "size": 133912,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/7befbb18e3620c5fe4467f280fc349f53cf74c06"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_0.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e920ba133cbdd6fd3c07b3c0d18608e199f8578f",
+      "size": 33479,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/e920ba133cbdd6fd3c07b3c0d18608e199f8578f"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_1.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29c2f2a6d61477cf22008c22ea9eeec9fa3c9661",
+      "size": 34003,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/29c2f2a6d61477cf22008c22ea9eeec9fa3c9661"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_10.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e5cad9ff3f7bbf5a912e0ab0e87f4307bbd378f",
+      "size": 33682,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/1e5cad9ff3f7bbf5a912e0ab0e87f4307bbd378f"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_11.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9ba3d4ad4c637161e6ba9a9457129f119a80714",
+      "size": 33909,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/e9ba3d4ad4c637161e6ba9a9457129f119a80714"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_12.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a9c629288387cc63eb6a133666e31e33f496c36",
+      "size": 33534,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/8a9c629288387cc63eb6a133666e31e33f496c36"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_13.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12fca3de057eb4e16ecc1f99d1a54bd45a856aad",
+      "size": 33899,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/12fca3de057eb4e16ecc1f99d1a54bd45a856aad"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_14.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b837c6e4b20a79b23dd8f135d52efb50d64c229",
+      "size": 33961,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/6b837c6e4b20a79b23dd8f135d52efb50d64c229"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_15.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89938819ddf1109dd79df94aed3a8d746fa0635f",
+      "size": 33627,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/89938819ddf1109dd79df94aed3a8d746fa0635f"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_16.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e082e595b0ac2fd823be59932ec3936d5b4f273",
+      "size": 33965,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/5e082e595b0ac2fd823be59932ec3936d5b4f273"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_17.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "416535c1f0e2d6d87195533eebd9008fa2998c22",
+      "size": 20673,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/416535c1f0e2d6d87195533eebd9008fa2998c22"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_2.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "820f9e94fe2fe0a02d8ab7a9c8f7086ee7829f3f",
+      "size": 33643,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/820f9e94fe2fe0a02d8ab7a9c8f7086ee7829f3f"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_3.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d664c4c7c7d00cc61321f0cde6035a7d286eafd1",
+      "size": 33931,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/d664c4c7c7d00cc61321f0cde6035a7d286eafd1"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_4.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2c3a09da620ffaefbad2bb5bf154101d8ddbbf6",
+      "size": 33897,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/f2c3a09da620ffaefbad2bb5bf154101d8ddbbf6"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_5.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba72b54f3f5a8ea734dda10517bbf9cbb7b05f62",
+      "size": 33744,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/ba72b54f3f5a8ea734dda10517bbf9cbb7b05f62"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_6.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42df8db53120cea52068d23abeb9816ea1b36f92",
+      "size": 33546,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/42df8db53120cea52068d23abeb9816ea1b36f92"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_7.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6f7578d699e06229b0ce43d1e9f31a5a1a2d265",
+      "size": 33587,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/a6f7578d699e06229b0ce43d1e9f31a5a1a2d265"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_8.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a76f863295878d192210d4a1c47f8d76d49edba",
+      "size": 33769,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/4a76f863295878d192210d4a1c47f8d76d49edba"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/qurey_file/qurey_reaxys_with_doi_9.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2d14609290b03729ef78c1794029881a2f62b84",
+      "size": 33931,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/b2d14609290b03729ef78c1794029881a2f62b84"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/reaxys_totalsyn_condition.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "304b534a31314fe31d6c3f76d2d6be7f798544ac",
+      "size": 1237,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/304b534a31314fe31d6c3f76d2d6be7f798544ac"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/sample_reaxys_data_for_ood.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33e615071f1e8156dbaacf8cd4b81c7ef52f0fb4",
+      "size": 13300,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/33e615071f1e8156dbaacf8cd4b81c7ef52f0fb4"
+    },
+    {
+      "path": "preprocess_script/reaxys_script/split_test_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41a50a5de52c0ad922b54df0c7a455f4b9c4f245",
+      "size": 3181,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/41a50a5de52c0ad922b54df0c7a455f4b9c4f245"
+    },
+    {
+      "path": "preprocess_script/uspto_script/1.get_condition_from_uspto.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "567626eed3b8c5cd6cb8c7409adce6e818d0f8a8",
+      "size": 7221,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/567626eed3b8c5cd6cb8c7409adce6e818d0f8a8"
+    },
+    {
+      "path": "preprocess_script/uspto_script/2.0.clean_up_rxn_condition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "997afa300b6d06ed15d94c6d6e969a2fcdc8269e",
+      "size": 6995,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/997afa300b6d06ed15d94c6d6e969a2fcdc8269e"
+    },
+    {
+      "path": "preprocess_script/uspto_script/2.0.clean_up_rxn_condition.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e6f1e1549d30df0016fe0f63014cd15a87eaee3",
+      "size": 495,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/4e6f1e1549d30df0016fe0f63014cd15a87eaee3"
+    },
+    {
+      "path": "preprocess_script/uspto_script/2.1.merge_clean_up_rxn_conditon.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6042af6ebd6ae3320a55d9e4c9aa9873e0edd8e",
+      "size": 2920,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/a6042af6ebd6ae3320a55d9e4c9aa9873e0edd8e"
+    },
+    {
+      "path": "preprocess_script/uspto_script/3.0.split_condition_and_slect.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a49fa43a8691d550230c0d2c440183fc69b37e9",
+      "size": 9981,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/8a49fa43a8691d550230c0d2c440183fc69b37e9"
+    },
+    {
+      "path": "preprocess_script/uspto_script/4.0.split_train_val_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec6c504ad30f26f085a533a994198e130a5aef61",
+      "size": 2840,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/ec6c504ad30f26f085a533a994198e130a5aef61"
+    },
+    {
+      "path": "preprocess_script/uspto_script/5.0.convert_context_tokens.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b32fb1acbdffbcb69848915531551d62a60234a1",
+      "size": 2810,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/b32fb1acbdffbcb69848915531551d62a60234a1"
+    },
+    {
+      "path": "preprocess_script/uspto_script/check_uspto_condition_dataset.ipynb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "462301e33684c9f9f2403db2655c9e784176d51f",
+      "size": 145284,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/462301e33684c9f9f2403db2655c9e784176d51f"
+    },
+    {
+      "path": "preprocess_script/uspto_script/condition_classfication.ipynb",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f6836277a52150612bc6a728f581fbc04188c19",
+      "size": 32866,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/8f6836277a52150612bc6a728f581fbc04188c19"
+    },
+    {
+      "path": "preprocess_script/uspto_script/extract_nosmiles.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45d3ca99c0b2ce3df442b1279973928e6ac5c465",
+      "size": 2121,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/45d3ca99c0b2ce3df442b1279973928e6ac5c465"
+    },
+    {
+      "path": "preprocess_script/uspto_script/extract_std_template.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ac77e7271810d3f03e4a6039700e46a833ecd1f",
+      "size": 2587,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/7ac77e7271810d3f03e4a6039700e46a833ecd1f"
+    },
+    {
+      "path": "preprocess_script/uspto_script/get_aug_condition_data.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78db2a17c26febffc4aa9d7a07eecc153dadac3f",
+      "size": 2426,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/78db2a17c26febffc4aa9d7a07eecc153dadac3f"
+    },
+    {
+      "path": "preprocess_script/uspto_script/get_dataset_for_condition.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8525cac576f0b0ee32879db21811771fd6a597cc",
+      "size": 3096,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/8525cac576f0b0ee32879db21811771fd6a597cc"
+    },
+    {
+      "path": "preprocess_script/uspto_script/get_dummy_model_results.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc7377a26f8c8ac40fc66c8738982617cd6387e0",
+      "size": 3944,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/cc7377a26f8c8ac40fc66c8738982617cd6387e0"
+    },
+    {
+      "path": "preprocess_script/uspto_script/get_fragment_from_rxn_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f3548f4edd37bc0d2ebfaac44173019ae9ac0bb",
+      "size": 3589,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/4f3548f4edd37bc0d2ebfaac44173019ae9ac0bb"
+    },
+    {
+      "path": "preprocess_script/uspto_script/merge_comp.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa5f58cf62910024785e2fa8c146d0015e662b1a",
+      "size": 1304,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/aa5f58cf62910024785e2fa8c146d0015e662b1a"
+    },
+    {
+      "path": "preprocess_script/uspto_script/uspto_condition.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4037ce12646424a6b642b2c9ed8b815f5c01b2c8",
+      "size": 1118,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/4037ce12646424a6b642b2c9ed8b815f5c01b2c8"
+    },
+    {
+      "path": "preprocess_script/uspto_script/utils.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c75c0b7ab3553bf14bd5864a025149a5631cd64c",
+      "size": 6710,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/c75c0b7ab3553bf14bd5864a025149a5631cd64c"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/1.0.convert_fomate2bert_condition_and_split_dataset.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5c6892bf278e389657acbe28f0fd26de0263e84",
+      "size": 4304,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/b5c6892bf278e389657acbe28f0fd26de0263e84"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/2.0.convert_context_tokens.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1574a9a5cf7461f9c1ccecd50eb6a4a64adb8dd",
+      "size": 2663,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/a1574a9a5cf7461f9c1ccecd50eb6a4a64adb8dd"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6374cb4deda2c2b97bbf2c1bc90add92269d8ac6",
+      "size": 1876,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/6374cb4deda2c2b97bbf2c1bc90add92269d8ac6"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/basescanon.smi",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39cbe95664c2098b68772d24982c6ab88540decf",
+      "size": 2191,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/39cbe95664c2098b68772d24982c6ab88540decf"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/convert_dataset_formate_to_relgat.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2434cfaa28b877d7eb2101911aa262a149484b64",
+      "size": 4534,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/2434cfaa28b877d7eb2101911aa262a149484b64"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/liganscanon.smi",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84d311088ccd46fc39791f02281563e68cf38111",
+      "size": 4797,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/84d311088ccd46fc39791f02281563e68cf38111"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/makeReactionFromParsed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8abd5281e9becceb7471a0542e14fa5d1bd08acc",
+      "size": 22706,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/8abd5281e9becceb7471a0542e14fa5d1bd08acc"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/parseUSPTOdata.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89ba17b912d2723a3c31fc493b3486dd58f225bd",
+      "size": 33295,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/89ba17b912d2723a3c31fc493b3486dd58f225bd"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/remove_uspto_condition_suzuki_and_preprocess.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c2d3f62ac4d2a5aa9beee117c6b352a153ad318",
+      "size": 4730,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/9c2d3f62ac4d2a5aa9beee117c6b352a153ad318"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/solventscanon.smi",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f03941fa679dd00114c4e3d9327a68750196e483",
+      "size": 1533,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/f03941fa679dd00114c4e3d9327a68750196e483"
+    },
+    {
+      "path": "preprocess_script/uspto_suzuki_script/uspto_exclude_list.smi",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6da9527641f0ffeb235cc399fa8b7ce78cb77f5",
+      "size": 4794,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/d6da9527641f0ffeb235cc399fa8b7ce78cb77f5"
+    },
+    {
+      "path": "pretrain_mlm.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "348765dc82623398b9f9432409cf9a8650d661a6",
+      "size": 1758,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/348765dc82623398b9f9432409cf9a8650d661a6"
+    },
+    {
+      "path": "pretrain_rcm.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d752942bd9aad12c7ecc0dc4b80ce2eaaebfd6ff",
+      "size": 2388,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/d752942bd9aad12c7ecc0dc4b80ce2eaaebfd6ff"
+    },
+    {
+      "path": "test_files/.keep",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c693f138c8109c954f7924104ea8e7fccde96d47",
+      "size": 4,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/c693f138c8109c954f7924104ea8e7fccde96d47"
+    },
+    {
+      "path": "test_files/input_demo.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f1afcdaafb5d876b054a4c2373d98e12f0bdef1",
+      "size": 399,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/1f1afcdaafb5d876b054a4c2373d98e12f0bdef1"
+    },
+    {
+      "path": "test_files/predicted_conditions.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90836bc152f4fd56a328f2bbc26c1e1f3b2c4188",
+      "size": 4292,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/90836bc152f4fd56a328f2bbc26c1e1f3b2c4188"
+    },
+    {
+      "path": "test_parrot_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da751cf2e2468637e87c37a676e4bf957e8d8ac6",
+      "size": 4676,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/da751cf2e2468637e87c37a676e4bf957e8d8ac6"
+    },
+    {
+      "path": "test_parrot_ood.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfa4518711b01a612b7d51e38c2d0f6c68274c91",
+      "size": 4546,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/dfa4518711b01a612b7d51e38c2d0f6c68274c91"
+    },
+    {
+      "path": "train_parrot_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e39924b2069f90d312fd702ce874795c99058e94",
+      "size": 2704,
+      "url": "https://api.github.com/repos/wangxr0526/Parrot/git/blobs/e39924b2069f90d312fd702ce874795c99058e94"
+    }
+  ]
+}

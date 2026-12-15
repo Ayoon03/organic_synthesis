@@ -1,0 +1,16 @@
+{
+  "model": "rxn_yields Suzuki-Miyaura random_split_0 epoch15",
+  "repository": "https://github.com/rxn4chemistry/rxn_yields",
+  "reaction_smiles": "CC#N.CC(=O)O~CC(=O)O~[Pd].CCCCP(C12CC3CC(CC(C3)C1)C2)C12CC3CC(CC(C3)C1)C2.CCc1cccc(CC)c1.Cc1ccc2c(cnn2C2CCCCO2)c1B1OC(C)(C)C(C)(C)O1.Clc1ccc2ncccc2c1.O.O=C([O-])O.[Na+]>>Cc1ccc2c(cnn2C2CCCCO2)c1-c1ccc2ncccc2c1",
+  "yield_percent_raw": 13.75058354675382,
+  "yield_fraction_raw": 0.1375058354675382,
+  "standardized_prediction": -0.9427299499511719,
+  "normalization": {
+    "mean": 0.4032783619627893,
+    "sample_std": 0.2819179835211734,
+    "training_rows": 4032,
+    "training_label_unit": "fraction (0-1)"
+  },
+  "domain": "Suzuki-Miyaura HTE dataset; other reaction classes are outside the demonstrated training domain",
+  "interpretation": "Prediction only, not an experimental yield. Unclipped output; include catalysts/reagents in input."
+}

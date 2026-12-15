@@ -17,7 +17,12 @@
 | `results/figures/` | 보고서에 들어가는 구조·반응식 그림과 manifest |
 | `results/report/` | 생성된 보고서(Markdown, docx)와 provenance |
 | `docs/START-HERE.ko.md` | 모델별 설치 위치와 검증 상태 |
+| `docs/SOURCES.md` | 원본 저장소·고정 커밋, 그리고 **커밋하지 않은 1 GB 가중치의 출처와 sha256** |
+| `docs/runtime-fixes.json` | 실행을 위해 원본 코드에 적용한 수정과 그 출처 |
 | `installation-status.json` | 모델별 커밋, 가중치 해시, 검증 결과 |
+| `source-manifests/`, `runtime-locks/` | 받은 소스 파일 목록과 설치된 패키지 버전 |
+
+모델 가중치, 재고 데이터베이스(`zinc_stock.hdf5` 663 MB), 가상환경, 저장소 체크아웃은 올리지 않았다. 합계 1 GB가 넘고, 재현에는 파일 자체보다 출처와 해시가 유용하다. `docs/SOURCES.md`를 참고한다. API 키는 어떤 파일에도 들어 있지 않다.
 
 ## 사용한 예측 모델
 

@@ -1,0 +1,8 @@
+{
+  "package": "drfp==0.3.6",
+  "patched_file": "drfp/fingerprint.py",
+  "source_commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+  "source_url": "https://github.com/reymond-group/drfp/blob/f3b713446a3c869d56d1f40ae4884e5ade796c83/src/drfp/fingerprint.py",
+  "purpose": "Upstream explicit signed-int32 wrapping fixes OverflowError on Windows; 2048-bit folding is preserved.",
+  "sha256": "bdef66856b48205a881dc28946ac07d8a85be6a214d9f68c5520b2db57e9d9a9"
+}

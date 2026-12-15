@@ -1,0 +1,271 @@
+{
+  "repository": "https://github.com/reymond-group/drfp",
+  "commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+  "checkout": "inference subset; not a complete Git checkout",
+  "files": [
+    {
+      "path": ".coveragerc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f40857661596c7c529c66632963d01ac08d7833a",
+      "size": 566,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/f40857661596c7c529c66632963d01ac08d7833a"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60ce061eac803390cd522b2254950eda722490f0",
+      "size": 586,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/60ce061eac803390cd522b2254950eda722490f0"
+    },
+    {
+      "path": ".pre-commit-config.yaml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5c6a4516cc3143f4c3c9642eb556961801ac23",
+      "size": 353,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/bb5c6a4516cc3143f4c3c9642eb556961801ac23"
+    },
+    {
+      "path": ".readthedocs.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1133df02d18e0d7b37d5959fddcf854ff6cfd1d9",
+      "size": 461,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/1133df02d18e0d7b37d5959fddcf854ff6cfd1d9"
+    },
+    {
+      "path": "LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "491dd9105db2a8308b6f6c1d0618da87c7915014",
+      "size": 1080,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/491dd9105db2a8308b6f6c1d0618da87c7915014"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5214c77e9d41617a706289d3c1885a558403381a",
+      "size": 7897,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/5214c77e9d41617a706289d3c1885a558403381a"
+    },
+    {
+      "path": "data/Dreher_and_Doyle_input_data.xlsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36487d7ed4f9d5c0d24d3684d7a219a75be5e64f",
+      "size": 2134762,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/36487d7ed4f9d5c0d24d3684d7a219a75be5e64f"
+    },
+    {
+      "path": "models/buchwald-hartwig-xgb-model.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2f0e9d5a2d1483aa5f73a6fbbb64afc2a353a8f",
+      "size": 43895861,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/e2f0e9d5a2d1483aa5f73a6fbbb64afc2a353a8f"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6971c17ad7fd6747efe6e45e0f1062318219ddf",
+      "size": 1708,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/d6971c17ad7fd6747efe6e45e0f1062318219ddf"
+    },
+    {
+      "path": "scripts/encoding/encode_az_reactions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff5cd9ddf5bf23ce8a68f47490af1d579b2de3d3",
+      "size": 2492,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/ff5cd9ddf5bf23ce8a68f47490af1d579b2de3d3"
+    },
+    {
+      "path": "scripts/encoding/encode_buchwald_hartwig_reactions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "980ffbbb56f090f79ed08caeee6a509cc699553b",
+      "size": 3044,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/980ffbbb56f090f79ed08caeee6a509cc699553b"
+    },
+    {
+      "path": "scripts/encoding/encode_preprocessed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "053ab05ceeaadba1507c293828477c306a6ff8eb",
+      "size": 2796,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/053ab05ceeaadba1507c293828477c306a6ff8eb"
+    },
+    {
+      "path": "scripts/encoding/encode_suzuki_miyaura_reactions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ff845d37baf50e86c424b4cd709a6d6a43adcef",
+      "size": 1356,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/1ff845d37baf50e86c424b4cd709a6d6a43adcef"
+    },
+    {
+      "path": "scripts/training/drfp-schneider-cm.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fc3ed2cf5aa0698cdf1530bd2348e90706e5af4",
+      "size": 581360,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/9fc3ed2cf5aa0698cdf1530bd2348e90706e5af4"
+    },
+    {
+      "path": "scripts/training/drfp-schneider-cm.pickle",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c0d2fbabf06c394821f92471c0011b6a708db7",
+      "size": 234367,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/d3c0d2fbabf06c394821f92471c0011b6a708db7"
+    },
+    {
+      "path": "scripts/training/knn_rxn_classification.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f41b3afeefddfdc64b28b8749629425fc40b4461",
+      "size": 2768,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/f41b3afeefddfdc64b28b8749629425fc40b4461"
+    },
+    {
+      "path": "scripts/training/mlp_rxn_classification.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2130cc34e18b1ac983b0bc23b2bf3aa030652c5",
+      "size": 2555,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/a2130cc34e18b1ac983b0bc23b2bf3aa030652c5"
+    },
+    {
+      "path": "scripts/training/mlp_rxn_classification_schneider.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d7e31af7aae6e9cc9d2f868e287ff6ac021ba59",
+      "size": 3060,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/8d7e31af7aae6e9cc9d2f868e287ff6ac021ba59"
+    },
+    {
+      "path": "scripts/training/save_bh_yield_pred_model.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d74b63d119d1989f4597805d41ffb0c8e43ab01d",
+      "size": 1737,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/d74b63d119d1989f4597805d41ffb0c8e43ab01d"
+    },
+    {
+      "path": "scripts/training/uspto_above_above.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c66dde95dfa571d3a80b6ee6ebf194b2cd4ac3d",
+      "size": 1639470,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/9c66dde95dfa571d3a80b6ee6ebf194b2cd4ac3d"
+    },
+    {
+      "path": "scripts/training/uspto_below_below.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f396caa027ba66f4f5ad4d10209ad8f5e0b11096",
+      "size": 2514810,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/f396caa027ba66f4f5ad4d10209ad8f5e0b11096"
+    },
+    {
+      "path": "scripts/training/yield_prediction.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eef4c6da5502bc55f377ce57f8d4f60f1496914a",
+      "size": 5642,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/eef4c6da5502bc55f377ce57f8d4f60f1496914a"
+    },
+    {
+      "path": "scripts/training/yield_prediction_az.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6943c823c7ac1c46c7b8ea0dea8bdeb5c1ab4386",
+      "size": 2452,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/6943c823c7ac1c46c7b8ea0dea8bdeb5c1ab4386"
+    },
+    {
+      "path": "scripts/training/yield_prediction_az_mlp.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ae05f3d96a23002716b1f6fc67e6fdc89e17a3e",
+      "size": 3793,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/4ae05f3d96a23002716b1f6fc67e6fdc89e17a3e"
+    },
+    {
+      "path": "scripts/training/yield_prediction_az_rf.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ee69b3b2f146262589dc8f9c0751dd1a31a27e1",
+      "size": 1895,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/6ee69b3b2f146262589dc8f9c0751dd1a31a27e1"
+    },
+    {
+      "path": "scripts/training/yield_prediction_uspto.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "671b7769affe46d3fdd891c544d964b76762b8fe",
+      "size": 3332,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/671b7769affe46d3fdd891c544d964b76762b8fe"
+    },
+    {
+      "path": "scripts/visualisation/create_schneider_tmap.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7569d1fe2eed016b87c154f8bf150147370730cd",
+      "size": 2009,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/7569d1fe2eed016b87c154f8bf150147370730cd"
+    },
+    {
+      "path": "src/drfp/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "496b47c075c3914e7d9c48497271793592b136e0",
+      "size": 614,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/496b47c075c3914e7d9c48497271793592b136e0"
+    },
+    {
+      "path": "src/drfp/cli.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5a55138262a8bb4cb5cfdb842eda5b3c87bed03",
+      "size": 2942,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/c5a55138262a8bb4cb5cfdb842eda5b3c87bed03"
+    },
+    {
+      "path": "src/drfp/fingerprint.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f4bf8e20dd000498874f67b1b0021bdabb3d02d",
+      "size": 13716,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/0f4bf8e20dd000498874f67b1b0021bdabb3d02d"
+    },
+    {
+      "path": "tests/conftest.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c39ccb611818d19589dc51d12e618ba426fb1486",
+      "size": 252,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/c39ccb611818d19589dc51d12e618ba426fb1486"
+    },
+    {
+      "path": "tests/test_fingerprint.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2eed824fa36b50d1cccf429b0e55933421df7c19",
+      "size": 5335,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/2eed824fa36b50d1cccf429b0e55933421df7c19"
+    },
+    {
+      "path": "tox.ini",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d915d7e09a645c9804afeb4ea5540aeb261404fa",
+      "size": 1590,
+      "url": "https://api.github.com/repos/reymond-group/drfp/git/blobs/d915d7e09a645c9804afeb4ea5540aeb261404fa"
+    }
+  ]
+}
