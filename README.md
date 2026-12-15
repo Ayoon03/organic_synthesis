@@ -81,14 +81,20 @@ python scripts\run_report_pipeline.py --revision 2
 | 질문 | 방법 | 결과 파일 |
 |---|---|---|
 | 추천한 온도에서 용매와 반응물은 실제로 액체인가 | PubChem 실측 녹는점·끓는점과 대조 (EPI Suite 추정값은 실측값이 없는 물질에만 보충) | `state-analysis.md`, `state-analysis.json` |
-| 1단계는 왜 아이오도 쪽이, 2단계는 왜 질소 하나만 반응하는가 | 최적화한 3차원 구조에서 원자별 노출 면적과 매몰 부피 측정 | `steric-analysis.md`, `steric-analysis.json` |
+| 1단계는 왜 아이오도 쪽이, 2단계는 왜 질소 하나만 반응하는가 | 최적화한 3차원 구조에서 원자별 노출 면적과 매몰 부피 측정 (입체), MOPAC PM6 전하 계산 (전자) | `steric-analysis.md`, `mopac-pm6-charges.md` |
 
 ```powershell
 python scripts\collect_substance_properties.py   # PubChem 실측 물성 수집
+python scripts\episuite_properties.py            # EPI Suite(MPBPWIN) 추정 물성
 python scripts\state_analysis.py                 # 추천 온도 대조
 python scripts\steric_analysis.py                # 3차원 접근성 측정
+python scripts\mopac_charges.py --mopac <mopac.exe>   # PM6 전하 계산
 python scripts\make_cpk_figures.py --write-sdf   # CPK 그림과 SDF
 ```
+
+실측값과 추정값은 섞지 않는다. 녹는점·끓는점은 PubChem 실측값을 먼저 쓰고, 실측값이 없는 중간체와 보티옥세틴만 EPI Suite 추정값으로 채우며, 그 자리에는 추정값임을 함께 적는다. 실측값이 있는 9개 물질에 같은 추정기를 돌려 오차를 재 두었다. 녹는점 중앙 절대오차는 55 °C이고, 물에서는 끓는점이 340 °C 빗나간다. 즉 이 추정기는 이 물질군에서 순위 비교에만 쓸 수 있다.
+
+MOPAC은 `synthesis-models/tools/mopac-23.2.6`에, EPI Suite 4.11은 `synthesis-models/tools/episuite-411`에 두었다. EPI Suite 데스크톱판은 GUI 전용이라 스크립트로 부를 수 없어, 계산은 EPA가 운영하는 같은 EPI Suite 서비스(`https://episuite.dev/api`)로 돌렸다. MOPAC 입력(`.mop`)과 출력(`.out`)은 `results/extra-analysis/mopac/`에 그대로 두었다.
 
 `--write-sdf`가 만든 SDF는 Discovery Studio Visualizer에서 같은 구조를 열어 보기 위한 것이다. 보고서에 넣는 그림은 GUI 화면 캡처가 아니라 이 스크립트가 그린 `results/figures/cpk/`의 PNG이며, 그래야 저장소를 돌리는 것만으로 같은 그림이 다시 나온다.
 

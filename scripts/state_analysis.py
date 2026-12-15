@@ -123,10 +123,19 @@ def load_properties():
             "pubchem_cid": sub.get("pubchem_cid"),
             "mp": summarise(sub.get("melting_point")),
             "bp": summarise(sub.get("boiling_point")),
-            "source": "PubChem 측정값",
         }
+        props[sub["key"]]["mp_source"] = "측정" if props[sub["key"]]["mp"] else None
+        props[sub["key"]]["bp_source"] = "측정" if props[sub["key"]]["bp"] else None
+        props[sub["key"]]["source"] = (
+            "PubChem 실측값" if (props[sub["key"]]["mp"] or props[sub["key"]]["bp"]) else None)
     if ESTIMATED.exists():
         est = json.loads(ESTIMATED.read_text(encoding="utf-8"))
+        acc = est.get("accuracy_against_measured") or {}
+        props["__estimator__"] = {
+            "program": est.get("program_version"),
+            "mp_median_abs_error_c": (acc.get("melting_point") or {}).get("median_absolute_error_c"),
+            "bp_median_abs_error_c": (acc.get("boiling_point") or {}).get("median_absolute_error_c"),
+        }
         for sub in est["substances"]:
             key = sub["key"]
             cur = props.setdefault(key, {
@@ -136,15 +145,29 @@ def load_properties():
             filled = []
             if cur.get("mp") is None and sub.get("melting_point_c") is not None:
                 cur["mp"] = {"celsius": sub["melting_point_c"], "n_sources": 1}
-                filled.append("mp")
+                cur["mp_source"] = "추정"
+                filled.append("녹는점")
             if cur.get("bp") is None and sub.get("boiling_point_c") is not None:
                 cur["bp"] = {"celsius": sub["boiling_point_c"], "n_sources": 1}
-                filled.append("bp")
+                cur["bp_source"] = "추정"
+                filled.append("끓는점")
             if filled:
-                cur["source"] = "%s (%s는 EPI Suite 추정값)" % (
-                    cur.get("source") or "EPI Suite 추정값", ", ".join(filled))
+                existing = cur.get("source")
+                label = "%s: EPI Suite 추정값" % ", ".join(filled)
+                cur["source"] = ("%s, %s" % (existing, label)) if existing else label
                 cur["episuite_method"] = sub.get("method")
     return props
+
+
+def estimated_caveat(props, which):
+    """A sentence that says an estimate was used, and how far it usually falls."""
+    est = props.get("__estimator__") or {}
+    err = est.get("mp_median_abs_error_c" if which == "mp" else "bp_median_abs_error_c")
+    name = "녹는점" if which == "mp" else "끓는점"
+    if err is None:
+        return " 이 값은 EPI Suite 추정값이다."
+    return (" 이 %s은 실측값이 아니라 EPI Suite 추정값이고, 같은 추정기가 실측값이 있는 "
+            "물질에서 보인 중앙 절대오차가 %.1f °C라 판정 자체가 불확실하다." % (name, err))
 
 
 def verdict(temp_c, solvent_key, step, props):
@@ -172,15 +195,19 @@ def verdict(temp_c, solvent_key, step, props):
         mp = sub.get("mp")
         bp = sub.get("bp")
         if mp and temp_c < mp["celsius"]:
-            flags.append("%s 고체" % sub["name_ko"])
+            estimated = sub.get("mp_source") == "추정"
+            flags.append("%s 고체%s" % (sub["name_ko"], " (추정)" if estimated else ""))
             notes.append("%s 녹는점이 %.1f °C라 추천 온도 %.1f °C에서 순물질로는 고체다. "
-                         "용매에 녹는지가 반응 성립의 전제가 된다."
-                         % (topic(sub["name_ko"]), mp["celsius"], temp_c))
+                         "용매에 녹는지가 반응 성립의 전제가 된다.%s"
+                         % (topic(sub["name_ko"]), mp["celsius"], temp_c,
+                            estimated_caveat(props, "mp") if estimated else ""))
         if bp and temp_c >= bp["celsius"]:
-            flags.append("%s 기화" % sub["name_ko"])
+            estimated = sub.get("bp_source") == "추정"
+            flags.append("%s 기화%s" % (sub["name_ko"], " (추정)" if estimated else ""))
             notes.append("%s 끓는점이 %.1f °C라 추천 온도 %.1f °C에서 기화한다. "
-                         "밀폐하지 않으면 반응계를 빠져나간다."
-                         % (topic(sub["name_ko"]), bp["celsius"], temp_c))
+                         "밀폐하지 않으면 반응계를 빠져나간다.%s"
+                         % (topic(sub["name_ko"]), bp["celsius"], temp_c,
+                            estimated_caveat(props, "bp") if estimated else ""))
     if not flags:
         notes.append("추천 온도 %.1f °C에서 용매와 반응물 모두 상태 문제가 없다." % temp_c)
     return flags, notes
@@ -259,10 +286,34 @@ def main():
              "", "## 물성 표", "",
              "| 물질 | 역할 | 녹는점 °C | 끓는점 °C | 출처 |", "|---|---|---|---|---|"]
     for key, p in props.items():
+        if key.startswith("__"):
+            continue
         mp = p["mp"]["celsius"] if p.get("mp") else "값 없음"
         bp = p["bp"]["celsius"] if p.get("bp") else "값 없음"
         lines.append("| %s | %s | %s | %s | %s |" % (
             p.get("name_ko"), p.get("role") or "", mp, bp, p.get("source") or "없음"))
+    if ESTIMATED.exists():
+        est = json.loads(ESTIMATED.read_text(encoding="utf-8"))
+        acc = est.get("accuracy_against_measured") or {}
+        lines += ["", "## 추정기가 얼마나 맞는가", "",
+                  "위 표의 추정값은 EPI Suite가 구조에서 계산한 것이다. 실측값이 있는 물질에 같은 추정기를",
+                  "돌려 보면 그 추정기가 이 물질군에서 얼마나 빗나가는지 알 수 있다.", ""]
+        for prop, name in (("melting_point", "녹는점"), ("boiling_point", "끓는점")):
+            block = acc.get(prop)
+            if not block:
+                continue
+            lines += ["### %s" % name, "",
+                      "실측값이 있는 %d개 물질에서 중앙 절대오차 %.1f °C, 최대 %.1f °C."
+                      % (block["n_compared"], block["median_absolute_error_c"],
+                         block["max_absolute_error_c"]), "",
+                      "| 물질 | 실측 °C | 추정 °C | 차이 °C |", "|---|---|---|---|"]
+            names = {k: v.get("name_ko") for k, v in props.items() if not k.startswith("__")}
+            for row in sorted(block["comparisons"], key=lambda r: -abs(r["difference_c"])):
+                lines.append("| %s | %.1f | %.1f | %+.1f |" % (
+                    names.get(row["key"], row["key"]), row["measured_c"],
+                    row["estimated_c"], row["difference_c"]))
+            lines.append("")
+
     lines += ["", "## 조건별 판정", "",
               "| 모델 | 단계 | 순위 | 추천 온도 °C | 용매 | 용매 끓는점 °C | 판정 |",
               "|---|---|---|---|---|---|---|"]

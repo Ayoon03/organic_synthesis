@@ -1,0 +1,273 @@
+{
+ "source": "EPA EPI Suite, MPBPWIN 모듈 (https://episuite.dev/api)",
+ "program_version": "MPBPWIN v1.44",
+ "local_install": "synthesis-models/tools/episuite-411 (GUI 전용이라 스크립트로 호출할 수 없다)",
+ "note": "추정값이다. 실측값과 섞지 않는다. 아래 accuracy는 실측값이 있는 물질에서 이 추정기가 실제로 얼마나 빗나갔는지를 잰 것이며, 실측값이 없는 물질의 추정값을 인용할 때 함께 적는다.",
+ "generator": "scripts/episuite_properties.py",
+ "accuracy_against_measured": {
+  "melting_point": {
+   "n_compared": 9,
+   "median_absolute_error_c": 55.0,
+   "max_absolute_error_c": 146.3,
+   "comparisons": [
+    {
+     "key": "piperazine",
+     "measured_c": 106.0,
+     "estimated_c": 7.3,
+     "difference_c": -98.7
+    },
+    {
+     "key": "isopropanol",
+     "measured_c": -88.3,
+     "estimated_c": -89.2,
+     "difference_c": -0.9
+    },
+    {
+     "key": "dmf",
+     "measured_c": -60.7,
+     "estimated_c": -32.0,
+     "difference_c": 28.7
+    },
+    {
+     "key": "water",
+     "measured_c": 0.0,
+     "estimated_c": 146.3,
+     "difference_c": 146.3
+    },
+    {
+     "key": "toluene",
+     "measured_c": -95.0,
+     "estimated_c": -59.2,
+     "difference_c": 35.8
+    },
+    {
+     "key": "dmso",
+     "measured_c": 18.5,
+     "estimated_c": -49.7,
+     "difference_c": -68.2
+    },
+    {
+     "key": "dioxane",
+     "measured_c": 11.7,
+     "estimated_c": -63.6,
+     "difference_c": -75.3
+    },
+    {
+     "key": "collidine",
+     "measured_c": -44.5,
+     "estimated_c": 10.5,
+     "difference_c": 55.0
+    },
+    {
+     "key": "ethylene_glycol",
+     "measured_c": -12.7,
+     "estimated_c": -31.6,
+     "difference_c": -18.9
+    }
+   ]
+  },
+  "boiling_point": {
+   "n_compared": 9,
+   "median_absolute_error_c": 17.7,
+   "max_absolute_error_c": 339.9,
+   "comparisons": [
+    {
+     "key": "piperazine",
+     "measured_c": 146.0,
+     "estimated_c": 163.7,
+     "difference_c": 17.7
+    },
+    {
+     "key": "isopropanol",
+     "measured_c": 82.4,
+     "estimated_c": 67.0,
+     "difference_c": -15.4
+    },
+    {
+     "key": "dmf",
+     "measured_c": 152.8,
+     "estimated_c": 117.4,
+     "difference_c": -35.4
+    },
+    {
+     "key": "water",
+     "measured_c": 100.0,
+     "estimated_c": 439.9,
+     "difference_c": 339.9
+    },
+    {
+     "key": "toluene",
+     "measured_c": 110.6,
+     "estimated_c": 125.7,
+     "difference_c": 15.1
+    },
+    {
+     "key": "dmso",
+     "measured_c": 189.0,
+     "estimated_c": 128.6,
+     "difference_c": -60.4
+    },
+    {
+     "key": "dioxane",
+     "measured_c": 101.1,
+     "estimated_c": 102.8,
+     "difference_c": 1.7
+    },
+    {
+     "key": "collidine",
+     "measured_c": 170.4,
+     "estimated_c": 179.8,
+     "difference_c": 9.4
+    },
+    {
+     "key": "ethylene_glycol",
+     "measured_c": 197.5,
+     "estimated_c": 153.5,
+     "difference_c": -44.0
+    }
+   ]
+  }
+ },
+ "substances": [
+  {
+   "key": "bromoiodobenzene",
+   "name_ko": "1-브로모-2-요오도벤젠",
+   "smiles": "Brc1ccccc1I",
+   "role": "1단계 아릴 할라이드",
+   "melting_point_c": 35.3,
+   "boiling_point_c": 245.3,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 35.286468505859375\nMelting Point (adapted Joback, deg C): 41.019989013671875\nMelting Point (Gold/Ogle, deg C): 29.55291748046875\nMelting Point (mean, deg C): 35.286468505859375\nBoiling Point (deg C): 245.27285766601562\nBoiling Point (K uncorrected): 535.5999755859375\nBoiling Point (K corrected): 518.432861328125\nVapor Pressure selected (mm Hg): 0.0273995751211749\nVapor Pressure selected (Pa): 3.65296615430528\nVapor Pressure subcooled (mm Hg): 0.03389542177319527\nVapor Pressure subcooled (Pa): 4.519005421645939"
+  },
+  {
+   "key": "dimethylbenzenethiol",
+   "name_ko": "3,4-다이메틸벤젠싸이올",
+   "smiles": "Cc1ccc(S)c(C)c1",
+   "role": "1단계 싸이올",
+   "melting_point_c": 3.6,
+   "boiling_point_c": 216.3,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 3.643890380859375\nMelting Point (adapted Joback, deg C): -5.32000732421875\nMelting Point (Gold/Ogle, deg C): 12.607757568359375\nMelting Point (mean, deg C): 3.643890380859375\nBoiling Point (deg C): 216.25216674804688\nBoiling Point (K uncorrected): 497.5\nBoiling Point (K corrected): 489.41217041015625\nVapor Pressure selected (mm Hg): 0.1587879941329564\nVapor Pressure selected (Pa): 21.169932953794014\nVapor Pressure subcooled (mm Hg): 0.14723123610019684\nVapor Pressure subcooled (Pa): 19.629162859350444"
+  },
+  {
+   "key": "intermediate_bromo",
+   "name_ko": "1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+   "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+   "role": "1단계 생성물 / 2단계 기질 (브로모)",
+   "melting_point_c": 116.5,
+   "boiling_point_c": 357.8,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 116.50122833251953\nMelting Point (adapted Joback, deg C): 158.98001098632812\nMelting Point (Gold/Ogle, deg C): 95.2618408203125\nMelting Point (mean, deg C): 127.12094116210938\nBoiling Point (deg C): 357.8074035644531\nBoiling Point (K uncorrected): 726.9199829101562\nBoiling Point (K corrected): 630.9674072265625\nVapor Pressure selected (mm Hg): 1.0720608039804242E-5\nVapor Pressure selected (Pa): 0.0014292929050827813\nVapor Pressure subcooled (mm Hg): 8.610208897152916E-5\nVapor Pressure subcooled (Pa): 0.011479302705862211"
+  },
+  {
+   "key": "intermediate_iodo",
+   "name_ko": "1-요오도-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+   "smiles": "Cc1ccc(Sc2ccccc2I)c(C)c1",
+   "role": "2단계 기질 대안 (아이오도)",
+   "melting_point_c": 123.0,
+   "boiling_point_c": 376.1,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 123.02301788330078\nMelting Point (adapted Joback, deg C): 157.24002075195312\nMelting Point (Gold/Ogle, deg C): 105.91452026367188\nMelting Point (mean, deg C): 131.5772705078125\nBoiling Point (deg C): 376.0514221191406\nBoiling Point (K uncorrected): 765.0\nBoiling Point (K corrected): 649.21142578125\nVapor Pressure selected (mm Hg): 3.338298095770015E-6\nVapor Pressure selected (Pa): 4.4506857872424996E-4\nVapor Pressure subcooled (mm Hg): 3.151814962620847E-5\nVapor Pressure subcooled (Pa): 0.0042020627444653656"
+  },
+  {
+   "key": "piperazine",
+   "name_ko": "피페라진",
+   "smiles": "C1CNCCN1",
+   "role": "2단계 아민",
+   "melting_point_c": 7.3,
+   "boiling_point_c": 163.7,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 7.303096771240234\nMelting Point (adapted Joback, deg C): 83.36001586914062\nMelting Point (Gold/Ogle, deg C): -18.049209594726562\nMelting Point (mean, deg C): 32.6553955078125\nBoiling Point (deg C): 163.74838256835938\nBoiling Point (K uncorrected): 434.94000244140625\nBoiling Point (K corrected): 436.90838623046875\nVapor Pressure selected (mm Hg): 2.1041844399067697\nVapor Pressure selected (Pa): 280.53407789725037\nVapor Pressure subcooled (mm Hg): 1.9146171808242798\nVapor Pressure subcooled (Pa): 255.26059178185463"
+  },
+  {
+   "key": "vortioxetine",
+   "name_ko": "보티옥세틴 (유리염기)",
+   "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+   "role": "최종 생성물",
+   "melting_point_c": 174.6,
+   "boiling_point_c": 425.9,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 174.6409454345703\nMelting Point (adapted Joback, deg C): 333.0599670410156\nMelting Point (Gold/Ogle, deg C): 135.03619384765625\nMelting Point (mean, deg C): 234.04806518554688\nBoiling Point (deg C): 425.9258117675781\nBoiling Point (K uncorrected): 869.1000366210938\nBoiling Point (K corrected): 699.0858154296875\nVapor Pressure selected (mm Hg): 5.4315123472845386E-8\nVapor Pressure selected (Pa): 7.2414008916466925E-6\nVapor Pressure subcooled (mm Hg): 1.9326546407683054E-6\nVapor Pressure subcooled (Pa): 2.5766538201651203E-4"
+  },
+  {
+   "key": "isopropanol",
+   "name_ko": "2-프로판올",
+   "smiles": "CC(C)O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "melting_point_c": -89.2,
+   "boiling_point_c": 67.0,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): -89.16268920898438\nMelting Point (adapted Joback, deg C): -103.77000427246094\nMelting Point (Gold/Ogle, deg C): -74.55535888671875\nMelting Point (mean, deg C): -89.16268920898438\nBoiling Point (deg C): 66.97470092773438\nBoiling Point (K uncorrected): 334.6300048828125\nBoiling Point (K corrected): 340.13470458984375\nVapor Pressure selected (mm Hg): 106.06411552243023\nVapor Pressure selected (Pa): 14140.680009681444\nVapor Pressure subcooled (mm Hg): 103.39997863769531\nVapor Pressure subcooled (Pa): 13785.491951934815"
+  },
+  {
+   "key": "dmf",
+   "name_ko": "N,N-다이메틸폼아마이드",
+   "smiles": "CN(C)C=O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "melting_point_c": -32.0,
+   "boiling_point_c": 117.4,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): -31.980072021484375\nMelting Point (adapted Joback, deg C): -18.860000610351562\nMelting Point (Gold/Ogle, deg C): -45.10015869140625\nMelting Point (mean, deg C): -31.980072021484375\nBoiling Point (deg C): 117.42031860351562\nBoiling Point (K uncorrected): 384.9100036621094\nBoiling Point (K corrected): 390.580322265625\nVapor Pressure selected (mm Hg): 17.539139192869555\nVapor Pressure selected (Pa): 2338.353115471755\nVapor Pressure subcooled (mm Hg): 16.403892517089844\nVapor Pressure subcooled (Pa): 2186.999758163452"
+  },
+  {
+   "key": "water",
+   "name_ko": "물",
+   "smiles": "O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "melting_point_c": 146.3,
+   "boiling_point_c": 439.9,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 146.255615234375\nMelting Point (adapted Joback, deg C): 149.33999633789062\nMelting Point (Gold/Ogle, deg C): 143.17123413085938\nMelting Point (mean, deg C): 146.255615234375\nBoiling Point (deg C): 439.8580627441406\nBoiling Point (K uncorrected): 898.1799926757812\nBoiling Point (K corrected): 713.01806640625\nVapor Pressure selected (mm Hg): 1.3621429861149995E-7\nVapor Pressure selected (Pa): 1.81603627194824E-5\nVapor Pressure subcooled (mm Hg): 2.3138950382417534E-6\nVapor Pressure subcooled (Pa): 3.0849311428846705E-4\nNotes:\n  WARNING - The entered structure is an INORGANIC Compound.\nInorganic compounds were not included in the training data\nset for the methodology utilized in this program. Therefore,\ninorganic compounds are outside the estimation domain."
+  },
+  {
+   "key": "toluene",
+   "name_ko": "톨루엔",
+   "smiles": "Cc1ccccc1",
+   "role": "용매 (ASKCOS v1·v2, 2단계)",
+   "melting_point_c": -59.2,
+   "boiling_point_c": 125.7,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): -59.17327880859375\nMelting Point (adapted Joback, deg C): -78.08999633789062\nMelting Point (Gold/Ogle, deg C): -40.256561279296875\nMelting Point (mean, deg C): -59.17327880859375\nBoiling Point (deg C): 125.715576171875\nBoiling Point (K uncorrected): 393.57000732421875\nBoiling Point (K corrected): 398.8755798339844\nVapor Pressure selected (mm Hg): 12.129849294348404\nVapor Pressure selected (Pa): 1617.175767621118\nVapor Pressure subcooled (mm Hg): 11.267568588256836\nVapor Pressure subcooled (Pa): 1502.214779323578"
+  },
+  {
+   "key": "dmso",
+   "name_ko": "다이메틸설폭사이드",
+   "smiles": "CS(C)=O",
+   "role": "용매 (ASKCOS v1, 2단계)",
+   "melting_point_c": -49.7,
+   "boiling_point_c": 128.6,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): -49.707855224609375\nMelting Point (adapted Joback, deg C): -60.86000061035156\nMelting Point (Gold/Ogle, deg C): -38.555694580078125\nMelting Point (mean, deg C): -49.707855224609375\nBoiling Point (deg C): 128.62850952148438\nBoiling Point (K uncorrected): 396.6399841308594\nBoiling Point (K corrected): 401.78851318359375\nVapor Pressure selected (mm Hg): 10.64450617262744\nVapor Pressure selected (Pa): 1419.1468519470354\nVapor Pressure subcooled (mm Hg): 9.865589141845703\nVapor Pressure subcooled (Pa): 1315.3000755691528"
+  },
+  {
+   "key": "dioxane",
+   "name_ko": "1,4-다이옥세인",
+   "smiles": "C1COCCO1",
+   "role": "용매 (ASKCOS v1, 2단계)",
+   "melting_point_c": -63.6,
+   "boiling_point_c": 102.8,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): -63.60760498046875\nMelting Point (adapted Joback, deg C): -73.55999755859375\nMelting Point (Gold/Ogle, deg C): -53.65519714355469\nMelting Point (mean, deg C): -63.60760498046875\nBoiling Point (deg C): 102.76876831054688\nBoiling Point (K uncorrected): 369.8999938964844\nBoiling Point (K corrected): 375.92877197265625\nVapor Pressure selected (mm Hg): 38.53696298266979\nVapor Pressure selected (Pa): 5137.824978775502\nVapor Pressure subcooled (mm Hg): 36.61481857299805\nVapor Pressure subcooled (Pa): 4881.560841789245"
+  },
+  {
+   "key": "collidine",
+   "name_ko": "2,4,6-트라이메틸피리딘 (콜리딘)",
+   "smiles": "Cc1cc(C)nc(C)c1",
+   "role": "용매 (ASKCOS v1, 2단계 구리 조건)",
+   "melting_point_c": 10.5,
+   "boiling_point_c": 179.8,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 10.546539306640625\nMelting Point (adapted Joback, deg C): 29.759979248046875\nMelting Point (Gold/Ogle, deg C): -8.666900634765625\nMelting Point (mean, deg C): 10.546539306640625\nBoiling Point (deg C): 179.81674194335938\nBoiling Point (K uncorrected): 453.3399963378906\nBoiling Point (K corrected): 452.97674560546875\nVapor Pressure selected (mm Hg): 0.9739810971895867\nVapor Pressure selected (Pa): 129.85310783951007\nVapor Pressure subcooled (mm Hg): 0.8851526975631714\nVapor Pressure subcooled (Pa): 118.01032794451714"
+  },
+  {
+   "key": "ethylene_glycol",
+   "name_ko": "에틸렌 글라이콜",
+   "smiles": "OCCO",
+   "role": "첨가제 (ASKCOS v1, 1단계)",
+   "melting_point_c": -31.6,
+   "boiling_point_c": 153.5,
+   "method": "MPBPWIN v1.44",
+   "raw_output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): -31.617507934570312\nMelting Point (adapted Joback, deg C): -39.220001220703125\nMelting Point (Gold/Ogle, deg C): -24.0150146484375\nMelting Point (mean, deg C): -31.617507934570312\nBoiling Point (deg C): 153.53121948242188\nBoiling Point (K uncorrected): 423.53997802734375\nBoiling Point (K corrected): 426.69122314453125\nVapor Pressure selected (mm Hg): 0.858834296307544\nVapor Pressure selected (Pa): 114.50150605231438\nVapor Pressure subcooled (mm Hg): 0.7652260661125183\nVapor Pressure subcooled (Pa): 102.02146958625316"
+  }
+ ]
+}
