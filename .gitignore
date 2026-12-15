@@ -6,6 +6,8 @@ envs/
 repos/
 wheelhouse/
 *.zip
+# 제출용 skill 묶음은 예외. 교수가 그대로 올려 쓰는 산출물이다.
+!solar-synthesis-report-skill.zip
 
 # 대용량 산출물 (docs/SOURCES.md에 출처와 sha256 기록)
 *.onnx
