@@ -1,0 +1,129 @@
+{
+  "model": "Parrot USPTO Condition enhance",
+  "repository": "https://github.com/wangxr0526/Parrot",
+  "reaction_smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+  "conditions": [
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "",
+      "solvent2": "",
+      "reagent1": "[K+].[OH-]",
+      "reagent2": "",
+      "score": -3.570988178253174
+    },
+    {
+      "catalyst1": "Cl[Cu]",
+      "solvent1": "CN(C)C=O",
+      "solvent2": "",
+      "reagent1": "[K+].[OH-]",
+      "reagent2": "",
+      "score": -3.6323354244232178
+    },
+    {
+      "catalyst1": "Cl[Cu]",
+      "solvent1": "CN(C)C=O",
+      "solvent2": "",
+      "reagent1": "O=C([O-])[O-].[K+].[K+]",
+      "reagent2": "",
+      "score": -3.69840407371521
+    },
+    {
+      "catalyst1": "Cl[Cu]",
+      "solvent1": "CN(C)C=O",
+      "solvent2": "",
+      "reagent1": "[H-].[Na+]",
+      "reagent2": "",
+      "score": -3.975670576095581
+    },
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "CN(C)C=O",
+      "solvent2": "",
+      "reagent1": "O=C([O-])[O-].[K+].[K+]",
+      "reagent2": "",
+      "score": -4.320327281951904
+    },
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "Clc1ccccc1Cl",
+      "solvent2": "",
+      "reagent1": "O=C([O-])[O-].[K+].[K+]",
+      "reagent2": "",
+      "score": -4.625068664550781
+    },
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "Clc1ccccc1Cl",
+      "solvent2": "",
+      "reagent1": "[K+].[OH-]",
+      "reagent2": "",
+      "score": -4.654811382293701
+    },
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "CN(C)C=O",
+      "solvent2": "",
+      "reagent1": "[K+].[OH-]",
+      "reagent2": "",
+      "score": -4.680325508117676
+    },
+    {
+      "catalyst1": "Cl[Cu]",
+      "solvent1": "Cc1ccccc1",
+      "solvent2": "",
+      "reagent1": "[K+].[OH-]",
+      "reagent2": "",
+      "score": -4.852082252502441
+    },
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "Clc1ccccc1Cl",
+      "solvent2": "",
+      "reagent1": "C1COCCOCCOCCOCCOCCO1",
+      "reagent2": "O=C([O-])[O-].[K+].[K+]",
+      "score": -4.997848033905029
+    },
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "",
+      "solvent2": "",
+      "reagent1": "O=C([O-])[O-].[K+].[K+]",
+      "reagent2": "",
+      "score": -5.199139595031738
+    },
+    {
+      "catalyst1": "Cl[Cu]",
+      "solvent1": "CN1CCCC1=O",
+      "solvent2": "",
+      "reagent1": "[K+].[OH-]",
+      "reagent2": "",
+      "score": -5.626125812530518
+    },
+    {
+      "catalyst1": "Cl[Cu]",
+      "solvent1": "CN1CCCC1=O",
+      "solvent2": "",
+      "reagent1": "O=C([O-])[O-].[K+].[K+]",
+      "reagent2": "",
+      "score": -5.883768558502197
+    },
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "",
+      "solvent2": "",
+      "reagent1": "",
+      "reagent2": "",
+      "score": -6.001911640167236
+    },
+    {
+      "catalyst1": "[Cu]",
+      "solvent1": "CN(C)C=O",
+      "solvent2": "",
+      "reagent1": "Cl",
+      "reagent2": "O=C([O-])[O-].[K+].[K+]",
+      "score": -6.491013050079346
+    }
+  ],
+  "temperature_c": null,
+  "note": "This USPTO checkpoint predicts condition categories, not temperature. Scores are not measured yields."
+}

@@ -1,0 +1,64 @@
+{
+  "generator": "scripts/make_figures.py (RDKit)",
+  "note": "각 그림은 근거 JSON에 실제로 등장하는 SMILES에서만 그렸다.",
+  "figures": [
+    {
+      "file": "fig1-target.png",
+      "caption": "그림 1. 목표 물질 보티옥세틴 유리염기의 구조. SMILES Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1.",
+      "drawn_from": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "sha256": "3df2e78377501ed5325e366e5042536a67b20637d297b7fe2c62e5ef0cf64df1",
+      "bytes": 20479
+    },
+    {
+      "file": "fig2-step1-CS-coupling.png",
+      "caption": "그림 2. 1단계 C–S 교차 커플링. 1-브로모-2-아이오도벤젠의 아이오도 자리가 2,4-다이메틸벤젠싸이올과 선택적으로 반응해 브로모 중간체를 준다.",
+      "drawn_from": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "sha256": "c1a789045e968d9235ccd45c03b2003d6e3f73d07dfcf1b736b340e382f52731",
+      "bytes": 20419
+    },
+    {
+      "file": "fig3-step2-CN-amination.png",
+      "caption": "그림 3. 2단계 C–N 부흐발트–하트비히 아민화. 브로모 중간체와 피페라진이 결합해 보티옥세틴이 된다.",
+      "drawn_from": "Cc1ccc(Sc2ccccc2Br)c(C)c1.C1CNCCN1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "sha256": "ed0110208e1f3be49c4772ea60831db14bac1f24b8cb2cfc42130b88fb7fd64d",
+      "bytes": 22035
+    },
+    {
+      "file": "fig4-route-overview.png",
+      "caption": "그림 4. 2단계 경로의 전체 구성 요소. A = 1-브로모-2-아이오도벤젠(출발물질), B = 2,4-다이메틸벤젠싸이올(출발물질), C = 브로모 싸이오에터(1단계 생성물이자 2단계 기질), D = 피페라진(출발물질), Target = 보티옥세틴. A와 B가 1단계에서 C를 만들고, C와 D가 2단계에서 보티옥세틴을 만든다.",
+      "drawn_from": [
+        "Brc1ccccc1I",
+        "Cc1ccc(S)c(C)c1",
+        "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+        "C1CNCCN1",
+        "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1"
+      ],
+      "sha256": "a46d28280c4d3544f6f82c6b4900a7023d7fdfc8292d30bcc58ee03b8fcc05ea",
+      "bytes": 40292
+    },
+    {
+      "file": "fig5-halide-variants.png",
+      "caption": "그림 5. 2단계 수율 예측에 사용한 세 가지 할라이드 중간체 (왼쪽부터 아이오도, 브로모, 클로로). 세 구조의 차이는 할로젠 원자 하나뿐이다.",
+      "drawn_from": [
+        "Cc1ccc(Sc2ccccc2I)c(C)c1",
+        "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+        "Cc1ccc(Sc2ccccc2Cl)c(C)c1"
+      ],
+      "sha256": "3907aa8caadaf90969e1e815ab5f2fa4026ee364bd10d9dacb2c66d95b9d226b",
+      "bytes": 22997
+    },
+    {
+      "file": "fig6-aizynth-disconnections.png",
+      "caption": "그림 6. AiZynthFinder가 제안한 상위 경로의 아릴 파트너. 경로 1~4는 2-할로(또는 2-아미노)페닐피페라진이 2,4-다이메틸벤젠싸이올과 만나는 분해이고, 경로 5는 싸이올과 아릴 역할이 뒤바뀐 분해다. 상위 경로는 모두 C–S 결합 하나를 끊는 1단계 분해이며, 피페라진 고리가 이미 붙어 있는 출발물질을 전제한다.",
+      "drawn_from": [
+        "Fc1ccccc1N1CCNCC1",
+        "Brc1ccccc1N1CCNCC1",
+        "Nc1ccccc1N1CCNCC1",
+        "Clc1ccccc1N1CCNCC1",
+        "Sc1ccccc1N1CCNCC1"
+      ],
+      "sha256": "3298505676275fab2ec18e1ecbe5e7655a547d1218c07694ab34e61a88ce7fdf",
+      "bytes": 51801
+    }
+  ]
+}

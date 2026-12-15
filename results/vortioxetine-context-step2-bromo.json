@@ -1,0 +1,45 @@
+{
+  "model": "ASKCOS context_recommender v1",
+  "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+  "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+  "conditions": [
+    [
+      101.52154541015625,
+      "Cc1ccccc1",
+      "C1=CC=C(P(C2=CC=CC=C2)C2=C(C3=C(P(C4=CC=CC=C4)C4=CC=CC=C4)C=CC4=C3C=CC=C4)C3=C(C=CC=C3)C=C2)C=C1.CC(C)(C)[O-].[Na+]",
+      "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]",
+      3,
+      true
+    ],
+    [
+      89.15557098388672,
+      "Cc1ccccc1",
+      "CC(C)(C)P(C1=CC=CC=C1C1=CC=CC=C1)C(C)(C)C.CC(C)(C)[O-].[Na+]",
+      "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]",
+      3,
+      true
+    ],
+    [
+      104.07414245605469,
+      "C1COCCO1",
+      "CNCCNC",
+      "",
+      5,
+      false
+    ]
+  ],
+  "scores": [
+    0.12245175987482071,
+    0.025523778051137924,
+    0.023133866488933563
+  ],
+  "raw_condition_fields": [
+    "temperature_c",
+    "solvent",
+    "reagents",
+    "catalyst",
+    "ehs_solvent_score",
+    "best_ehs_score_among_candidates"
+  ],
+  "note": "Model predictions; not measured experimental conditions."
+}

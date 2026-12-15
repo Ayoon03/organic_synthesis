@@ -1,0 +1,45 @@
+{
+  "model": "ASKCOS context_recommender v1",
+  "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+  "reaction_smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+  "conditions": [
+    [
+      93.96033477783203,
+      "CC(C)O",
+      "OCCO.O=C([O-])[O-].[K+]",
+      "",
+      1,
+      true
+    ],
+    [
+      104.98275756835938,
+      "CN(C)C=O",
+      "O=C([O-])[O-].[K+]",
+      "",
+      7,
+      false
+    ],
+    [
+      78.7569580078125,
+      "O",
+      "O=C([O-])[O-].[K+]",
+      "",
+      1,
+      true
+    ]
+  ],
+  "scores": [
+    0.030002469196915627,
+    0.020879635587334633,
+    0.02031620778143406
+  ],
+  "raw_condition_fields": [
+    "temperature_c",
+    "solvent",
+    "reagents",
+    "catalyst",
+    "ehs_solvent_score",
+    "best_ehs_score_among_candidates"
+  ],
+  "note": "Model predictions; not measured experimental conditions."
+}

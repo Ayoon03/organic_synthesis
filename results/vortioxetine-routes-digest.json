@@ -1,0 +1,619 @@
+{
+  "note": "AiZynthFinder 원시 탐색 결과의 요약본이다. 원시 파일이 근거의 원본이며, 이 파일은 전송 크기를 줄이기 위한 축약이다.",
+  "derived_from": {
+    "shallow": "results/vortioxetine-routes.json",
+    "deep": "results/vortioxetine-routes-deep.json"
+  },
+  "generator": "scripts/make_route_digest.py",
+  "shallow_search": {
+    "model": "AiZynthFinder",
+    "repository": "https://github.com/MolecularAI/aizynthfinder",
+    "target_smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "statistics": {
+      "target": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "search_time": 3.3979618549346924,
+      "first_solution_time": 3.3979618549346924,
+      "first_solution_iteration": 1,
+      "number_of_nodes": 5,
+      "max_transforms": 2,
+      "max_children": 2,
+      "number_of_routes": 3,
+      "number_of_solved_routes": 3,
+      "top_score": 0.9976287063411217,
+      "is_solved": true,
+      "number_of_steps": 1,
+      "number_of_precursors": 2,
+      "number_of_precursors_in_stock": 2,
+      "precursors_in_stock": "Cc1ccc(S)c(C)c1, Nc1ccccc1N1CCNCC1",
+      "precursors_not_in_stock": "",
+      "precursors_availability": "zinc;zinc",
+      "policy_used_counts": {
+        "uspto": 4
+      },
+      "profiling": {
+        "expansion_calls": 2,
+        "reactants_generations": 3,
+        "iterations": 1
+      }
+    },
+    "routes_in_raw_file": 5,
+    "routes_kept_in_digest": 5,
+    "routes": [
+      {
+        "rank": 1,
+        "n_steps": 1,
+        "tree_depth": 2,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>N[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "fe7b85ae4dbcd28d7d87ad7b0715aea844f346fbc2369cffc9fbc03cb30daa12",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 25,
+              "policy_probability": 0.579200029373169,
+              "template_code": 42300
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(S)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Nc1ccccc1N1CCNCC1",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "n_steps": 2,
+        "tree_depth": 4,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>N[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "fe7b85ae4dbcd28d7d87ad7b0715aea844f346fbc2369cffc9fbc03cb30daa12",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 25,
+              "policy_probability": 0.579200029373169,
+              "template_code": 42300
+            }
+          },
+          {
+            "depth": 3,
+            "template": "[C:1]1[C:2][N:3][C:4][C:5][NH:6]1>>Cl[C:1][C:2][N:3][C:4][C:5]Cl.[N:6]",
+            "metadata": {
+              "template_hash": "9acbd909cbeadb2e8eabaddbc4389a50c4eb0012bbd26ee846603e340a120837",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 215,
+              "policy_probability": 0.19660000503063202,
+              "template_code": 25784
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(N)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Nc1ccccc1S",
+            "in_stock": true
+          },
+          {
+            "smiles": "ClCCNCCCl",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "n_steps": 2,
+        "tree_depth": 4,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>N[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "fe7b85ae4dbcd28d7d87ad7b0715aea844f346fbc2369cffc9fbc03cb30daa12",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 25,
+              "policy_probability": 0.579200029373169,
+              "template_code": 42300
+            }
+          },
+          {
+            "depth": 3,
+            "template": "[C:1]1[C:2][N:3][C:4][C:5][NH:6]1>>Cl[C:1][C:2][N:3][C:4][C:5]Cl.[N:6]",
+            "metadata": {
+              "template_hash": "9acbd909cbeadb2e8eabaddbc4389a50c4eb0012bbd26ee846603e340a120837",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 215,
+              "policy_probability": 0.19660000503063202,
+              "template_code": 25784
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(N)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Nc1ccccc1S",
+            "in_stock": true
+          },
+          {
+            "smiles": "ClCCNCCCl",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "n_steps": 1,
+        "tree_depth": 2,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>N[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "fe7b85ae4dbcd28d7d87ad7b0715aea844f346fbc2369cffc9fbc03cb30daa12",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 25,
+              "policy_probability": 0.579200029373169,
+              "template_code": 42300
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(N)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Sc1ccccc1N1CCNCC1",
+            "in_stock": false
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "n_steps": 0,
+        "tree_depth": 0,
+        "scores": {},
+        "reaction_templates": [],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+            "in_stock": false
+          }
+        ]
+      }
+    ]
+  },
+  "deep_search": {
+    "model": "AiZynthFinder",
+    "repository": "https://github.com/MolecularAI/aizynthfinder",
+    "target_smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "statistics": {
+      "target": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "search_time": 51.54725909233093,
+      "first_solution_time": 1.1657092571258545,
+      "first_solution_iteration": 1,
+      "number_of_nodes": 1554,
+      "max_transforms": 6,
+      "max_children": 40,
+      "number_of_routes": 775,
+      "number_of_solved_routes": 355,
+      "top_score": 0.9976287063411217,
+      "is_solved": true,
+      "number_of_steps": 1,
+      "number_of_precursors": 2,
+      "number_of_precursors_in_stock": 2,
+      "precursors_in_stock": "Cc1ccc(S)c(C)c1, Fc1ccccc1N1CCNCC1",
+      "precursors_not_in_stock": "",
+      "precursors_availability": "zinc;zinc",
+      "policy_used_counts": {
+        "uspto": 1553
+      },
+      "profiling": {
+        "expansion_calls": 880,
+        "reactants_generations": 6995,
+        "iterations": 500
+      }
+    },
+    "routes_in_raw_file": 25,
+    "routes_kept_in_digest": 10,
+    "routes": [
+      {
+        "rank": 1,
+        "n_steps": 1,
+        "tree_depth": 2,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>F[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "31a57d4a7a8ab1aa8dd69d30f10f7dccd5c7776c796d1d8446e1d280f2dcc7ce",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 358,
+              "policy_probability": 0.0026000000070780516,
+              "template_code": 8316
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(S)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Fc1ccccc1N1CCNCC1",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "n_steps": 1,
+        "tree_depth": 2,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>Br[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "705faca034686d947ef5777cf295d785e67bb71f025bb4a05b740f6a546becff",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 204,
+              "policy_probability": 0.0005000000237487257,
+              "template_code": 18746
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(S)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Brc1ccccc1N1CCNCC1",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 3,
+        "n_steps": 1,
+        "tree_depth": 2,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>N[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "fe7b85ae4dbcd28d7d87ad7b0715aea844f346fbc2369cffc9fbc03cb30daa12",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 25,
+              "policy_probability": 0.579200029373169,
+              "template_code": 42300
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(S)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Nc1ccccc1N1CCNCC1",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 4,
+        "n_steps": 1,
+        "tree_depth": 2,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>Cl[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "18321a94e09882eb844fbec897931c56a45a9ba740fb1d09afc9202b95aa980d",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 275,
+              "policy_probability": 0.008700000122189522,
+              "template_code": 4042
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(S)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Clc1ccccc1N1CCNCC1",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 5,
+        "n_steps": 2,
+        "tree_depth": 4,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>N[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "fe7b85ae4dbcd28d7d87ad7b0715aea844f346fbc2369cffc9fbc03cb30daa12",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 25,
+              "policy_probability": 0.579200029373169,
+              "template_code": 42300
+            }
+          },
+          {
+            "depth": 3,
+            "template": "[C:1]1[C:2][N:3][C:4][C:5][NH:6]1>>Cl[C:1][C:2][N:3][C:4][C:5]Cl.[N:6]",
+            "metadata": {
+              "template_hash": "9acbd909cbeadb2e8eabaddbc4389a50c4eb0012bbd26ee846603e340a120837",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 215,
+              "policy_probability": 0.19660000503063202,
+              "template_code": 25784
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "Cc1ccc(N)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Nc1ccccc1S",
+            "in_stock": true
+          },
+          {
+            "smiles": "ClCCNCCCl",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 6,
+        "n_steps": 2,
+        "tree_depth": 4,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[N:5]([CH3:4])[CH3:6]>>Br[c:1]([cH2:2])[cH2:3].[CH3:4][N:5][CH3:6]",
+            "metadata": {
+              "template_hash": "49f31ca31dd097e43d87899a3976cdfcec8d77ac8f69c7b16a07a0d183b5f742",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 3171,
+              "policy_probability": 0.09319999814033508,
+              "template_code": 12413
+            }
+          },
+          {
+            "depth": 3,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>N[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "fe7b85ae4dbcd28d7d87ad7b0715aea844f346fbc2369cffc9fbc03cb30daa12",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 25,
+              "policy_probability": 0.025699999183416367,
+              "template_code": 42300
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "C1CNCCN1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Cc1ccc(S)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Nc1ccccc1Br",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 7,
+        "n_steps": 2,
+        "tree_depth": 4,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[N:5]([CH3:4])[CH3:6]>>Br[c:1]([cH2:2])[cH2:3].[CH3:4][N:5][CH3:6]",
+            "metadata": {
+              "template_hash": "49f31ca31dd097e43d87899a3976cdfcec8d77ac8f69c7b16a07a0d183b5f742",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 3171,
+              "policy_probability": 0.09319999814033508,
+              "template_code": 12413
+            }
+          },
+          {
+            "depth": 3,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>Br[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "705faca034686d947ef5777cf295d785e67bb71f025bb4a05b740f6a546becff",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 204,
+              "policy_probability": 0.006300000008195639,
+              "template_code": 18746
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "C1CNCCN1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Cc1ccc(Br)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Sc1ccccc1Br",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 8,
+        "n_steps": 2,
+        "tree_depth": 4,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[N:5]([CH3:4])[CH3:6]>>Br[c:1]([cH2:2])[cH2:3].[CH3:4][N:5][CH3:6]",
+            "metadata": {
+              "template_hash": "49f31ca31dd097e43d87899a3976cdfcec8d77ac8f69c7b16a07a0d183b5f742",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 3171,
+              "policy_probability": 0.09319999814033508,
+              "template_code": 12413
+            }
+          },
+          {
+            "depth": 3,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>F[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "31a57d4a7a8ab1aa8dd69d30f10f7dccd5c7776c796d1d8446e1d280f2dcc7ce",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 358,
+              "policy_probability": 0.0052999998442828655,
+              "template_code": 8316
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "C1CNCCN1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Cc1ccc(S)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Fc1ccccc1Br",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 9,
+        "n_steps": 2,
+        "tree_depth": 4,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[N:5]([CH3:4])[CH3:6]>>Br[c:1]([cH2:2])[cH2:3].[CH3:4][N:5][CH3:6]",
+            "metadata": {
+              "template_hash": "49f31ca31dd097e43d87899a3976cdfcec8d77ac8f69c7b16a07a0d183b5f742",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 3171,
+              "policy_probability": 0.09319999814033508,
+              "template_code": 12413
+            }
+          },
+          {
+            "depth": 3,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>Cl[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "18321a94e09882eb844fbec897931c56a45a9ba740fb1d09afc9202b95aa980d",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 275,
+              "policy_probability": 0.002400000113993883,
+              "template_code": 4042
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "C1CNCCN1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Cc1ccc(Cl)c(C)c1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Sc1ccccc1Br",
+            "in_stock": true
+          }
+        ]
+      },
+      {
+        "rank": 10,
+        "n_steps": 2,
+        "tree_depth": 4,
+        "scores": {},
+        "reaction_templates": [
+          {
+            "depth": 1,
+            "template": "[c:1]([cH2:2])([cH2:3])[N:5]([CH3:4])[CH3:6]>>Br[c:1]([cH2:2])[cH2:3].[CH3:4][N:5][CH3:6]",
+            "metadata": {
+              "template_hash": "49f31ca31dd097e43d87899a3976cdfcec8d77ac8f69c7b16a07a0d183b5f742",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 3171,
+              "policy_probability": 0.09319999814033508,
+              "template_code": 12413
+            }
+          },
+          {
+            "depth": 3,
+            "template": "[c:1]([cH2:2])([cH2:3])[S:4][cH3:5]>>I[c:1]([cH2:2])[cH2:3].[S:4][cH3:5]",
+            "metadata": {
+              "template_hash": "4e428eb82ed0428290615289f9a214e559d9b6fb4b4728e3e977da6ce952f992",
+              "classification": "0.0 Unrecognized",
+              "library_occurence": 290,
+              "policy_probability": 0.9334999918937683,
+              "template_code": 13117
+            }
+          }
+        ],
+        "leaf_precursors": [
+          {
+            "smiles": "C1CNCCN1",
+            "in_stock": true
+          },
+          {
+            "smiles": "Sc1ccccc1Br",
+            "in_stock": true
+          },
+          {
+            "smiles": "Cc1ccc(I)c(C)c1",
+            "in_stock": true
+          }
+        ]
+      }
+    ]
+  }
+}

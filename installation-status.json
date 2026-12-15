@@ -1,0 +1,162 @@
+{
+  "verified_at": "2026-11-11T05:43:07.148899+00:00",
+  "platform": "Windows CPU; ASKCOS in WSL Ubuntu Docker",
+  "models": [
+    {
+      "name": "AiZynthFinder",
+      "source": "https://github.com/MolecularAI/aizynthfinder",
+      "commit": "21ff546d5f22331b078390a2f12dc04defc3f39c",
+      "path": "C:\\Users\\LG\\aizynthfinder",
+      "status": "real_inference_pass",
+      "evidence": "results\\aizynthfinder-smoke.json",
+      "evidence_sha256": "03c21191fe16e4ac6f4a9f3069a7512caf4b49f68861f7856ee7c29495dc17ff"
+    },
+    {
+      "name": "SynthEx",
+      "source": "https://github.com/schwallergroup/synthex/tree/submission",
+      "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+      "path": "C:\\Users\\LG\\synthex",
+      "status": "offline_replay_pass_live_requires_api_key",
+      "evidence": "results\\synthex-offline\\manifest.json",
+      "evidence_sha256": "d52fd43615fb81b3ea15e4df8633a7cf7ebe3d2358bc24d83db6758cdf391776"
+    },
+    {
+      "name": "ASKCOS context_recommender v1",
+      "source": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender",
+      "status": "real_inference_pass",
+      "evidence": "results\\context-launcher.json",
+      "evidence_sha256": "70d2a69671d7a8784a8993c9eada4135deac19d31c1349438be1fa57fece2a3a"
+    },
+    {
+      "name": "Parrot",
+      "source": "https://github.com/wangxr0526/Parrot",
+      "commit": "0fb2325567e21011589641544e32427c8244e2a9",
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\Parrot",
+      "status": "real_inference_pass",
+      "evidence": "results\\parrot-smoke.json",
+      "evidence_sha256": "eb3748b18c458ba9b8ad341bcb54c05f6f4c99d7aadf3d820e9234293b81a485"
+    },
+    {
+      "name": "rxn_yields",
+      "source": "https://github.com/rxn4chemistry/rxn_yields",
+      "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\rxn_yields",
+      "status": "real_inference_pass",
+      "evidence": "results\\rxn-yields-smoke.json",
+      "evidence_sha256": "59c87c50ea38b2b77e6e1a89da4b15066cfa03c1812a6f102280530d345e1966"
+    },
+    {
+      "name": "DRFP + XGBoost",
+      "source": "https://github.com/reymond-group/drfp",
+      "commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\drfp",
+      "status": "real_inference_pass",
+      "evidence": "results\\drfp-smoke.json",
+      "evidence_sha256": "1cf718cf43571ebc97848ca6163aca4df42abb3620a5e2fd10720de84b507be3"
+    }
+  ],
+  "assets": [
+    {
+      "path": "C:\\Users\\LG\\aizynthfinder\\public-data\\uspto_filter_model.onnx",
+      "bytes": 16788859,
+      "sha256": "ad29aa32bdfcbe37065045546493806cf04899c55386c438905d83fb14bb6320"
+    },
+    {
+      "path": "C:\\Users\\LG\\aizynthfinder\\public-data\\uspto_model.onnx",
+      "bytes": 91518243,
+      "sha256": "bd0a3cb74cd7068de474c8fb789a00a66bc42c75636d66510ccac585ebe928f8"
+    },
+    {
+      "path": "C:\\Users\\LG\\aizynthfinder\\public-data\\uspto_ringbreaker_model.onnx",
+      "bytes": 15036094,
+      "sha256": "1bf0690352d9e9212d7dbe8b35649caf74f73ef0b30edefdfdac37fce38085be"
+    },
+    {
+      "path": "C:\\Users\\LG\\aizynthfinder\\public-data\\zinc_stock.hdf5",
+      "bytes": 663232280,
+      "sha256": "99d39a6f807c3e815487500bafc2b4a9dc66a31af189e3b1776874fb0d4a188d"
+    },
+    {
+      "path": "C:\\Users\\LG\\aizynthfinder\\public-data\\uspto_ringbreaker_templates.csv.gz",
+      "bytes": 373753,
+      "sha256": "5616a056454b10a2f044e69e027422128986856ebd958541a3bf9f837e3a0d14"
+    },
+    {
+      "path": "C:\\Users\\LG\\aizynthfinder\\public-data\\uspto_templates.csv.gz",
+      "bytes": 3313598,
+      "sha256": "a4f1945e90cfa195538320833d68aed38f14e2fcc2f8afb5d958bc920edcafbe"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender\\app\\resources\\models\\context\\v1\\c1_dict.pickle",
+      "bytes": 38180,
+      "sha256": "58826aab3a9afbc14416dbe73854f020e24bda15399ac5cf6e71e43cd212a49c"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender\\app\\resources\\models\\context\\v1\\ehs_solvent_scores.csv",
+      "bytes": 4965,
+      "sha256": "a9498cff0dca0c8099d33fe5517eb47d5f3b2501e98cdc86d432b6a2153fd313"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender\\app\\resources\\models\\context\\v1\\model.json",
+      "bytes": 16568,
+      "sha256": "7d8de232ead79f5612255c05d57035a4d457662f056c3004fcff0fc6ddbc425f"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender\\app\\resources\\models\\context\\v1\\r1_dict.pickle",
+      "bytes": 91100,
+      "sha256": "5d104f329e310d8669d2239212c01b850da6e11edc08106370e17e21752fe9b0"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender\\app\\resources\\models\\context\\v1\\r2_dict.pickle",
+      "bytes": 77909,
+      "sha256": "7dbe4afe1536305583aa76907dcc390cf27a238836a978a3578d9d496e0393d3"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender\\app\\resources\\models\\context\\v1\\s1_dict.pickle",
+      "bytes": 6083,
+      "sha256": "6a76a5e8f068f3b8ddb1882a49fc8d88afee36eb11a3a56fa38b33b7efce080e"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender\\app\\resources\\models\\context\\v1\\s2_dict.pickle",
+      "bytes": 5908,
+      "sha256": "7f0e012fde0ef995c1bd1fb06b4be83cbb4ef89810fbf648abf42c062dc5af00"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender\\app\\resources\\models\\context\\v1\\weights.h5",
+      "bytes": 154786304,
+      "sha256": "35956b83e42748e229579dcedf9b485788f0b9b3076686868770cf247f610b6f"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\Parrot\\outputs\\Parrot_train_in_USPTO_Condition_enhance\\pytorch_model.bin",
+      "bytes": 40247861,
+      "sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\rxn_yields\\trained_models\\suzuki_miyaura\\random_split_0_split_4032\\checkpoint-3780-epoch-15\\pytorch_model.bin",
+      "bytes": 26749031,
+      "sha256": "cb07ee751527301fcf9e1d15bf45b17301443875c3e384501cfb0471a24d2e0c"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\rxn_yields\\trained_models\\uspto\\uspto_gram_random_test_epochs_2_pretrained\\checkpoint-19762-epoch-2\\pytorch_model.bin",
+      "bytes": 26749031,
+      "sha256": "2931dab333037a120ec4ec4de9ea91a4cd27da5caf0173b16e8b224e1c982fbb"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\drfp\\models\\buchwald-hartwig-xgb-model.json",
+      "bytes": 43895861,
+      "sha256": "fb3180492262c0c331b59c64f605b9a2aefb7a219dbede18cc94fc7b942464b5"
+    },
+    {
+      "path": "C:\\Users\\LG\\synthesis-models\\repos\\Parrot\\dataset\\source_dataset\\USPTO_condition_final\\USPTO_condition_alldata_idx.pkl",
+      "bytes": 9660,
+      "sha256": "aa8c4327b7a3729039cdba40e58ed51243a430f9f10aea67a2be552c0ce899f4"
+    }
+  ],
+  "notes": [
+    "SynthEx live requires external LLM credentials; replay is not real synthesis prediction.",
+    "Solar Pro 4 report execution has not been performed. Skill work stopped at user request.",
+    "CPU inference adapters verified; legacy training dependency metadata can produce pip-check warnings; see START-HERE.ko.md."
+  ]
+}

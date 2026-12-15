@@ -1,0 +1,50 @@
+{
+  "model": "DRFP + upstream Buchwald-Hartwig XGBoost",
+  "repository": "https://github.com/reymond-group/drfp",
+  "question": "does component order or canonicalisation change a DRFP prediction?",
+  "variants": [
+    {
+      "halide": "I",
+      "repo_order": 77.58910369873047,
+      "earlier_order": 77.58910369873047,
+      "joined_then_canonicalised": 77.01331329345703,
+      "shuffled_runs": [
+        77.58910369873047,
+        77.58910369873047,
+        77.58910369873047,
+        77.58910369873047,
+        77.58910369873047
+      ],
+      "shuffled_stdev": 0.0
+    },
+    {
+      "halide": "Br",
+      "repo_order": 77.76652526855469,
+      "earlier_order": 77.76652526855469,
+      "joined_then_canonicalised": 77.24669647216797,
+      "shuffled_runs": [
+        77.76652526855469,
+        77.76652526855469,
+        77.76652526855469,
+        77.76652526855469,
+        77.76652526855469
+      ],
+      "shuffled_stdev": 0.0
+    },
+    {
+      "halide": "Cl",
+      "repo_order": 30.930381774902344,
+      "earlier_order": 30.930381774902344,
+      "joined_then_canonicalised": 34.051048278808594,
+      "shuffled_runs": [
+        30.930381774902344,
+        30.930381774902344,
+        30.930381774902344,
+        30.930381774902344,
+        30.930381774902344
+      ],
+      "shuffled_stdev": 0.0
+    }
+  ],
+  "conclusion": "DRFP merges reagents into reactants and hashes an unordered set of substructure shingles, so component order cannot change the fingerprint. Only the atom-level representation matters."
+}

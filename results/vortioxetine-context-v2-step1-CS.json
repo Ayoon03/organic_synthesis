@@ -1,0 +1,109 @@
+{
+  "model": "ASKCOS context_recommender v2 (FP)",
+  "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+  "endpoint": "POST /api/v2/condition/FP",
+  "http_status": 200,
+  "request_body": {
+    "smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+    "reagents": [],
+    "n_conditions": 3
+  },
+  "reaction_smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+  "response": [
+    {
+      "agents": [
+        {
+          "smi_or_name": "Brc1ccccc1I",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "Cc1ccc(S)c(C)c1",
+          "role": "REACTANT",
+          "amt": 1.016102910041809
+        },
+        {
+          "smi_or_name": "Cc1ccccc1",
+          "amt": 18.9206600189209
+        },
+        {
+          "smi_or_name": "[Pd]",
+          "amt": 0.02045302838087082
+        },
+        {
+          "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+          "amt": 0.035655077546834946
+        }
+      ],
+      "temperature": 312.85433315634725,
+      "score": 0.06033001138389183
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "Brc1ccccc1I",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "Cc1ccc(S)c(C)c1",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "Cc1ccccc1",
+          "amt": 19.34910774230957
+        },
+        {
+          "smi_or_name": "[Pd]",
+          "amt": 0.02039184793829918
+        },
+        {
+          "smi_or_name": "O=C(C=Cc1ccccc1)C=Cc1ccccc1",
+          "amt": 0.039522428065538406
+        },
+        {
+          "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+          "amt": 0.03146995231509209
+        }
+      ],
+      "temperature": 309.60161554813385,
+      "score": 0.02735283442789796
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "Brc1ccccc1I",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "Cc1ccc(S)c(C)c1",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "Cc1ccccc1",
+          "amt": 19.86418914794922
+        },
+        {
+          "smi_or_name": "[Pd]",
+          "amt": 0.00989049207419157
+        },
+        {
+          "smi_or_name": "CC(C)(C)O[Na]",
+          "amt": 3.413471221923828
+        },
+        {
+          "smi_or_name": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
+          "amt": 0.026697231456637383
+        }
+      ],
+      "temperature": 308.9522637963295,
+      "score": 0.02692521356826032
+    }
+  ],
+  "temperature_unit": "kelvin",
+  "temperature_unit_evidence": "recommender.predict_temperature returns float(y_pred[0][0] * 273.15); endpoint code annotates it \"# Kelvin\"",
+  "note": "Model predictions; not measured experimental conditions."
+}

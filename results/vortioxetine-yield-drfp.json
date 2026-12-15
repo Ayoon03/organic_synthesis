@@ -1,0 +1,65 @@
+{
+  "model": "DRFP + upstream Buchwald-Hartwig XGBoost",
+  "repository": "https://github.com/reymond-group/drfp",
+  "model_file": "repos/drfp/models/buchwald-hartwig-xgb-model.json",
+  "conditions_used": {
+    "pd_catalyst": "O=S(=O)(O[Pd]1~[NH2]C2C=CC=CC=2C2C=CC=CC1=2)C(F)(F)F",
+    "ligand_tBuXPhos": "CC(C)C(C=C(C(C)C)C=C1C(C)C)=C1C2=C(P(C(C)(C)C)C(C)(C)C)C=CC=C2",
+    "base_MTBD": "CN1CCCN2C1=NCCC2",
+    "additive_3-phenylisoxazole": "C1(C2=CC=CC=C2)=NOC=C1",
+    "why": "highest mean-yield ligand/base/additive combination in the Dreher-Doyle FullCV_01 training sheet"
+  },
+  "controls": [
+    {
+      "row": 0,
+      "aryl_halide": "ClC1=NC=CC=C1",
+      "measured_yield_percent": 70.41045785,
+      "predicted_yield_percent": 69.87152862548828
+    },
+    {
+      "row": 500,
+      "aryl_halide": "BrC1=CC=C(CC)C=C1",
+      "measured_yield_percent": 57.33300234,
+      "predicted_yield_percent": 58.573524475097656
+    },
+    {
+      "row": 1500,
+      "aryl_halide": "BrC1=CC=C(C(F)(F)F)C=C1",
+      "measured_yield_percent": 18.74350865,
+      "predicted_yield_percent": 19.607624053955078
+    },
+    {
+      "row": 2500,
+      "aryl_halide": "ClC1=CC=C(C(F)(F)F)C=C1",
+      "measured_yield_percent": 12.78962475,
+      "predicted_yield_percent": 11.07563591003418
+    },
+    {
+      "row": 3900,
+      "aryl_halide": "ClC1=CN=CC=C1",
+      "measured_yield_percent": 2.014671714,
+      "predicted_yield_percent": 1.7626312971115112
+    }
+  ],
+  "vortioxetine_step2": [
+    {
+      "halide": "I",
+      "substrate": "Cc1ccc(Sc2ccccc2I)c(C)c1",
+      "reaction_smiles": "C1CNCCN1.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CN1CCCN2CCCN=C12.Cc1ccc(Sc2ccccc2I)c(C)c1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "predicted_yield_percent": 77.01331329345703
+    },
+    {
+      "halide": "Br",
+      "substrate": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "reaction_smiles": "C1CNCCN1.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CN1CCCN2CCCN=C12.Cc1ccc(Sc2ccccc2Br)c(C)c1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "predicted_yield_percent": 77.24669647216797
+    },
+    {
+      "halide": "Cl",
+      "substrate": "Cc1ccc(Sc2ccccc2Cl)c(C)c1",
+      "reaction_smiles": "C1CNCCN1.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CN1CCCN2CCCN=C12.Cc1ccc(Sc2ccccc2Cl)c(C)c1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "predicted_yield_percent": 34.051048278808594
+    }
+  ],
+  "domain_warning": "Training set varies ONLY the aryl halide (15 monocyclic, para-substituted or pyridyl); the amine is p-toluidine in all 3955 rows. Piperazine (secondary cyclic amine) and an ortho-thioether aryl halide never appear. Predictions for vortioxetine step 2 are a double extrapolation."
+}

@@ -1,0 +1,24 @@
+{
+  "generated_by": "local model runs on this PC",
+  "target": "vortioxetine (Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1)",
+  "out_of_domain_judgements": [
+    {
+      "step": "step 1 (C-S coupling)",
+      "reaction": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "rxn_yields": "OUT OF DOMAIN - no yield reported. Installed checkpoints are suzuki_miyaura and uspto only; neither covers C-S coupling.",
+      "drfp_bh_xgb": "OUT OF DOMAIN - no yield reported. Regressor is trained solely on Buchwald-Hartwig C-N amination (Dreher-Doyle HTE).",
+      "numeric_yield_reported": false
+    },
+    {
+      "step": "step 2 (C-N Buchwald-Hartwig)",
+      "reaction": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "rxn_yields": "OUT OF DOMAIN on this PC - no Buchwald-Hartwig checkpoint installed; only suzuki_miyaura and uspto. No number produced locally.",
+      "drfp_bh_xgb": "IN reaction class, but EXTRAPOLATION on substrate: training set varies only the aryl halide (15 monocyclic para-substituted / pyridyl); the amine is p-toluidine in all 3955 rows. Piperazine and ortho-thioether aryl halides never appear.",
+      "numeric_yield_reported": true
+    }
+  ],
+  "rxn_yields_installed_checkpoints": [
+    "repos/rxn_yields/trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15",
+    "repos/rxn_yields/trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2"
+  ]
+}

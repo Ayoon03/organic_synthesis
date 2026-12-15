@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.request.json
+envs/
+repos/
+wheelhouse/
+*.zip

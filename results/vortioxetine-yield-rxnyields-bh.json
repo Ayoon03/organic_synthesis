@@ -1,0 +1,100 @@
+{
+  "model": "rxn_yields Buchwald-Hartwig FullCV_01_split_2768 checkpoint-1730-epoch-10",
+  "repository": "https://github.com/rxn4chemistry/rxn_yields",
+  "checkpoint_eval_on_its_own_split": {
+    "eval_loss": 0.052964638243585625,
+    "r2": 0.9485352411687722
+  },
+  "normalization": {
+    "mean": 32.70961316731369,
+    "sample_std": 27.162499161167496,
+    "derivation": "FullCV_01 Output (raw percent), rows iloc[:2767] per launch_buchwald_hartwig_training.py (split-1)",
+    "formula": "yield_percent = model_output * sample_std + mean"
+  },
+  "input_order": "ligand.base.piperazine.aryl_halide.Pd.additive>>product",
+  "conditions": {
+    "ligand_tBuXPhos": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1",
+    "base_P2Et": "CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C",
+    "pd_precatalyst": "O=S(=O)([O][Pd]1[c]2ccccc2-c2ccccc2[NH2]~1)C(F)(F)F",
+    "additive_3-phenylisoxazole": "c1ccc(-c2ccon2)cc1"
+  },
+  "predictions": [
+    {
+      "halide": "Br",
+      "reaction_smiles": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1.O=S(=O)([O][Pd]1[c]2ccccc2-c2ccccc2[NH2]~1)C(F)(F)F.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "n_tokens": 225,
+      "unk_tokens": 0,
+      "arrow_tokenized_as_single_token": true,
+      "model_output_standardized": 1.6987582445144653,
+      "yield_percent": 78.85213255896423
+    },
+    {
+      "halide": "I",
+      "reaction_smiles": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.C1CNCCN1.Cc1ccc(Sc2ccccc2I)c(C)c1.O=S(=O)([O][Pd]1[c]2ccccc2-c2ccccc2[NH2]~1)C(F)(F)F.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "n_tokens": 225,
+      "unk_tokens": 0,
+      "arrow_tokenized_as_single_token": true,
+      "model_output_standardized": 1.867437481880188,
+      "yield_percent": 83.43388220241704
+    },
+    {
+      "halide": "Cl",
+      "reaction_smiles": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.C1CNCCN1.Cc1ccc(Sc2ccccc2Cl)c(C)c1.O=S(=O)([O][Pd]1[c]2ccccc2-c2ccccc2[NH2]~1)C(F)(F)F.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "n_tokens": 225,
+      "unk_tokens": 0,
+      "arrow_tokenized_as_single_token": true,
+      "model_output_standardized": 0.7766239643096924,
+      "yield_percent": 53.80466094641828
+    }
+  ],
+  "held_out_control": {
+    "purpose": "rows beyond the training split (iloc>=2767) were never seen in training",
+    "mean_absolute_error_pp": 3.09,
+    "rows": [
+      {
+        "row": 2800,
+        "measured": 6.68,
+        "predicted": 10.27
+      },
+      {
+        "row": 3000,
+        "measured": 70.87,
+        "predicted": 76.43
+      },
+      {
+        "row": 3200,
+        "measured": 70.05,
+        "predicted": 70.88
+      },
+      {
+        "row": 3500,
+        "measured": 0.0,
+        "predicted": 4.31
+      },
+      {
+        "row": 3900,
+        "measured": 2.01,
+        "predicted": 3.19
+      }
+    ],
+    "note": "Consistent with the checkpoint eval r2 of 0.9485. Unlike the DRFP control, these rows are genuinely held out."
+  },
+  "comparison_with_cloud_run": {
+    "cloud_reported": {
+      "Br": 73.88,
+      "I": 81.11,
+      "Cl": 33.16
+    },
+    "this_pc": {
+      "Br": 78.85,
+      "I": 83.43,
+      "Cl": 53.8
+    },
+    "difference_pp": {
+      "Br": 4.97,
+      "I": 2.32,
+      "Cl": 20.64
+    },
+    "tokenisation_here": "225 tokens, 0 [UNK], \">>\" is a single token (id 29)"
+  }
+}

@@ -1,0 +1,77 @@
+# AI 신약 유기합성 기말 프로젝트 — 보티옥세틴 합성 경로 예측
+
+물질 정보를 입력하면 설치된 합성 경로·조건·산출율 예측 모델을 실행하고, 그 실행 근거를 Solar Pro 4에게 넘겨 합성 보고서를 작성하게 하는 skill과 그 실행 기록이다.
+
+- 대상 물질: 보티옥세틴 (vortioxetine), 유리염기
+- SMILES: `Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1`
+- 보고서 작성 모델: **Solar Pro 4** (`solar-pro4`). 다른 모델은 모델 실행·근거 수집·서식 작업까지만 한다.
+
+## 저장소 구성
+
+| 경로 | 내용 |
+|---|---|
+| `skill/solar-synthesis-report/SKILL.md` | 제출 skill. Solar Pro 4가 읽고 보고서를 쓴다. |
+| `skill/solar-synthesis-report/references/runbook.md` | 모델 설치·실행·재현 안내 |
+| `scripts/` | 모델 실행기, 그림 생성, 수치 검증, docx 빌드, 보고서 파이프라인 |
+| `results/` | 각 모델의 실제 실행 결과 JSON |
+| `results/figures/` | 보고서에 들어가는 구조·반응식 그림과 manifest |
+| `results/report/` | 생성된 보고서(Markdown, docx)와 provenance |
+| `docs/START-HERE.ko.md` | 모델별 설치 위치와 검증 상태 |
+| `installation-status.json` | 모델별 커밋, 가중치 해시, 검증 결과 |
+
+## 사용한 예측 모델
+
+| 역할 | 모델 | 원본 저장소 | 이번 과제에서의 실행 상태 |
+|---|---|---|---|
+| 합성 경로 | AiZynthFinder 4.4.1 | https://github.com/MolecularAI/aizynthfinder | 실제 탐색 실행 |
+| 합성 경로 | SynthEx (`submission`) | https://github.com/schwallergroup/synthex/tree/submission | **미실행.** Gemini API 키가 없어 실제 계획 생성을 하지 못했다. 오프라인 replay는 모의 응답 재생이므로 예측 결과로 인용하지 않는다. |
+| 합성 조건 | ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | 실제 추론 실행 |
+| 합성 조건 | Parrot (USPTO Condition enhance) | https://github.com/wangxr0526/Parrot | 실제 추론 실행 |
+| 산출율 | rxn_yields | https://github.com/rxn4chemistry/rxn_yields | 실제 추론 실행 |
+| 반응 지문 + 수율 회귀기 | DRFP | https://github.com/reymond-group/drfp | 실제 추론 실행 |
+
+ASKCOS의 공식 제공 위치는 GitLab이다. QUARC는 별개 모델이며 같은 것으로 표기하지 않는다.
+
+## skill 사용법
+
+1. 모델을 설치한다. `docs/START-HERE.ko.md`와 `install.ps1`을 따른다.
+2. 대상 물질의 모델을 실행해 `results/`에 근거 JSON을 만든다.
+3. 그림을 만든다.
+
+```powershell
+python scripts\make_figures.py --from-routes results\vortioxetine-routes.json --route-rank 1
+```
+
+4. 보고서를 생성하고 검증하고 docx로 만든다. `UPSTAGE_API_KEY`가 필요하다.
+
+```powershell
+$env:UPSTAGE_API_KEY = "<발급받은 키>"
+python scripts\run_report_pipeline.py --revision 1
+```
+
+이 한 줄이 Solar Pro 4 호출, 수치 검증, docx 빌드를 차례로 한다. 키 없이 실행하면 전송 없이 요청 자료만 만든다.
+
+## 보고서 문장을 고치는 방법
+
+보고서 본문은 Solar Pro 4가 쓴 문장 그대로여야 한다. 문체나 내용이 마음에 들지 않으면 **보고서 파일을 직접 고치지 않는다.** `skill/solar-synthesis-report/SKILL.md`의 해당 지침을 다듬고 판 번호를 올려 다시 생성한다.
+
+```powershell
+python scripts\run_report_pipeline.py --revision 2
+```
+
+`scripts/build_report_docx.py`는 Markdown을 docx 서식으로 옮기기만 하고 문장을 바꾸지 않는다. `scripts/check_numbers.py`도 지적만 하고 고치지 않는다.
+
+## 수치 검증
+
+`scripts/check_numbers.py`는 보고서에 적힌 모든 백분율·온도 값을 근거 JSON과 대조한다. 보고서가 쓴 자릿수 그대로 비교하므로 근거에 없는 수치는 통과하지 못한다. 또한 입력 순서 오류로 폐기된 예측값이 다시 등장하면 실패시키고, 보고서가 참조한 그림 파일이 실제로 있는지 확인한다.
+
+### 폐기된 값
+
+`results/vortioxetine-yield-rxnyields-bh.json`의 수율(아이오도 83.43%, 브로모 78.85%, 클로로 53.80%)은 rxn_yields의 입력 성분 순서를 잘못 쓴 결과다. 저장소의 `data.py`가 쓰는 순서(`아릴할라이드.아민.Pd.리간드.염기.첨가제`)로 다시 실행한 `results/vortioxetine-yield-rxnyields-bh-v2.json`이 유효한 값이며, 폐기된 파일은 정정 경위를 남기려고 함께 보관한다.
+
+## 재현 정보
+
+- 환경: Windows 11, CPU
+- 모델별 커밋·가중치 해시: `installation-status.json`
+- Solar 응답 모델 ID, 요청 해시, 토큰 사용량: `results/report/*.provenance.json`
+- API 키는 어떤 파일에도 저장하지 않는다. 환경변수로만 전달한다.

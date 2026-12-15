@@ -1,0 +1,81 @@
+{
+  "model": "rxn_yields Buchwald-Hartwig FullCV_01_split_2768 checkpoint-1730-epoch-10",
+  "repository": "https://github.com/rxn4chemistry/rxn_yields",
+  "convention": {
+    "source": "rxn_yields/data.py generate_buchwald_hartwig_rxns",
+    "order": "aryl_halide.amine.pd_catalyst.ligand.base.additive>>product",
+    "normalisation": "every component canonicalised with Chem.MolToSmiles",
+    "note": "supersedes the earlier ligand.base.amine.aryl_halide.pd.additive ordering in vortioxetine-yield-rxnyields-bh.json"
+  },
+  "normalization": {
+    "mean": 32.70961316731369,
+    "sample_std": 27.162499161167496,
+    "derivation": "FullCV_01 Output percent, iloc[:2767]"
+  },
+  "conditions": {
+    "pd": "O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F",
+    "ligand": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1",
+    "base": "CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C",
+    "additive": "c1ccc(-c2ccon2)cc1",
+    "amine": "C1CNCCN1"
+  },
+  "predictions": [
+    {
+      "halide": "I",
+      "aryl_halide": "Cc1ccc(Sc2ccccc2I)c(C)c1",
+      "reaction_smiles": "Cc1ccc(Sc2ccccc2I)c(C)c1.C1CNCCN1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "n_tokens": 225,
+      "unk_tokens": 0,
+      "yield_percent": 77.56236354533571
+    },
+    {
+      "halide": "Br",
+      "aryl_halide": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+      "reaction_smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1.C1CNCCN1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "n_tokens": 225,
+      "unk_tokens": 0,
+      "yield_percent": 70.10168186343357
+    },
+    {
+      "halide": "Cl",
+      "aryl_halide": "Cc1ccc(Sc2ccccc2Cl)c(C)c1",
+      "reaction_smiles": "Cc1ccc(Sc2ccccc2Cl)c(C)c1.C1CNCCN1.O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F.CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1.CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C.c1ccc(-c2ccon2)cc1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+      "n_tokens": 225,
+      "unk_tokens": 0,
+      "yield_percent": 43.04020171021177
+    }
+  ],
+  "smiles_notation_sensitivity": [
+    {
+      "halide": "I",
+      "n": 30,
+      "mean": 76.98914273059071,
+      "stdev": 2.2067957322166865,
+      "min": 72.51198142095191,
+      "max": 81.08123886868024,
+      "range": 8.569257447728333,
+      "canonical": 77.56236354533571
+    },
+    {
+      "halide": "Br",
+      "n": 30,
+      "mean": 71.05806745448255,
+      "stdev": 3.4686680667848284,
+      "min": 62.119701269071356,
+      "max": 77.00837679848976,
+      "range": 14.888675529418407,
+      "canonical": 70.10168186343357
+    },
+    {
+      "halide": "Cl",
+      "n": 30,
+      "mean": 45.910334446868646,
+      "stdev": 13.44980980126437,
+      "min": 12.008665073509171,
+      "max": 63.90360542669406,
+      "range": 51.894940353184886,
+      "canonical": 43.04020171021177
+    }
+  ],
+  "sensitivity_protocol": "randomize_smiles(random_type=\"rotated\") applied to aryl halide and product only; condition components held at canonical form; seed 20261215"
+}
