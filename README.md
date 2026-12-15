@@ -18,7 +18,8 @@
 | `results/extra-analysis/` | 추가 분석 결과. 물성·온도 상태 판정, 3차원 접근성, MOPAC 입출력 |
 | `results/figures/` | 보고서에 들어가는 구조·반응식 그림과 manifest |
 | `results/figures/cpk/` | CPK 공간 채움 그림, manifest, Discovery Studio용 SDF |
-| `results/report/` | 생성된 보고서(Markdown, docx)와 provenance |
+| `results/report/` | 생성된 보고서(Markdown, docx)와 provenance, 그리고 콘솔용 근거 묶음 |
+| `docs/SOLAR-CONSOLE.ko.md` | **API 키 없이 Solar 콘솔에서 손으로 보고서를 만드는 절차** |
 | `docs/harness-comparison-plan.md` | 같은 skill을 다른 하네스에 넣었을 때의 차이를 비교하는 설계 |
 | `docs/START-HERE.ko.md` | 모델별 설치 위치와 검증 상태 |
 | `docs/SOURCES.md` | 원본 저장소·고정 커밋, 그리고 **커밋하지 않은 1 GB 가중치의 출처와 sha256** |
@@ -73,7 +74,17 @@
 
    이 한 줄이 Solar Pro 4 호출, 수치 검증, docx 빌드를 차례로 한다. 키 없이 실행하면 전송 없이 요청 자료만 만든다.
 
-skill만 따로 쓰려면 `solar-synthesis-report-skill.zip`을 Solar Pro 4에 올리고 `results/`의 근거 JSON을 함께 준다. skill을 고쳤으면 ZIP을 다시 만든다.
+### API 키 없이 콘솔에서 돌릴 때
+
+Solar 웹 콘솔에서 손으로 돌리는 절차는 **[docs/SOLAR-CONSOLE.ko.md](docs/SOLAR-CONSOLE.ko.md)** 에 있다. 무엇을 붙여 넣고, 받은 답이 보고서가 맞는지 어떻게 확인하고, docx로 어떻게 바꾸는지를 순서대로 적어 두었다.
+
+**skill 파일만 주면 보고서가 나오지 않는다.** `SKILL.md`는 지침일 뿐 수치를 담고 있지 않아서, 근거를 함께 주지 않으면 Solar는 쓸 값이 없고 손에 잡히는 다른 것(저장소 설명 등)을 요약한다. 결과가 보고서처럼 보이기 때문에 알아채기 어렵다. 그래서 모든 근거를 한 파일로 묶어 함께 넣는다.
+
+```powershell
+python scripts\make_evidence_bundle.py
+```
+
+`results/report/evidence-bundle.json`(근거 전부)과 `results/report/solar-console-prompt.md`(SKILL.md까지 합쳐 붙여 넣기만 하면 되는 파일)가 생긴다. skill을 고쳤으면 ZIP과 묶음을 다시 만든다.
 
 ```powershell
 python scripts\make_skill_zip.py
