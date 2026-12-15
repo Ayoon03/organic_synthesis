@@ -1,0 +1,521 @@
+{
+ "question": "조건 예측 모델이 추천한 온도에서 용매와 반응물은 어떤 상태인가.",
+ "generator": "scripts/state_analysis.py",
+ "property_sources": {
+  "measured": "results/extra-analysis/substance-properties-pubchem.json (PubChem 실측)",
+  "estimated": "미실행 — EPI Suite 결과 파일이 없다"
+ },
+ "properties": {
+  "bromoiodobenzene": {
+   "name_ko": "1-브로모-2-요오도벤젠",
+   "smiles": "Brc1ccccc1I",
+   "role": "1단계 아릴 할라이드",
+   "pubchem_cid": 11415,
+   "mp": null,
+   "bp": null,
+   "source": "PubChem 측정값"
+  },
+  "dimethylbenzenethiol": {
+   "name_ko": "3,4-다이메틸벤젠싸이올",
+   "smiles": "Cc1ccc(S)c(C)c1",
+   "role": "1단계 싸이올",
+   "pubchem_cid": 83617,
+   "mp": null,
+   "bp": null,
+   "source": "PubChem 측정값"
+  },
+  "intermediate_bromo": {
+   "name_ko": "1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+   "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+   "role": "1단계 생성물 / 2단계 기질 (브로모)",
+   "pubchem_cid": 58398548,
+   "mp": null,
+   "bp": null,
+   "source": "PubChem 측정값"
+  },
+  "intermediate_iodo": {
+   "name_ko": "1-요오도-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+   "smiles": "Cc1ccc(Sc2ccccc2I)c(C)c1",
+   "role": "2단계 기질 대안 (아이오도)",
+   "pubchem_cid": 118430750,
+   "mp": null,
+   "bp": null,
+   "source": "PubChem 측정값"
+  },
+  "piperazine": {
+   "name_ko": "피페라진",
+   "smiles": "C1CNCCN1",
+   "role": "2단계 아민",
+   "pubchem_cid": 4837,
+   "mp": {
+    "celsius": 106.0,
+    "min": 82.5,
+    "max": 106.1,
+    "n_sources": 7
+   },
+   "bp": {
+    "celsius": 146.0,
+    "min": 146.0,
+    "max": 146.1,
+    "n_sources": 5
+   },
+   "source": "PubChem 측정값"
+  },
+  "vortioxetine": {
+   "name_ko": "보티옥세틴 (유리염기)",
+   "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+   "role": "최종 생성물",
+   "pubchem_cid": 9966051,
+   "mp": null,
+   "bp": null,
+   "source": "PubChem 측정값"
+  },
+  "isopropanol": {
+   "name_ko": "2-프로판올",
+   "smiles": "CC(C)O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "pubchem_cid": 3776,
+   "mp": {
+    "celsius": -88.3,
+    "min": -90.0,
+    "max": -87.9,
+    "n_sources": 7
+   },
+   "bp": {
+    "celsius": 82.4,
+    "min": 82.2,
+    "max": 83.0,
+    "n_sources": 8
+   },
+   "source": "PubChem 측정값"
+  },
+  "dmf": {
+   "name_ko": "N,N-다이메틸폼아마이드",
+   "smiles": "CN(C)C=O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "pubchem_cid": 6228,
+   "mp": {
+    "celsius": -60.7,
+    "min": -61.1,
+    "max": -60.3,
+    "n_sources": 8
+   },
+   "bp": {
+    "celsius": 152.8,
+    "min": 152.5,
+    "max": 153.0,
+    "n_sources": 7
+   },
+   "source": "PubChem 측정값"
+  },
+  "water": {
+   "name_ko": "물",
+   "smiles": "O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "pubchem_cid": 962,
+   "mp": {
+    "celsius": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n_sources": 3
+   },
+   "bp": {
+    "celsius": 100.0,
+    "min": 100.0,
+    "max": 100.0,
+    "n_sources": 2
+   },
+   "source": "PubChem 측정값"
+  },
+  "toluene": {
+   "name_ko": "톨루엔",
+   "smiles": "Cc1ccccc1",
+   "role": "용매 (ASKCOS v1·v2, 2단계)",
+   "pubchem_cid": 1140,
+   "mp": {
+    "celsius": -95.0,
+    "min": -95.0,
+    "max": -94.9,
+    "n_sources": 8
+   },
+   "bp": {
+    "celsius": 110.6,
+    "min": 110.5,
+    "max": 111.1,
+    "n_sources": 8
+   },
+   "source": "PubChem 측정값"
+  },
+  "dmso": {
+   "name_ko": "다이메틸설폭사이드",
+   "smiles": "CS(C)=O",
+   "role": "용매 (ASKCOS v1, 2단계)",
+   "pubchem_cid": 679,
+   "mp": {
+    "celsius": 18.5,
+    "min": 17.9,
+    "max": 18.5,
+    "n_sources": 6
+   },
+   "bp": {
+    "celsius": 189.0,
+    "min": 188.9,
+    "max": 189.5,
+    "n_sources": 6
+   },
+   "source": "PubChem 측정값"
+  },
+  "dioxane": {
+   "name_ko": "1,4-다이옥세인",
+   "smiles": "C1COCCO1",
+   "role": "용매 (ASKCOS v1, 2단계)",
+   "pubchem_cid": 31275,
+   "mp": {
+    "celsius": 11.7,
+    "min": 11.7,
+    "max": 12.0,
+    "n_sources": 6
+   },
+   "bp": {
+    "celsius": 101.1,
+    "min": 101.0,
+    "max": 101.5,
+    "n_sources": 6
+   },
+   "source": "PubChem 측정값"
+  },
+  "collidine": {
+   "name_ko": "2,4,6-트라이메틸피리딘 (콜리딘)",
+   "smiles": "Cc1cc(C)nc(C)c1",
+   "role": "용매 (ASKCOS v1, 2단계 구리 조건)",
+   "pubchem_cid": 7953,
+   "mp": {
+    "celsius": -44.5,
+    "min": -44.5,
+    "max": -44.5,
+    "n_sources": 1
+   },
+   "bp": {
+    "celsius": 170.4,
+    "min": 170.4,
+    "max": 170.4,
+    "n_sources": 1
+   },
+   "source": "PubChem 측정값"
+  },
+  "ethylene_glycol": {
+   "name_ko": "에틸렌 글라이콜",
+   "smiles": "OCCO",
+   "role": "첨가제 (ASKCOS v1, 1단계)",
+   "pubchem_cid": 174,
+   "mp": {
+    "celsius": -12.7,
+    "min": -13.0,
+    "max": 7.0,
+    "n_sources": 8
+   },
+   "bp": {
+    "celsius": 197.5,
+    "min": 197.0,
+    "max": 197.8,
+    "n_sources": 7
+   },
+   "source": "PubChem 측정값"
+  }
+ },
+ "conditions": [
+  {
+   "file": "results/vortioxetine-context-step1-CS.json",
+   "step": "step1",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 1,
+   "temperature_c": 94.0,
+   "solvent_smiles": "CC(C)O",
+   "reagents": "OCCO.O=C([O-])[O-].[K+]",
+   "catalyst": "",
+   "solvent": "2-프로판올",
+   "solvent_bp_c": 82.4,
+   "flags": [
+    "용매 끓는점 초과"
+   ],
+   "notes": [
+    "추천 온도 94.0 °C가 2-프로판올의 끓는점 82.4 °C보다 11.6 °C 높다. 상압 플라스크에서는 용매가 끓어 유지할 수 없고, 환류나 가압 반응기가 필요하다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-step1-CS.json",
+   "step": "step1",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 2,
+   "temperature_c": 105.0,
+   "solvent_smiles": "CN(C)C=O",
+   "reagents": "O=C([O-])[O-].[K+]",
+   "catalyst": "",
+   "solvent": "N,N-다이메틸폼아마이드",
+   "solvent_bp_c": 152.8,
+   "flags": [],
+   "notes": [
+    "추천 온도 105.0 °C에서 용매와 반응물 모두 상태 문제가 없다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-step1-CS.json",
+   "step": "step1",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 3,
+   "temperature_c": 78.8,
+   "solvent_smiles": "O",
+   "reagents": "O=C([O-])[O-].[K+]",
+   "catalyst": "",
+   "solvent": "물",
+   "solvent_bp_c": 100.0,
+   "flags": [],
+   "notes": [
+    "추천 온도 78.8 °C에서 용매와 반응물 모두 상태 문제가 없다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-step2-bromo.json",
+   "step": "step2",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 1,
+   "temperature_c": 101.5,
+   "solvent_smiles": "Cc1ccccc1",
+   "reagents": "C1=CC=C(P(C2=CC=CC=C2)C2=C(C3=C(P(C4=CC=CC=C4)C4=CC=CC=C4)C=CC4=C3C=CC=C4)C3=C(C=CC=C3)C=C2)C=C1.CC(C)(C)[O-].[Na+]",
+   "catalyst": "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]",
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [
+    "용매 끓는점 근처",
+    "피페라진 고체"
+   ],
+   "notes": [
+    "추천 온도 101.5 °C가 톨루엔의 끓는점 110.6 °C에서 9.1 °C 아래라 환류에 가깝다.",
+    "피페라진은 녹는점이 106.0 °C라 추천 온도 101.5 °C에서 순물질로는 고체다. 용매에 녹는지가 반응 성립의 전제가 된다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-step2-bromo.json",
+   "step": "step2",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 2,
+   "temperature_c": 89.2,
+   "solvent_smiles": "Cc1ccccc1",
+   "reagents": "CC(C)(C)P(C1=CC=CC=C1C1=CC=CC=C1)C(C)(C)C.CC(C)(C)[O-].[Na+]",
+   "catalyst": "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]",
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [
+    "피페라진 고체"
+   ],
+   "notes": [
+    "피페라진은 녹는점이 106.0 °C라 추천 온도 89.2 °C에서 순물질로는 고체다. 용매에 녹는지가 반응 성립의 전제가 된다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-step2-bromo.json",
+   "step": "step2",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 3,
+   "temperature_c": 104.1,
+   "solvent_smiles": "C1COCCO1",
+   "reagents": "CNCCNC",
+   "catalyst": "",
+   "solvent": "1,4-다이옥세인",
+   "solvent_bp_c": 101.1,
+   "flags": [
+    "용매 끓는점 초과",
+    "피페라진 고체"
+   ],
+   "notes": [
+    "추천 온도 104.1 °C가 1,4-다이옥세인의 끓는점 101.1 °C보다 3.0 °C 높다. 상압 플라스크에서는 용매가 끓어 유지할 수 없고, 환류나 가압 반응기가 필요하다.",
+    "피페라진은 녹는점이 106.0 °C라 추천 온도 104.1 °C에서 순물질로는 고체다. 용매에 녹는지가 반응 성립의 전제가 된다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-step2-iodo.json",
+   "step": "step2_iodo",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 1,
+   "temperature_c": 185.5,
+   "solvent_smiles": "Cc1cc(C)nc(C)c1",
+   "reagents": "",
+   "catalyst": "[OH2--].[Cu+].[Cu+]",
+   "solvent": "2,4,6-트라이메틸피리딘 (콜리딘)",
+   "solvent_bp_c": 170.4,
+   "flags": [
+    "용매 끓는점 초과",
+    "피페라진 기화"
+   ],
+   "notes": [
+    "추천 온도 185.5 °C가 2,4,6-트라이메틸피리딘 (콜리딘)의 끓는점 170.4 °C보다 15.1 °C 높다. 상압 플라스크에서는 용매가 끓어 유지할 수 없고, 환류나 가압 반응기가 필요하다.",
+    "피페라진은 끓는점이 146.0 °C라 추천 온도 185.5 °C에서 기화한다. 밀폐하지 않으면 반응계를 빠져나간다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-step2-iodo.json",
+   "step": "step2_iodo",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 2,
+   "temperature_c": 94.5,
+   "solvent_smiles": "CS(C)=O",
+   "reagents": "CC(=O)[O-].[Cs+]",
+   "catalyst": "",
+   "solvent": "다이메틸설폭사이드",
+   "solvent_bp_c": 189.0,
+   "flags": [
+    "피페라진 고체"
+   ],
+   "notes": [
+    "피페라진은 녹는점이 106.0 °C라 추천 온도 94.5 °C에서 순물질로는 고체다. 용매에 녹는지가 반응 성립의 전제가 된다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-step2-iodo.json",
+   "step": "step2_iodo",
+   "model": "ASKCOS context_recommender v1",
+   "rank": 3,
+   "temperature_c": 112.0,
+   "solvent_smiles": "Cc1ccccc1",
+   "reagents": "O=C([O-])[O-].[Cs+]",
+   "catalyst": "",
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [
+    "용매 끓는점 초과"
+   ],
+   "notes": [
+    "추천 온도 112.0 °C가 톨루엔의 끓는점 110.6 °C보다 1.4 °C 높다. 상압 플라스크에서는 용매가 끓어 유지할 수 없고, 환류나 가압 반응기가 필요하다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-v2-step1-CS.json",
+   "step": "step1",
+   "model": "ASKCOS context_recommender v2 (FP)",
+   "rank": 1,
+   "temperature_c": 39.7,
+   "temperature_source": "312.85 K",
+   "solvent_smiles": "Cc1ccccc1",
+   "agents": [
+    "Cc1ccccc1",
+    "[Pd]",
+    "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1"
+   ],
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [],
+   "notes": [
+    "추천 온도 39.7 °C에서 용매와 반응물 모두 상태 문제가 없다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-v2-step1-CS.json",
+   "step": "step1",
+   "model": "ASKCOS context_recommender v2 (FP)",
+   "rank": 2,
+   "temperature_c": 36.5,
+   "temperature_source": "309.60 K",
+   "solvent_smiles": "Cc1ccccc1",
+   "agents": [
+    "Cc1ccccc1",
+    "[Pd]",
+    "O=C(C=Cc1ccccc1)C=Cc1ccccc1",
+    "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1"
+   ],
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [],
+   "notes": [
+    "추천 온도 36.5 °C에서 용매와 반응물 모두 상태 문제가 없다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-v2-step1-CS.json",
+   "step": "step1",
+   "model": "ASKCOS context_recommender v2 (FP)",
+   "rank": 3,
+   "temperature_c": 35.8,
+   "temperature_source": "308.95 K",
+   "solvent_smiles": "Cc1ccccc1",
+   "agents": [
+    "Cc1ccccc1",
+    "[Pd]",
+    "CC(C)(C)O[Na]",
+    "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1"
+   ],
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [],
+   "notes": [
+    "추천 온도 35.8 °C에서 용매와 반응물 모두 상태 문제가 없다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-v2-step2-bromo.json",
+   "step": "step2",
+   "model": "ASKCOS context_recommender v2 (FP)",
+   "rank": 1,
+   "temperature_c": 53.9,
+   "temperature_source": "327.05 K",
+   "solvent_smiles": "Cc1ccccc1",
+   "agents": [
+    "Cc1ccccc1",
+    "[Pd]",
+    "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1"
+   ],
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [
+    "피페라진 고체"
+   ],
+   "notes": [
+    "피페라진은 녹는점이 106.0 °C라 추천 온도 53.9 °C에서 순물질로는 고체다. 용매에 녹는지가 반응 성립의 전제가 된다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-v2-step2-bromo.json",
+   "step": "step2",
+   "model": "ASKCOS context_recommender v2 (FP)",
+   "rank": 2,
+   "temperature_c": 65.1,
+   "temperature_source": "338.24 K",
+   "solvent_smiles": "Cc1ccccc1",
+   "agents": [
+    "Cc1ccccc1",
+    "CC(=O)[O-].CC(=O)[O-].[Pd+2]",
+    "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1"
+   ],
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [
+    "피페라진 고체"
+   ],
+   "notes": [
+    "피페라진은 녹는점이 106.0 °C라 추천 온도 65.1 °C에서 순물질로는 고체다. 용매에 녹는지가 반응 성립의 전제가 된다."
+   ]
+  },
+  {
+   "file": "results/vortioxetine-context-v2-step2-bromo.json",
+   "step": "step2",
+   "model": "ASKCOS context_recommender v2 (FP)",
+   "rank": 3,
+   "temperature_c": 47.3,
+   "temperature_source": "320.49 K",
+   "solvent_smiles": "Cc1ccccc1",
+   "agents": [
+    "Cc1ccccc1",
+    "[Pd]",
+    "CC(C)(C)O[Na]",
+    "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1"
+   ],
+   "solvent": "톨루엔",
+   "solvent_bp_c": 110.6,
+   "flags": [
+    "피페라진 고체"
+   ],
+   "notes": [
+    "피페라진은 녹는점이 106.0 °C라 추천 온도 47.3 °C에서 순물질로는 고체다. 용매에 녹는지가 반응 성립의 전제가 된다."
+   ]
+  }
+ ]
+}

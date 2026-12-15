@@ -74,6 +74,26 @@ python scripts\run_report_pipeline.py --revision 2
 
 `results/vortioxetine-yield-rxnyields-bh.json`의 수율(아이오도 83.43%, 브로모 78.85%, 클로로 53.80%)은 rxn_yields의 입력 성분 순서를 잘못 쓴 결과다. 저장소의 `data.py`가 쓰는 순서(`아릴할라이드.아민.Pd.리간드.염기.첨가제`)로 다시 실행한 `results/vortioxetine-yield-rxnyields-bh-v2.json`이 유효한 값이며, 폐기된 파일은 정정 경위를 남기려고 함께 보관한다.
 
+## 추가 분석
+
+예측 모델의 출력만으로는 답이 나오지 않는 두 가지 질문을 따로 다룬다. 결과는 `results/extra-analysis/`에 있다.
+
+| 질문 | 방법 | 결과 파일 |
+|---|---|---|
+| 추천한 온도에서 용매와 반응물은 실제로 액체인가 | PubChem 실측 녹는점·끓는점과 대조 (EPI Suite 추정값은 실측값이 없는 물질에만 보충) | `state-analysis.md`, `state-analysis.json` |
+| 1단계는 왜 아이오도 쪽이, 2단계는 왜 질소 하나만 반응하는가 | 최적화한 3차원 구조에서 원자별 노출 면적과 매몰 부피 측정 | `steric-analysis.md`, `steric-analysis.json` |
+
+```powershell
+python scripts\collect_substance_properties.py   # PubChem 실측 물성 수집
+python scripts\state_analysis.py                 # 추천 온도 대조
+python scripts\steric_analysis.py                # 3차원 접근성 측정
+python scripts\make_cpk_figures.py --write-sdf   # CPK 그림과 SDF
+```
+
+`--write-sdf`가 만든 SDF는 Discovery Studio Visualizer에서 같은 구조를 열어 보기 위한 것이다. 보고서에 넣는 그림은 GUI 화면 캡처가 아니라 이 스크립트가 그린 `results/figures/cpk/`의 PNG이며, 그래야 저장소를 돌리는 것만으로 같은 그림이 다시 나온다.
+
+하네스별 결과물 비교는 `docs/harness-comparison-plan.md`에 설계를 두고, 채점은 `scripts/compare_harness_reports.py`가 한다. 보고서 생성이 선행되어야 하므로 `UPSTAGE_API_KEY`가 들어온 뒤에 실행한다.
+
 ## 재현 정보
 
 - 환경: Windows 11, CPU

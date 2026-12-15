@@ -1,0 +1,121 @@
+{
+ "generator": "scripts/steric_analysis.py",
+ "conventions": {
+  "sasa": "RDKit rdFreeSASA, 원자별 용매 접근 가능 표면적. 클수록 노출되어 있다.",
+  "buried_volume": "원자 중심 반지름 3.5 Å 구에서 다른 원자의 반데르발스 부피가 차지한 비율. 클수록 촉매가 접근할 공간이 좁다. 난수 200000점 표본, 시드 고정.",
+  "vdw_radii": "Bondi 반데르발스 반지름",
+  "caveat": "단일 최적화 구조 하나에서 잰 값이다. 회전 가능한 결합이 있는 분자는 입체구조에 따라 값이 달라지므로, 순위 비교에만 쓰고 절대값으로 인용하지 않는다."
+ },
+ "step1_halide_selectivity": {
+  "question": "1단계에서 왜 아이오도 쪽이 먼저 반응하는가 (입체·기하 측면)",
+  "smiles": "Brc1ccccc1I",
+  "method": "ETKDGv3 임베딩 후 MMFF94 최적화",
+  "sites": [
+   {
+    "label": "Br (고리 탄소 1에 결합)",
+    "atom_index": 0,
+    "element": "Br",
+    "sasa_a2": 20.64,
+    "buried_volume_percent": 22.3,
+    "bond_to_ring_carbon_a": 1.901
+   },
+   {
+    "label": "C–Br 결합의 고리 탄소",
+    "atom_index": 1,
+    "element": "C",
+    "sasa_a2": 8.21,
+    "buried_volume_percent": 51.8
+   },
+   {
+    "label": "I (고리 탄소 6에 결합)",
+    "atom_index": 7,
+    "element": "I",
+    "sasa_a2": 21.57,
+    "buried_volume_percent": 19.5,
+    "bond_to_ring_carbon_a": 2.098
+   },
+   {
+    "label": "C–I 결합의 고리 탄소",
+    "atom_index": 6,
+    "element": "C",
+    "sasa_a2": 9.19,
+    "buried_volume_percent": 53.5
+   }
+  ]
+ },
+ "step2_substrate": {
+  "question": "2단계 기질에서 C–Br 자리가 이웃한 싸이오에터 때문에 얼마나 가려져 있는가",
+  "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+  "method": "ETKDGv3 임베딩 후 MMFF94 최적화",
+  "sites": [
+   {
+    "label": "싸이오에터 황",
+    "atom_index": 5,
+    "element": "S",
+    "sasa_a2": 15.68,
+    "buried_volume_percent": 45.7
+   },
+   {
+    "label": "Br",
+    "atom_index": 12,
+    "element": "Br",
+    "sasa_a2": 20.73,
+    "buried_volume_percent": 24.9,
+    "bond_to_ring_carbon_a": 1.904
+   },
+   {
+    "label": "C–Br 결합의 고리 탄소",
+    "atom_index": 11,
+    "element": "C",
+    "sasa_a2": 8.38,
+    "buried_volume_percent": 55.9
+   }
+  ]
+ },
+ "piperazine_nitrogen_selectivity": {
+  "free_piperazine": {
+   "smiles": "C1CNCCN1",
+   "method": "ETKDGv3 임베딩 후 MMFF94 최적화",
+   "sites": [
+    {
+     "label": "N1",
+     "atom_index": 2,
+     "element": "N",
+     "sasa_a2": 5.48,
+     "buried_volume_percent": 40.0
+    },
+    {
+     "label": "N2",
+     "atom_index": 5,
+     "element": "N",
+     "sasa_a2": 5.48,
+     "buried_volume_percent": 40.1
+    }
+   ],
+   "note": "두 질소는 대칭이라 첫 아릴화 전에는 구별되지 않는다. 두 값의 차이는 수치 오차 범위다."
+  },
+  "mono_arylated": {
+   "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+   "method": "ETKDGv3 임베딩 후 MMFF94 최적화",
+   "sites": [
+    {
+     "label": "아릴화된 질소 (N-아릴)",
+     "atom_index": 12,
+     "element": "N",
+     "sasa_a2": 5.56,
+     "buried_volume_percent": 68.4,
+     "n_hydrogens": 0
+    },
+    {
+     "label": "남은 N–H 질소",
+     "atom_index": 15,
+     "element": "N",
+     "sasa_a2": 5.55,
+     "buried_volume_percent": 42.3,
+     "n_hydrogens": 1
+    }
+   ],
+   "note": "첫 아릴화가 끝난 뒤의 분자다. 두 질소 중 어느 쪽이 두 번째 아릴화를 받기 어려운지를 노출 면적과 매몰 부피로 비교한다."
+  }
+ }
+}

@@ -1,0 +1,683 @@
+{
+ "source": "PubChem PUG REST / PUG-View, Experimental Properties",
+ "collected_by": "scripts/collect_substance_properties.py",
+ "note": "측정값이다. 추정값(EPI Suite)과 섞어 쓰지 않는다. 값이 null인 물질은 PubChem에 측정값이 없다는 뜻이며, 추정으로 채우지 않는다.",
+ "substances": [
+  {
+   "key": "bromoiodobenzene",
+   "name_ko": "1-브로모-2-요오도벤젠",
+   "smiles": "Brc1ccccc1I",
+   "role": "1단계 아릴 할라이드",
+   "pubchem_cid": 11415,
+   "melting_point": null,
+   "boiling_point": null
+  },
+  {
+   "key": "dimethylbenzenethiol",
+   "name_ko": "3,4-다이메틸벤젠싸이올",
+   "smiles": "Cc1ccc(S)c(C)c1",
+   "role": "1단계 싸이올",
+   "pubchem_cid": 83617,
+   "melting_point": null,
+   "boiling_point": null
+  },
+  {
+   "key": "intermediate_bromo",
+   "name_ko": "1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+   "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+   "role": "1단계 생성물 / 2단계 기질 (브로모)",
+   "pubchem_cid": 58398548,
+   "lookup_error": "HTTPError: HTTP Error 404: PUGVIEW.NotFound",
+   "melting_point": null,
+   "boiling_point": null
+  },
+  {
+   "key": "intermediate_iodo",
+   "name_ko": "1-요오도-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+   "smiles": "Cc1ccc(Sc2ccccc2I)c(C)c1",
+   "role": "2단계 기질 대안 (아이오도)",
+   "pubchem_cid": 118430750,
+   "lookup_error": "HTTPError: HTTP Error 404: PUGVIEW.NotFound",
+   "melting_point": null,
+   "boiling_point": null
+  },
+  {
+   "key": "piperazine",
+   "name_ko": "피페라진",
+   "smiles": "C1CNCCN1",
+   "role": "2단계 아민",
+   "pubchem_cid": 4837,
+   "melting_point": [
+    {
+     "value": "223 °F (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "106 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "106 °C",
+     "reference": [
+      "O'Neil, M.J. (ed.). The Merck Index - An Encyclopedia of  Chemicals, Drugs, and Biologicals. 13th Edition, Whitehouse  Station, NJ:  Merck and Co., Inc., 2001., p. 1337"
+     ]
+    },
+    {
+     "value": "MP: 82-83 °C /Piperazine hydrochloride monohydrate/",
+     "reference": [
+      "Lide, DR (ed.). CRC Handbook of Chemistry and Physics. 71st ed. Boca Raton, FL: CRC Press Inc., 1990-1991., p. 3-405"
+     ]
+    },
+    {
+     "value": "106 °C",
+     "reference": null
+    },
+    {
+     "value": "106 °C",
+     "reference": ""
+    },
+    {
+     "value": "106 °C",
+     "reference": null
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "295 °F at 760 mmHg (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "146 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "146 °C",
+     "reference": [
+      "O'Neil, M.J. (ed.). The Merck Index - An Encyclopedia of  Chemicals, Drugs, and Biologicals. 13th Edition, Whitehouse  Station, NJ:  Merck and Co., Inc., 2001., p. 1337"
+     ]
+    },
+    {
+     "value": "146 °C",
+     "reference": ""
+    },
+    {
+     "value": "146 °C @760 [mm Hg]",
+     "reference": null
+    }
+   ]
+  },
+  {
+   "key": "vortioxetine",
+   "name_ko": "보티옥세틴 (유리염기)",
+   "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+   "role": "최종 생성물",
+   "pubchem_cid": 9966051,
+   "melting_point": null,
+   "boiling_point": null
+  },
+  {
+   "key": "isopropanol",
+   "name_ko": "2-프로판올",
+   "smiles": "CC(C)O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "pubchem_cid": 3776,
+   "melting_point": [
+    {
+     "value": "-127.3 °F (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "-89.5 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "-87.9 °C",
+     "reference": [
+      "Haynes, W.M. (ed.) CRC Handbook of Chemistry and Physics.   91st ed. Boca Raton, FL: CRC Press Inc., 2010-2011, p. 3-442"
+     ]
+    },
+    {
+     "value": "-90 °C",
+     "reference": ""
+    },
+    {
+     "value": "-127 °F",
+     "reference": null
+    },
+    {
+     "value": "-87.9 °C",
+     "reference": null
+    },
+    {
+     "value": "-127 °F",
+     "reference": null
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "180.5 °F at 760 mmHg (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "82.3 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "82.3 °C at 760 mm Hg",
+     "reference": [
+      "Haynes, W.M. (ed.) CRC Handbook of Chemistry and Physics.   91st ed. Boca Raton, FL: CRC Press Inc., 2010-2011, p. 3-442"
+     ]
+    },
+    {
+     "value": "83 °C",
+     "reference": ""
+    },
+    {
+     "value": "82.0-82.4 °C",
+     "reference": null
+    },
+    {
+     "value": "181 °F",
+     "reference": null
+    },
+    {
+     "value": "82.3 °C @760 [mm Hg]",
+     "reference": null
+    },
+    {
+     "value": "181 °F",
+     "reference": null
+    }
+   ]
+  },
+  {
+   "key": "dmf",
+   "name_ko": "N,N-다이메틸폼아마이드",
+   "smiles": "CN(C)C=O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "pubchem_cid": 6228,
+   "melting_point": [
+    {
+     "value": "-78 °F (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "-60.4 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "-60.3 °C",
+     "reference": [
+      "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 94th Edition. CRC Press LLC, Boca Raton: FL 2013-2014, p. 3-210"
+     ]
+    },
+    {
+     "value": "-60.4 °C",
+     "reference": null
+    },
+    {
+     "value": "-61 °C",
+     "reference": ""
+    },
+    {
+     "value": "-78 °F",
+     "reference": null
+    },
+    {
+     "value": "-60.48 °C",
+     "reference": null
+    },
+    {
+     "value": "-78 °F",
+     "reference": null
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "300 to 313 °F at 760 mmHg (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "153 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "152.8 °C",
+     "reference": [
+      "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 94th Edition. CRC Press LLC, Boca Raton: FL 2013-2014, p. 3-210"
+     ]
+    },
+    {
+     "value": "BP: 76 °C at 39 mm Hg; 25 °C at 3.7 mm Hg",
+     "reference": [
+      "O'Neil, M.J. (ed.). The Merck Index - An Encyclopedia of Chemicals, Drugs, and Biologicals. Cambridge, UK:  Royal Society of Chemistry, 2013., p. 590"
+     ]
+    },
+    {
+     "value": "153 °C",
+     "reference": ""
+    },
+    {
+     "value": "307 °F",
+     "reference": null
+    },
+    {
+     "value": "153 °C @760 [mm Hg]",
+     "reference": null
+    },
+    {
+     "value": "307 °F",
+     "reference": null
+    }
+   ]
+  },
+  {
+   "key": "water",
+   "name_ko": "물",
+   "smiles": "O",
+   "role": "용매 (ASKCOS v1, 1단계)",
+   "pubchem_cid": 962,
+   "melting_point": [
+    {
+     "value": "32 °F",
+     "reference": null
+    },
+    {
+     "value": "0",
+     "reference": [
+      "MSDS"
+     ]
+    },
+    {
+     "value": "0 °C",
+     "reference": [
+      "O'Neil, M.J. (ed.). The Merck Index - An Encyclopedia of Chemicals, Drugs, and Biologicals. Cambridge, UK:  Royal Society of Chemistry, 2013., p. 1868"
+     ]
+    },
+    {
+     "value": "0 °C",
+     "reference": null
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "212 °F at 760 mmHg",
+     "reference": null
+    },
+    {
+     "value": "100",
+     "reference": [
+      "MSDS"
+     ]
+    },
+    {
+     "value": "99.974 °C",
+     "reference": [
+      "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 94th Edition. CRC Press LLC, Boca Raton: FL 2013-2014, p. 4-98"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "toluene",
+   "name_ko": "톨루엔",
+   "smiles": "Cc1ccccc1",
+   "role": "용매 (ASKCOS v1·v2, 2단계)",
+   "pubchem_cid": 1140,
+   "melting_point": [
+    {
+     "value": "-139 °F (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "-94.9 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "-94.9 °C",
+     "reference": [
+      "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 95th Edition. CRC Press LLC, Boca Raton: FL 2014-2015, p. 3-514"
+     ]
+    },
+    {
+     "value": "-95 °C",
+     "reference": null
+    },
+    {
+     "value": "-95 °C",
+     "reference": ""
+    },
+    {
+     "value": "-139 °F",
+     "reference": null
+    },
+    {
+     "value": "-94.95 °C",
+     "reference": null
+    },
+    {
+     "value": "-139 °F",
+     "reference": null
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "231.1 °F at 760 mmHg (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "110.6 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "110.6 °C",
+     "reference": [
+      "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 95th Edition. CRC Press LLC, Boca Raton: FL 2014-2015, p. 3-514"
+     ]
+    },
+    {
+     "value": "110.00 to 111.00 °C. @ 760.00 mm Hg",
+     "reference": [
+      "The Good Scents Company Information System"
+     ]
+    },
+    {
+     "value": "111 °C",
+     "reference": ""
+    },
+    {
+     "value": "232 °F",
+     "reference": null
+    },
+    {
+     "value": "110.63 °C @760 [mm Hg]",
+     "reference": null
+    },
+    {
+     "value": "232 °F",
+     "reference": null
+    }
+   ]
+  },
+  {
+   "key": "dmso",
+   "name_ko": "다이메틸설폭사이드",
+   "smiles": "CS(C)=O",
+   "role": "용매 (ASKCOS v1, 2단계)",
+   "pubchem_cid": 679,
+   "melting_point": [
+    {
+     "value": "65.3 °F (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "18.5 °C",
+     "reference": [
+      "PhysProp"
+     ]
+    },
+    {
+     "value": "18.45 °C",
+     "reference": [
+      "O'Neil, M.J. (ed.). The Merck Index - An Encyclopedia of Chemicals, Drugs, and Biologicals. Cambridge, UK:  Royal Society of Chemistry, 2013., p. 593"
+     ]
+    },
+    {
+     "value": "18.5 °C",
+     "reference": null
+    },
+    {
+     "value": "18.5 °C",
+     "reference": ""
+    },
+    {
+     "value": "17.89 °C",
+     "reference": null
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "372 °F at 760 mmHg (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "63",
+     "reference": [
+      "Smedslund, T.H.; U.S. Patent 2,581,050; January 1,1952; assigned to A.B. Centrallaboratorium Helsinki. Coma, J.G. and Gerttula, V.G.; U.S. Patent 3,045,051; July 17, 1962; assigned to Crown Zellerbach Corp."
+     ]
+    },
+    {
+     "value": "189 °C",
+     "reference": [
+      "O'Neil, M.J. (ed.). The Merck Index - An Encyclopedia of Chemicals, Drugs, and Biologicals. Cambridge, UK:  Royal Society of Chemistry, 2013., p. 593"
+     ]
+    },
+    {
+     "value": "189.00 to 190.00 °C. @ 760.00 mm Hg",
+     "reference": [
+      "The Good Scents Company Information System"
+     ]
+    },
+    {
+     "value": "189 °C",
+     "reference": ""
+    },
+    {
+     "value": "189 °C",
+     "reference": null
+    },
+    {
+     "value": "189 °C @760 [mm Hg]",
+     "reference": null
+    }
+   ]
+  },
+  {
+   "key": "dioxane",
+   "name_ko": "1,4-다이옥세인",
+   "smiles": "C1COCCO1",
+   "role": "용매 (ASKCOS v1, 2단계)",
+   "pubchem_cid": 31275,
+   "melting_point": [
+    {
+     "value": "53.2 °F (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "11.75 °C",
+     "reference": [
+      "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 95th Edition. CRC Press LLC, Boca Raton: FL 2014-2015, p. 3-228"
+     ]
+    },
+    {
+     "value": "12 °C",
+     "reference": ""
+    },
+    {
+     "value": "53 °F",
+     "reference": null
+    },
+    {
+     "value": "11.7 °C",
+     "reference": null
+    },
+    {
+     "value": "53 °F",
+     "reference": null
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "214 °F at 760 mmHg (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "101.2 °C",
+     "reference": [
+      "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 95th Edition. CRC Press LLC, Boca Raton: FL 2014-2015, p. 3-228"
+     ]
+    },
+    {
+     "value": "101 °C",
+     "reference": ""
+    },
+    {
+     "value": "214 °F",
+     "reference": null
+    },
+    {
+     "value": "101.5 °C @760 [mm Hg]",
+     "reference": null
+    },
+    {
+     "value": "214 °F",
+     "reference": null
+    }
+   ]
+  },
+  {
+   "key": "collidine",
+   "name_ko": "2,4,6-트라이메틸피리딘 (콜리딘)",
+   "smiles": "Cc1cc(C)nc(C)c1",
+   "role": "용매 (ASKCOS v1, 2단계 구리 조건)",
+   "pubchem_cid": 7953,
+   "melting_point": [
+    {
+     "value": "-44.5 °C",
+     "reference": [
+      "Lewis, R.J., Sr (Ed.). Hawley's Condensed Chemical  Dictionary. 13th ed. New York, NY: John Wiley & Sons, Inc.  1997., p. 288"
+     ]
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "170.4 °C",
+     "reference": [
+      "Lewis, R.J., Sr (Ed.). Hawley's Condensed Chemical  Dictionary. 13th ed. New York, NY: John Wiley & Sons, Inc.  1997., p. 288"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ethylene_glycol",
+   "name_ko": "에틸렌 글라이콜",
+   "smiles": "OCCO",
+   "role": "첨가제 (ASKCOS v1, 1단계)",
+   "pubchem_cid": 174,
+   "melting_point": [
+    {
+     "value": "9 °F (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "PEG 400: 4-8 °C; PEG 3000: 50-56 °C; PEG 3350: 53-57 °C; PEG 4000: 53-59 °C; PEG 6000:55-61 °C; PEG 8000: 55-62 °C",
+     "reference": null
+    },
+    {
+     "value": "-12.69 °C",
+     "reference": [
+      "Haynes, W.M. (ed.) CRC Handbook of Chemistry and Physics.   91st ed. Boca Raton, FL: CRC Press Inc., 2010-2011, p. 3-232"
+     ]
+    },
+    {
+     "value": "4 - 10 °C",
+     "reference": null
+    },
+    {
+     "value": "-13 °C",
+     "reference": ""
+    },
+    {
+     "value": "9 °F",
+     "reference": null
+    },
+    {
+     "value": "-12.69 °C",
+     "reference": null
+    },
+    {
+     "value": "9 °F",
+     "reference": null
+    }
+   ],
+   "boiling_point": [
+    {
+     "value": "387.7 °F at 760 mmHg (NTP, 1992)",
+     "reference": [
+      "National Toxicology Program, Institute of Environmental Health Sciences, National Institutes of Health (NTP). 1992. National Toxicology Program Chemical Repository Database. Research Triangle Park, North Carolina."
+     ]
+    },
+    {
+     "value": "197.3 °C",
+     "reference": [
+      "Haynes, W.M. (ed.) CRC Handbook of Chemistry and Physics.   91st ed. Boca Raton, FL: CRC Press Inc., 2010-2011, p. 3-232"
+     ]
+    },
+    {
+     "value": "197.00 to 198.00 °C. @ 760.00 mm Hg",
+     "reference": [
+      "The Good Scents Company Information System"
+     ]
+    },
+    {
+     "value": "197 °C",
+     "reference": ""
+    },
+    {
+     "value": "388 °F",
+     "reference": null
+    },
+    {
+     "value": "197.3 °C @760 [mm Hg]",
+     "reference": null
+    },
+    {
+     "value": "388 °F",
+     "reference": null
+    }
+   ]
+  }
+ ]
+}
