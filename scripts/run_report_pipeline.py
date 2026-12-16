@@ -52,6 +52,8 @@ EVIDENCE = [
     "results/extra-analysis/substance-properties-pubchem.json",
     "results/extra-analysis/substance-properties-episuite.json",
     "results/figures/cpk/cpk.manifest.json",
+    # 판단 지점과 각 지점에 걸린 근거. 보고서 "합성 실험에 대한 결론" 장이 여기서 나온다.
+    "results/synthesis-decisions.json",
 ]
 
 
