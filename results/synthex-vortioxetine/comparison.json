@@ -1,0 +1,113 @@
+{
+  "note": "AiZynthFinder와 SynthEx의 보티옥세틴 역합성 결과를 나란히 놓은 대조표. 두 모델의 답을 하나로 합치지 않는다. 원본은 results/vortioxetine-routes-deep.json과 results/synthex-vortioxetine/raw/ 아래 JSON이다.",
+  "target_smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+  "models": {
+    "aizynthfinder": {
+      "version": "4.4.1",
+      "repository": "https://github.com/MolecularAI/aizynthfinder",
+      "method": "USPTO 템플릿 확장 정책 + MCTS, ZINC 재고 대조",
+      "settings": "return_first=false, iteration_limit=500, max_transforms=6",
+      "raw": "results/vortioxetine-routes-deep.json",
+      "routes_generated": 775,
+      "routes_solved_to_stock": 355,
+      "ranking_signal": "템플릿 정책 확률(policy_probability)",
+      "stock_check": "수행. 전구체마다 zinc 재고 여부를 표시한다",
+      "conditions_output": "없음",
+      "self_review": "없음"
+    },
+    "synthex": {
+      "repository": "https://github.com/schwallergroup/synthex/tree/submission",
+      "method": "LLM 에이전트 다단계(전략 생성 → 경로 작성 → 비평 → 편집 → 분석)",
+      "llm_model_used": "gemini-3.1-flash-lite (저장소 기본값 gemini-3.1-pro-preview는 무료 등급 할당량 0으로 호출 불가)",
+      "raw": "results/synthex-vortioxetine/raw/",
+      "routes_generated": 3,
+      "routes_solved_to_stock": null,
+      "ranking_signal": "없음. 점수나 확률을 내지 않는다. 자체 비평의 is_satisfactory 불리언만 있다",
+      "stock_check": "미수행. completion 단계가 꺼져 있어 모든 전구체가 in_stock=false로 기록된다. stitched_routes.json은 빈 배열이다",
+      "conditions_output": "자연어로 제안. 촉매·리간드·염기·용매·온도 범위를 한 문장으로 준다",
+      "self_review": "critic-v2-atom-accounting이 원자 수지를 점검하고 통과/불통과를 판정한다"
+    }
+  },
+  "where_they_diverged": [
+    {
+      "id": "D1",
+      "subject": "채택 경로 지지 여부",
+      "aizynthfinder": "중간체 `Cc1ccc(Sc2ccccc2Br)c(C)c1`를 거쳐 피페라진을 붙이는 2단계 뼈대는 상위 25개 중 9개 경로(6~14위)가 공유한다. 다만 C–S 자리의 이탈기로 Br(12위, 1,2-다이브로모벤젠), F(8위), Cl(14위), 또는 아민(6위, 2-브로모아닐린)을 골랐고, 1-브로모-2-요오도벤젠은 저장된 상위 25개 경로 어디에도 없다. 채택 경로의 1단계를 사람이 문헌식으로 보완한 이유다",
+      "synthex": "경로 1이 채택 경로와 반응식 수준에서 일치한다. 2단계 `Cc1ccc(Sc2ccccc2Br)c(C)c1.C1CNCCN1>>목표`(Pd 촉매 C–N 커플링), 1단계 `Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1`(아이오도 선택적 C–S 커플링). 사람이 문헌에서 가져와야 했던 1-브로모-2-요오도벤젠을 모델이 스스로 제안했다",
+      "verdict": "채택 경로를 지지한다. 서로 다른 두 방법론(템플릿+탐색 / LLM 에이전트)이 같은 2단계 뼈대와 같은 중간체에 도달했다. 갈린 지점은 결합 끊기 자리가 아니라 C–S 자리의 할로겐 선택이고, 아이오도를 고른 쪽은 SynthEx뿐이다. 오쏘 이할로벤젠에서 아이오도가 먼저 치환되는 선택성이 문헌식 1단계의 핵심이므로, 이 한 글자가 실험 설계에서 갈리는 지점이다"
+    },
+    {
+      "id": "D2",
+      "subject": "최상위 후보의 화학적 성립 여부",
+      "aizynthfinder": "정책 확률이 가장 높은 후보(0.5792)가 아릴–NH₂를 이탈기로 삼아 C–S 결합을 끊는다. 질소가 사라지는 성립하지 않는 분해다",
+      "synthex": "세 경로 모두 이탈기로 할로겐(Br, I, F)만 썼다. 아민을 이탈기로 쓰는 분해는 제안하지 않았다",
+      "verdict": "이 항목에서는 SynthEx가 낫다. AiZynthFinder의 순위 신호는 화학적 타당성과 무관하다는 기존 관찰을 뒤집지 않는다"
+    },
+    {
+      "id": "D3",
+      "subject": "제외했던 SNAr 분해",
+      "aizynthfinder": "깊은 탐색 1위가 `Fc1ccccc1N1CCNCC1` + 티올의 SNAr이다. 활성화기 없는 오쏘 아미노아릴 플루오라이드에 티올이 치환된다는 근거가 없어 제외했다(정책 확률 0.0026)",
+      "synthex": "경로 2가 같은 분해다(`Fc1ccccc1N1CCNCC1.Cc1ccc(S)c(C)c1>>목표`). 더구나 자체 비평이 '화학적으로 타당하다(is_satisfactory=true)'로 통과시켰고, 분석 단계는 타당성 등급을 excellent로 매겼으며 K₂CO₃ 또는 NaH, DMF/DMSO, 80~120 °C를 제안했다. 경로 3의 2단계도 1-플루오로-2-요오도벤젠에 피페라진을 SNAr로 붙인다",
+      "verdict": "채택 경로를 지지하지 않는 쪽의 결과다. 두 모델이 같은 SNAr 분해로 수렴했고 SynthEx는 자체 검증까지 통과시켰다. 제외 판단은 이 프로젝트가 활성화기 부재를 근거로 내린 것이며, SynthEx의 비평 단계는 활성화기 유무를 점검 항목으로 삼지 않는다(점검 항목은 원자 수지다). 보고서는 두 모델이 수렴했다는 사실과 제외 근거를 함께 적어야 한다"
+    },
+    {
+      "id": "D4",
+      "subject": "전구체 구입 가능성",
+      "aizynthfinder": "ZINC 재고로 대조해 `Cc1ccc(S)c(C)c1`, `Brc1ccccc1N1CCNCC1` 등 전구체의 재고 여부를 경로마다 표시한다. 355개 경로가 재고까지 풀렸다",
+      "synthex": "판단하지 않는다. 피페라진·싸이올을 포함해 모든 말단 전구체가 in_stock=false로 기록된다. 논문용 stock/policy 자산이 저장소에 없어 completion 단계를 끌 수밖에 없었다",
+      "verdict": "AiZynthFinder만 답할 수 있는 항목이다. SynthEx 경로의 전구체 가용성은 이번 실행으로 확인되지 않았다"
+    },
+    {
+      "id": "D5",
+      "subject": "경로 수와 순위",
+      "aizynthfinder": "775개를 내고 정책 확률로 순위를 매긴다. 순위는 확률이지 타당성 점수가 아니다",
+      "synthex": "3개만 낸다(strategy_count=3). 순위도 점수도 없다. 후보를 폭으로 비교하는 용도로는 쓸 수 없다",
+      "verdict": "탐색 폭은 AiZynthFinder, 후보 하나하나의 서술과 자체 검토는 SynthEx다. 둘은 대체재가 아니다"
+    },
+    {
+      "id": "D6",
+      "subject": "조건 제안",
+      "aizynthfinder": "출력하지 않는다. 조건은 ASKCOS·Parrot가 맡는다",
+      "synthex": "경로 1에 대해 C–N 단계 Pd₂(dba)₃/BINAP/NaOtBu/톨루엔 80~110 °C, C–S 단계 Pd(OAc)₂/Xantphos/DIPEA/1,4-다이옥세인 100 °C를 제안했다",
+      "verdict": "ASKCOS v1이 2단계 브로모 기질에 준 Pd(dba)/Xantphos/NaOtBu 한 벌과 금속·염기 선택이 겹친다. 다만 SynthEx의 다이옥세인 100 °C는 끓는점 101.1 °C 바로 아래이고, ASKCOS v1의 104.1 °C는 끓는점을 넘었다(4장 상태 판정 참조). 두 모델이 같은 용매를 골랐지만 온도에서 갈렸다"
+    }
+  ],
+  "synthex_failures_observed": [
+    {
+      "case": "기본 설정 모델을 호출할 수 없음",
+      "detail": "저장소 기본값 gemini-3.1-pro-preview는 무료 등급에서 할당량이 0이다(429). gemini-3-flash-preview는 503으로 두 번 실패했다. 네 번째 시도에서 gemini-3.1-flash-lite로 교체해 성공했다. 논문 설정 그대로의 재현이 아니다",
+      "evidence": "results/synthex-vortioxetine/run-attempts.json"
+    },
+    {
+      "case": "경로 작성 단계가 빈 경로를 반환",
+      "detail": "routes.json의 경로 2는 status=ok인데 steps가 빈 배열이다. 이후 편집 단계가 한 단계를 채워 넣었고(reviewed_routes.json), 그 단계의 kind는 null로 남았다. 상태 플래그가 실제 산출물과 맞지 않는다",
+      "evidence": "raw/routes.json, raw/reviewed_routes.json"
+    },
+    {
+      "case": "자연어 설명과 기계 판독 연산의 불일치",
+      "detail": "경로 1의 S1 설명문은 '1-(2-브로모페닐)피페라진과 2,4-다이메틸벤젠싸이올 유도체 사이의 부흐발트–하트비히 C–N 커플링'이라고 적었다. 같은 단계의 ops와 reaction_smiles는 아릴 브로마이드 + 피페라진을 짝지어 맞게 처리한다. 사람이 설명문만 읽으면 싸이올로 C–N 결합을 만든다고 오해한다",
+      "evidence": "raw/reviewed_routes.json(steps[0].description vs ops), raw/reviewed_routes.tree.json(reaction_smiles)"
+    },
+    {
+      "case": "RDKit 파싱 오류가 실행 중 반복",
+      "detail": "실행 로그에 `SMILES Parse Error: Failed parsing SMILES 'H'`, `'H*'`, `Can't kekulize mol. Unkekulized atoms: 1 2 3 18 20`이 남았다. 실행은 중단되지 않았으나 LLM이 내놓은 조각 SMILES 일부가 유효하지 않았다는 기록이다",
+      "evidence": "logs/vortioxetine-flashlite.log"
+    },
+    {
+      "case": "자체 비평이 세 경로를 모두 통과시킴",
+      "detail": "critic이 세 경로 전부 is_satisfactory=true, problematic_steps=[]로 판정했다. 제외 대상인 SNAr 경로도 통과했다. 비평 단계의 점검 항목은 원자 수지(balance_check)이며, 활성화기 유무나 문헌 선례는 점검하지 않는다",
+      "evidence": "raw/reviewed_routes.json(final_critique)"
+    }
+  ],
+  "counts_for_report": {
+    "synthex_strategies_generated": 3,
+    "synthex_routes_returned": 3,
+    "synthex_routes_with_steps_at_route_stage": 2,
+    "synthex_routes_passing_self_critique": 3,
+    "synthex_routes_matching_adopted_route": 1,
+    "synthex_routes_matching_excluded_snar": 2,
+    "synthex_stock_checked_precursors": 0,
+    "synthex_api_attempts_total": 4,
+    "synthex_api_attempts_failed": 3
+  }
+}

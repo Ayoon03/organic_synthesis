@@ -1,11 +1,11 @@
 # 합성 모델 실행 안내
 
-확인일: 2026-11-11. Windows CPU 환경. **5개 모델은 실제 추론 성공, SynthEx는 설치 및 오프라인 데모 성공**.
+확인일: 2026-11-11, SynthEx 실제 생성 추가 확인 2026-12-17. Windows CPU 환경. **6개 모델 모두 실제 추론 성공**.
 
 | 모델 | 설치 위치/환경 | 검증 결과 |
 |---|---|---|
 | AiZynthFinder 4.4.1 | `C:\Users\LG\aizynthfinder` / 기존 `.venv` | 아스피린 실제 경로 생성 성공 |
-| SynthEx `submission` | `C:\Users\LG\synthex` / 기존 `.venv` | 오프라인 replay 성공. 실제 생성은 Gemini API 키 필요 |
+| SynthEx `submission` | `C:\Users\LG\synthex` / 기존 `.venv` | 보티옥세틴 실제 경로 생성 성공 (`gemini-3.1-flash-lite`). 저장소 기본 모델은 무료 등급 할당량 0으로 호출 불가 |
 | ASKCOS context_recommender v1 | `repos\context_recommender` / WSL Ubuntu Docker CPU 이미지 | 실제 반응 조건 후보 3개 반환 |
 | Parrot USPTO Condition enhance | `repos\Parrot` / `envs\parrot` | 실제 반응 조건 후보 15개 반환 |
 | rxn_yields Suzuki–Miyaura | `repos\rxn_yields` / `envs\rxn-yields` | 원본 체크포인트 실제 추론 및 정규화 역변환 성공 |
@@ -37,7 +37,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run-model.ps1 -Model synth
 
 결과는 `results` 아래에 저장된다. `-Output '원하는경로.json'`으로 지정할 수 있다. SynthEx의 Output은 JSON 파일 대신 실행 결과 폴더다. `rxn-yields`에 직접 반응을 넣을 때는 `-Smiles '반응물>시약>생성물'`을 추가한다.
 
-SynthEx 실제 생성은 기존 `C:\Users\LG\synthex\.env`의 `GEMINI_API_KEY`를 설정한 뒤 `-Model synthex -Smiles '목표 SMILES'`로 실행한다. 키가 설정되지 않은 현재 상태에서는 실제 생성 검증을 완료했다고 간주하지 않는다.
+SynthEx 실제 생성은 `C:\Users\LG\synthex\.env`의 `GEMINI_API_KEY`를 설정한 뒤 `-Model synthex -Smiles '목표 SMILES'`로 실행한다. 무료 등급 키에서는 저장소 기본 모델(`gemini-3.1-pro-preview`)의 할당량이 0이므로 `-Model`로 flash 계열을 지정해야 한다. 2026-12-17 보티옥세틴 실행은 `gemini-3.1-flash-lite`로 성공했다.
 
 ## 해석 및 재현 기록
 

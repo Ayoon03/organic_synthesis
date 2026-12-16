@@ -1,0 +1,8 @@
+﻿powershell : synthex: error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing 
+high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+At line:1 char:611
++ ... LG\synthex; powershell -NoProfile -ExecutionPolicy Bypass -File .\run ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (synthex: error:...'UNAVAILABLE'}}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

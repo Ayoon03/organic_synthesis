@@ -1,0 +1,156 @@
+[
+  {
+    "strategy_prompt": "Construct the diaryl sulfide linkage via a Buchwald-Hartwig cross-coupling reaction between 2-bromo-N-(2,4-dimethylphenylthio)aniline and piperazine.",
+    "molecule": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][c:2]1[cH:3][cH:4][c:5]([S:6][c:7]2[cH:8][cH:9][cH:10][cH:11][c:12]2[N:13]2[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]2)[c:19]([CH3:20])[cH:21]1",
+    "reaction_smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1.C1CNCCN1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "mapped_reaction_smiles": "[CH3:1][c:2]1[cH:3][cH:4][c:5]([S:6][c:7]2[cH:8][cH:9][cH:10][cH:11][c:12]2[Br:22])[c:19]([CH3:20])[cH:21]1.[NH:13]1[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]1>>[CH3:1][c:2]1[cH:3][cH:4][c:5]([S:6][c:7]2[cH:8][cH:9][cH:10][cH:11][c:12]2[N:13]2[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]2)[c:19]([CH3:20])[cH:21]1",
+    "strategy": "Construct the C-N bond via a Buchwald-Hartwig cross-coupling reaction between 1-(2-bromophenyl)piperazine and 2,4-dimethylbenzenethiol derivative.",
+    "step_rationale": "The target molecule is a diaryl sulfide with a piperazine substituent. The C-N bond between the phenyl ring and the piperazine is a classic target for Buchwald-Hartwig cross-coupling, which is highly efficient for forming aryl-nitrogen bonds.",
+    "reaction_conditions": "The reaction is performed under basic conditions in an aprotic solvent at elevated temperature using a transition-metal catalyst.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "break_bond",
+        "map_a": 12,
+        "map_b": 13
+      },
+      {
+        "op": "add_group",
+        "map_idx": 12,
+        "fragment_smiles": "*Br",
+        "order": 1
+      },
+      {
+        "op": "set_explicit_h",
+        "map_idx": 13,
+        "n": 1
+      }
+    ],
+    "children": [
+      {
+        "molecule": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+        "in_stock": false,
+        "reaction_smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
+        "mapped_reaction_smiles": "[c:7]1([I:23])[cH:8][cH:9][cH:10][cH:11][c:12]1[Br:22].[CH3:1][c:2]1[cH:3][cH:4][c:5]([SH:6])[c:19]([CH3:20])[cH:21]1>>[CH3:1][c:2]1[cH:3][cH:4][c:5]([S:6][c:7]2[cH:8][cH:9][cH:10][cH:11][c:12]2[Br:22])[c:19]([CH3:20])[cH:21]1",
+        "strategy": "Construct the diaryl sulfide linkage via a transition-metal catalyzed C-S cross-coupling reaction between 2,4-dimethylbenzenethiol and 1-bromo-2-iodobenzene.",
+        "step_rationale": "The diaryl sulfide linkage can be efficiently constructed via a transition-metal catalyzed C-S cross-coupling reaction between an aryl halide and a thiol.",
+        "reaction_conditions": "The reaction is performed under basic conditions in an aprotic solvent at elevated temperature using a transition-metal catalyst.",
+        "kind": "key",
+        "ops": [
+          {
+            "op": "break_bond",
+            "map_a": 6,
+            "map_b": 7
+          },
+          {
+            "op": "set_explicit_h",
+            "map_idx": 6,
+            "n": 1
+          },
+          {
+            "op": "add_group",
+            "map_idx": 7,
+            "fragment_smiles": "*I",
+            "order": 1
+          }
+        ],
+        "children": [
+          {
+            "molecule": "Brc1ccccc1I",
+            "in_stock": false
+          },
+          {
+            "molecule": "Cc1ccc(S)c(C)c1",
+            "in_stock": false
+          }
+        ]
+      },
+      {
+        "molecule": "C1CNCCN1",
+        "in_stock": false
+      }
+    ]
+  },
+  {
+    "strategy_prompt": "Form the central C-N bond by performing a nucleophilic aromatic substitution between 1-(2-fluorophenyl)piperazine and 2,4-dimethylbenzenethiol in the presence of a base.",
+    "molecule": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][c:2]1[cH:3][cH:4][c:5]([S:6][c:7]2[cH:8][cH:9][cH:10][cH:11][c:12]2[N:13]2[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]2)[c:19]([CH3:20])[cH:21]1"
+  },
+  {
+    "strategy_prompt": "Assemble the molecule through a copper-catalyzed Ullmann-type coupling reaction between 1-(2-iodophenyl)piperazine and 2,4-dimethylbenzenethiol.",
+    "molecule": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][c:2]1[cH:3][cH:4][c:5]([S:6][c:7]2[cH:8][cH:9][cH:10][cH:11][c:12]2[N:13]2[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]2)[c:19]([CH3:20])[cH:21]1",
+    "reaction_smiles": "Ic1ccccc1N1CCNCC1.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+    "mapped_reaction_smiles": "[c:7]1([I:22])[cH:8][cH:9][cH:10][cH:11][c:12]1[N:13]1[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]1.[CH3:1][c:2]1[cH:3][cH:4][c:5]([SH:6])[c:19]([CH3:20])[cH:21]1>>[CH3:1][c:2]1[cH:3][cH:4][c:5]([S:6][c:7]2[cH:8][cH:9][cH:10][cH:11][c:12]2[N:13]2[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]2)[c:19]([CH3:20])[cH:21]1",
+    "strategy": "Disconnection of the thioether linkage via a copper-catalyzed Ullmann-type coupling between 1-(2-iodophenyl)piperazine and 2,4-dimethylbenzenethiol.",
+    "step_rationale": "The target molecule is a diaryl thioether, which is classically synthesized via a copper-catalyzed coupling of an aryl halide and a thiol.",
+    "reaction_conditions": "The reaction is performed in a polar aprotic solvent at elevated temperatures in the presence of a copper catalyst and a base.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "break_bond",
+        "map_a": 7,
+        "map_b": 6
+      },
+      {
+        "op": "add_group",
+        "map_idx": 7,
+        "fragment_smiles": "I*",
+        "order": 1
+      },
+      {
+        "op": "set_explicit_h",
+        "map_idx": 6,
+        "n": 1
+      }
+    ],
+    "children": [
+      {
+        "molecule": "Ic1ccccc1N1CCNCC1",
+        "in_stock": false,
+        "reaction_smiles": "Fc1ccccc1I.C1CNCCN1>>Ic1ccccc1N1CCNCC1",
+        "mapped_reaction_smiles": "[c:7]1([I:22])[cH:8][cH:9][cH:10][cH:11][c:12]1[F:23].[NH:13]1[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]1>>[c:7]1([I:22])[cH:8][cH:9][cH:10][cH:11][c:12]1[N:13]1[CH2:14][CH2:15][NH:16][CH2:17][CH2:18]1",
+        "strategy": "Disconnection of the piperazine moiety from the 2-iodophenyl ring via nucleophilic aromatic substitution.",
+        "step_rationale": "The 1-(2-iodophenyl)piperazine intermediate can be synthesized via a nucleophilic aromatic substitution between 1-fluoro-2-iodobenzene and piperazine.",
+        "reaction_conditions": "The reaction is performed in a polar aprotic solvent at elevated temperatures in the presence of a base.",
+        "kind": "supporting",
+        "ops": [
+          {
+            "op": "break_bond",
+            "map_a": 12,
+            "map_b": 13
+          },
+          {
+            "op": "add_group",
+            "map_idx": 12,
+            "fragment_smiles": "F*",
+            "order": 1
+          },
+          {
+            "op": "set_explicit_h",
+            "map_idx": 13,
+            "n": 1
+          }
+        ],
+        "children": [
+          {
+            "molecule": "Fc1ccccc1I",
+            "in_stock": false
+          },
+          {
+            "molecule": "C1CNCCN1",
+            "in_stock": false
+          }
+        ]
+      },
+      {
+        "molecule": "Cc1ccc(S)c(C)c1",
+        "in_stock": false
+      }
+    ]
+  }
+]

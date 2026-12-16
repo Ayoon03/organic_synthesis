@@ -1,0 +1,8 @@
+{
+  "origin": "generated",
+  "strategies": [
+    "Construct the diaryl sulfide linkage via a Buchwald-Hartwig cross-coupling reaction between 2-bromo-N-(2,4-dimethylphenylthio)aniline and piperazine.",
+    "Form the central C-N bond by performing a nucleophilic aromatic substitution between 1-(2-fluorophenyl)piperazine and 2,4-dimethylbenzenethiol in the presence of a base.",
+    "Assemble the molecule through a copper-catalyzed Ullmann-type coupling reaction between 1-(2-iodophenyl)piperazine and 2,4-dimethylbenzenethiol."
+  ]
+}

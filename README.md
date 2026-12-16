@@ -35,7 +35,7 @@
 | 역할 | 모델 | 원본 저장소 | 고정 커밋 | 이번 과제에서의 실행 상태 |
 |---|---|---|---|---|
 | 합성 경로 | AiZynthFinder 4.4.1 | https://github.com/MolecularAI/aizynthfinder | `21ff546d5f22` | 실제 탐색 실행 |
-| 합성 경로 | SynthEx (`submission`) | https://github.com/schwallergroup/synthex/tree/submission | `e4ff392ef0e9` | **미실행.** Gemini API 키가 없어 실제 계획 생성을 하지 못했다. 오프라인 replay는 모의 응답 재생이므로 예측 결과로 인용하지 않는다. |
+| 합성 경로 | SynthEx (`submission`) | https://github.com/schwallergroup/synthex/tree/submission | `e4ff392ef0e9` | 실제 계획 생성 실행 (2026-12-17, run_id `f4461918bd074236`). LLM 호출 4회 중 3회 실패 후 `gemini-3.1-flash-lite`로 성공했다. 저장소 기본 모델은 무료 등급 할당량 0으로 쓸 수 없었다. 근거는 `results/synthex-vortioxetine/`. |
 | 합성 조건 | ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | `d3422bf7681d` | 실제 추론 실행 (v1, v2 FP) |
 | 합성 조건 | Parrot (USPTO Condition enhance) | https://github.com/wangxr0526/Parrot | `0fb2325567e2` | 실제 추론 실행 |
 | 산출율 | rxn_yields | https://github.com/rxn4chemistry/rxn_yields | `d9e6b87ce1b8` | 실제 추론 실행 |

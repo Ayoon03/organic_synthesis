@@ -11,7 +11,7 @@
 | 모델 | 원본 | 커밋 | 이번 과제 실행 상태 |
 |---|---|---|---|
 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder | `21ff546d5f22` | 실제 추론 성공 |
-| SynthEx | https://github.com/schwallergroup/synthex/tree/submission | `e4ff392ef0e9` | 오프라인 replay만 성공, 실제 생성은 API 키 필요 |
+| SynthEx | https://github.com/schwallergroup/synthex/tree/submission | `e4ff392ef0e9` | 실제 생성 성공 (2026-12-17, run_id `f4461918bd074236`). LLM은 `gemini-3.1-flash-lite`로 교체해 실행했다 |
 | ASKCOS context_recommender v1 | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | `d3422bf7681d` | 실제 추론 성공 |
 | Parrot | https://github.com/wangxr0526/Parrot | `0fb2325567e2` | 실제 추론 성공 |
 | rxn_yields | https://github.com/rxn4chemistry/rxn_yields | `d9e6b87ce1b8` | 실제 추론 성공 |
@@ -37,7 +37,7 @@
 | `buchwald-hartwig-xgb-model.json` (43.9 MB) | DRFP 회귀기가 없어 수율 예측이 rxn_yields 한쪽만 남는다. 성분 순서 민감도 대조도 못 한다 | `results/vortioxetine-yield-drfp*.json` |
 | MOPAC 23.2.6 본체 | PM6 전하 계산을 할 수 없다. 보고서 5장의 전자적 설명이 빠지고 입체 지표만 남는다. **추정으로 메우지 않고 미실행으로 적는 것이 맞다** | `results/extra-analysis/mopac-pm6-charges.*` |
 | EPI Suite 4.11 본체 | 데스크톱판이 없어도 `scripts/episuite_properties.py`는 EPA가 운영하는 같은 서비스를 호출하므로 추정값은 나온다. 네트워크가 막힌 환경에서만 막힌다 | `results/extra-analysis/substance-properties-episuite.json` |
-| Gemini API 키 | SynthEx가 실제 계획을 생성하지 못한다. 이번 과제에서 실제로 빠진 항목이며, 보고서는 이를 미실행으로 적는다 | 보고서 7장의 미실행 모델 목록 |
+| Gemini API 키 | SynthEx가 실제 계획을 생성하지 못한다. 키를 받아 2026-12-17에 실행을 완료했다. 다만 무료 등급에서는 저장소 기본 모델 `gemini-3.1-pro-preview`의 할당량이 0이라 `gemini-3.1-flash-lite`로 교체해야 했다 | `results/synthex-vortioxetine/run-attempts.json` |
 | `UPSTAGE_API_KEY` | 보고서 자체가 생성되지 않는다. `run_report_pipeline.py`는 전송 없이 요청 자료만 만든다. 콘솔에서 손으로 돌리는 절차는 `docs/SOLAR-CONSOLE.ko.md`에 있다 | `results/report/` |
 
 모델 가중치가 없는 상태에서 "보고서 비슷한 글"이 나오는 것이 가장 위험한 실패 방식이다. 근거

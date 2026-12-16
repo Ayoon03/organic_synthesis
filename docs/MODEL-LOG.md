@@ -17,7 +17,7 @@
 | 모델 | 역할 | 실행 상태 | 물어본 것 | 답한 것 | 답한 비율 | 결과 파일 |
 |---|---|---|---|---|---|---|
 | AiZynthFinder 4.4.1 | 경로 | 실제 탐색 | 목표 1건 | 경로 775개(풀린 경로 355개) | 100% | `results/vortioxetine-routes.json`, `results/vortioxetine-routes-deep.json` |
-| SynthEx (`submission`) | 경로 | **미실행** | 목표 1건 | 0건 | 0% | 없음. 오프라인 replay는 모의 응답이라 결과로 쓰지 않는다 |
+| SynthEx (`submission`) | 경로 | 실제 실행 (API 호출 4회 중 3회 실패 후 성공) | 목표 1건 | 전략 3건, 경로 3건 | 100% (단, 경로 1건은 경로 작성 단계에서 빈 경로) | `results/synthex-vortioxetine/raw/`, 실행 기록 `results/synthex-vortioxetine/run-attempts.json` |
 | ASKCOS context_recommender v1 | 조건 | 실제 추론 | 반응 3건 | 후보 9건, 전부 온도 포함 | 온도 9/9 | `results/vortioxetine-context-step1-CS.json`, `-step2-bromo.json`, `-step2-iodo.json` |
 | ASKCOS context_recommender v2 (FP) | 조건 | 실제 추론 | 반응 2건 | 후보 6건, 전부 온도 포함 | 온도 6/6 | `results/vortioxetine-context-v2-step1-CS.json`, `-v2-step2-bromo.json` |
 | Parrot (USPTO Condition enhance) | 조건 | 실제 추론 | 반응 3건 | 후보 45건, 온도 0건 | 온도 0/45 | `results/vortioxetine-parrot-step1-CS.json`, `-step2-bromo.json`, `-step2-iodo.json` |
@@ -187,6 +187,65 @@ DRFP 회귀기의 학습 데이터 3,955행은 **아릴 할라이드만 바뀐�
 정책 확률이 가장 높은 경로가 화학적으로 틀렸다는 것이 이번 탐색의 가장 분명한 관찰이다. 채택한
 2단계 경로는 모델이 제안한 분해를 그대로 쓴 것이 아니라, 모델이 제시한 결합 끊기 자리를 쓰되
 이탈기를 할로겐으로 바꿔 사람이 다시 구성한 것이다. 보고서는 이 차이를 숨기지 않는다.
+
+### 6-1. SynthEx 실행 기록
+
+출처: `results/synthex-vortioxetine/raw/`(원본 8개 JSON), `results/synthex-vortioxetine/logs/`(실행 로그 4건),
+`results/synthex-vortioxetine/run-attempts.json`(시도 기록), `results/synthex-vortioxetine/comparison.json`(대조표).
+
+| 항목 | 값 |
+|---|---|
+| 저장소·커밋 | `https://github.com/schwallergroup/synthex/tree/submission`, `e4ff392`(+로컬 UTF-8 패치) |
+| 실행 run_id | `f4461918bd074236` |
+| 사용한 LLM | `gemini-3.1-flash-lite` |
+| 저장소 기본 LLM | `gemini-3.1-pro-preview` — **호출 불가** |
+| API 호출 시도 | 4회 (실패 3회: 429 1회, 503 2회) |
+| 생성된 전략 | 3건 |
+| 반환된 경로 | 3건 |
+| 경로 작성 단계에서 단계가 채워진 경로 | 2/3 |
+| 자체 비평을 통과한 경로 | 3/3 |
+| 재고가 확인된 전구체 | 0건 (completion 단계 비활성) |
+
+저장소 기본 모델을 쓰지 못한 것이 이 실행의 첫 번째 제약이다. 무료 등급 API 키에서
+`gemini-3.1-pro`의 할당량은 분당·일일 모두 `limit: 0`으로 설정되어 있어 요청이 거부된다(429).
+대체로 고른 `gemini-3-flash-preview`는 503으로 두 번 끊겼다. 네 번째 시도에서
+`gemini-3.1-flash-lite`로 바꿔 전략 생성부터 분석까지 전 단계가 끝났다. 따라서 이 결과는 논문
+설정 그대로의 재현이 아니며, 경로 품질을 SynthEx 논문 결과와 직접 비교할 수 없다.
+
+두 번째 제약은 AiZynthFinder 후속 탐색(completion) 단계가 꺼져 있다는 점이다. 논문용 stock과
+policy 자산이 저장소에 포함되어 있지 않다. 그 결과 피페라진과 2,4-다이메틸벤젠싸이올을 포함해
+모든 말단 전구체가 `in_stock=false`로 기록되고 `stitched_routes.json`은 빈 배열이다. SynthEx 경로의
+전구체 구입 가능성은 이번 실행으로 확인되지 않았다.
+
+### 6-2. 두 경로 모델이 갈린 지점
+
+두 모델의 답을 하나로 합치지 않는다. 방법론이 다르고, 답할 수 있는 항목도 다르기 때문이다.
+각 행의 근거는 `results/synthex-vortioxetine/comparison.json`의 같은 번호 항목이다.
+
+| 번호 | 항목 | AiZynthFinder | SynthEx | 갈린 지점 |
+|---|---|---|---|---|
+| D1 | 채택 경로 지지 | 상위 25개 중 9개(6~14위)가 중간체 `Cc1ccc(Sc2ccccc2Br)c(C)c1`를 거치는 같은 2단계 뼈대다. C–S 자리 이탈기는 Br·F·Cl 또는 아민을 골랐고 아이오도는 없다 | 경로 1이 채택 경로와 반응식까지 일치한다. `Brc1ccccc1I` + 싸이올 → 브로모 싸이오에터 → 피페라진 C–N 커플링 | 결합 끊기 자리는 두 모델이 같다. 갈린 것은 C–S 자리의 할로겐이며, 문헌식 아이오도를 고른 쪽은 SynthEx뿐이다 |
+| D2 | 최상위 후보의 성립 여부 | 정책 확률 1위(0.5792)가 아릴–NH₂를 이탈기로 삼아 질소를 없앤다 | 세 경로 모두 이탈기로 할로겐만 썼다 | 이 항목에서는 SynthEx가 낫다. 순위 신호와 화학적 타당성이 무관하다는 관찰은 AiZynthFinder 쪽에만 해당한다 |
+| D3 | 제외했던 SNAr 분해 | 깊은 탐색 1위가 `Fc1ccccc1N1CCNCC1` + 싸이올의 SNAr이다. 활성화기가 없어 제외했다 | 경로 2가 같은 분해다. 자체 비평이 통과시켰고 분석 단계가 타당성 등급 `excellent`를 매겼다. 경로 3의 2단계도 1-플루오로-2-요오도벤젠에 피페라진을 SNAr로 붙인다 | **채택 경로를 지지하지 않는 결과다.** 두 모델이 같은 분해로 수렴했고, SynthEx는 자체 검증까지 통과시켰다 |
+| D4 | 전구체 구입 가능성 | ZINC 재고로 대조한다. 355개 경로가 재고까지 풀렸다 | 판단하지 않는다. 전구체 전부 `in_stock=false` | AiZynthFinder만 답할 수 있는 항목이다 |
+| D5 | 경로 수와 순위 | 775개를 내고 정책 확률로 순위를 매긴다 | 3개만 내고 순위도 점수도 없다 | 탐색 폭은 AiZynthFinder, 후보별 서술과 자체 검토는 SynthEx다. 둘은 대체재가 아니다 |
+| D6 | 조건 제안 | 출력하지 않는다 | C–N: Pd₂(dba)₃/BINAP/NaOtBu/톨루엔 80~110 °C. C–S: Pd(OAc)₂/Xantphos/DIPEA/1,4-다이옥세인 100 °C | 금속·염기 선택은 ASKCOS v1의 2단계 브로모 조건과 겹친다. 용매도 같은 다이옥세인인데 SynthEx는 100 °C(끓는점 101.1 °C 아래), ASKCOS v1은 104.1 °C(끓는점 초과)로 갈렸다 |
+
+D3이 이번 대조의 핵심이다. 두 모델은 서로 다른 방법론으로 같은 SNAr 분해에 도달했고, SynthEx의
+비평 단계는 그것을 통과시켰다. 이 프로젝트가 그 경로를 제외한 근거는 활성화기 부재이며, SynthEx의
+비평 항목은 원자 수지(`balance_check`)이지 활성화기나 문헌 선례가 아니다. 보고서는 두 모델이
+수렴했다는 사실과 제외 근거를 함께 적어야 하고, 모델 합의를 타당성의 증거로 쓰지 않는다.
+
+### 6-3. SynthEx에서 관찰된 오류 사례
+
+| 사례 | 어디에 | 무엇이 문제인가 |
+|---|---|---|
+| 기본 설정 모델 호출 불가 | 시도 1 (429), 시도 2·3 (503) | 무료 등급 API 키로는 저장소 기본 모델을 쓸 수 없다. 재현 조건이 사용자의 API 등급에 묶인다 |
+| 빈 경로를 `status=ok`로 반환 | `raw/routes.json` 경로 2 | 단계 배열이 비었는데 성공으로 표시된다. 이후 편집 단계가 한 단계를 채웠고 그 단계의 `kind`는 null로 남았다 |
+| 설명문과 기계 판독 연산의 불일치 | `raw/reviewed_routes.json` 경로 1 S1 | 설명문은 '피페라진과 싸이올 사이의 C–N 커플링'이라고 적었지만 `ops`와 `reaction_smiles`는 아릴 브로마이드 + 피페라진으로 맞게 처리한다. 설명문만 읽으면 오해한다 |
+| 유효하지 않은 조각 SMILES | `logs/vortioxetine-flashlite.log` | `Failed parsing SMILES 'H'`, `'H*'`, `Can't kekulize mol` 경고가 반복된다. 실행은 중단되지 않았다 |
+| 자체 비평이 세 경로를 모두 통과 | `raw/reviewed_routes.json` | 제외 대상 SNAr 경로까지 `is_satisfactory=true`, `problematic_steps=[]`로 통과했다. 비평이 걸러내는 것은 원자 수지뿐이다 |
+| 전구체 재고 판단 없음 | `raw/stitched_routes.json`(빈 배열) | completion 단계가 꺼져 있어 구입 가능성을 답하지 않는다 |
 
 ## 7. 보고서 생성 기록
 

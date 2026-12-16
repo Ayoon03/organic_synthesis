@@ -1,0 +1,19 @@
+﻿powershell : [02:22:45] SMILES Parse Error: syntax error while parsing: H
+At line:1 char:896
++ ... $a -ne 0) { powershell -NoProfile -ExecutionPolicy Bypass -File .\run ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([02:22:45] SMIL...hile parsing: H:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[02:22:45] SMILES Parse Error: Failed parsing SMILES 'H' for input: 'H'
+[02:22:50] Can't kekulize mol.  Unkekulized atoms: 1 2 3 18 20
+[02:22:52] Can't kekulize mol.  Unkekulized atoms: 1 2 3 18 20
+[02:22:59] SMILES Parse Error: syntax error while parsing: H*
+[02:22:59] SMILES Parse Error: Failed parsing SMILES 'H*' for input: 'H*'
+[02:23:01] WARNING: not removing hydrogen atom with dummy atom neighbors
+[02:23:03] WARNING: not removing hydrogen atom with dummy atom neighbors
+[02:23:22] WARNING: not removing hydrogen atom with dummy atom neighbors
+[02:23:22] WARNING: not removing hydrogen atom with dummy atom neighbors
+[02:23:36] WARNING: not removing hydrogen atom with dummy atom neighbors
+[02:23:47] WARNING: not removing hydrogen atom with dummy atom neighbors
+complete run f4461918bd074236: runs\vortioxetine-flashlite\manifest.json
