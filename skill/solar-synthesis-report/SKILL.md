@@ -101,6 +101,35 @@ description: 물질 이름이나 SMILES를 입력받아 설치된 합성 경로�
 
 보고서에 쓰는 모든 수치의 출처는 저장소의 `docs/MODEL-LOG.md` 한 곳에 모여 있다. 그 문서는 각 수치가 어느 결과 JSON의 어느 키에서 나왔는지를 가리킨다. 보고서가 어떤 숫자를 적는다면 그 숫자는 거기 있어야 한다. 근거 묶음과 그 문서가 어긋나면 결과 JSON이 원본이다.
 
+### 출력과 저장
+
+**제출물은 docx 파일이다.** 과제가 요구하는 보고서 형식이 docx 또는 pdf이므로, docx가 만들어지기 전에는 작업이 끝난 것이 아니다. 세션이나 채팅 화면에 본문을 출력한 것은 제출물이 아니다.
+
+Solar는 docx를 직접 만들 수 없고 텍스트만 반환한다. 그래서 중간 단계로 Markdown을 거친다.
+
+```
+results/report/<물질 영문 소문자>-report-r<판 번호>.md     중간 파일. Solar의 원문을 고치지 않고 그대로 담는다
+results/report/<물질 영문 소문자>-report-r<판 번호>.docx   제출물. 위 파일을 scripts/build_report_docx.py가 변환한다
+```
+
+`.md`를 남기는 이유는 두 가지다. `build_report_docx.py`의 입력이고, 본문을 사람이 고치지 않았음을 대조할 수 있는 원문 기록이다. 이 파일 하나만 두고 끝내지 않는다.
+
+실행 경로에 따라 중간 파일을 저장하는 주체가 다르다.
+
+- **API 경로** (`scripts/solar_report.py`, `scripts/run_report_pipeline.py`) — 스크립트가 Solar의 응답을 그대로 위 경로에 쓴다. 따라서 Solar는 **보고서 Markdown 본문만** 답한다. 인사말, 머리말, "아래와 같이 작성했다" 같은 설명, 맺음말을 붙이지 않는다. 답변 전체를 코드펜스로 감싸지도 않는다. 답변 전체가 그대로 파일 내용이 되기 때문이다.
+- **하네스 경로** (에이전트가 이 skill을 읽고 Solar Pro 4를 호출하는 경우) — 하네스가 Solar의 답변을 **한 글자도 고치지 않고** 위 경로에 저장한다. 본문을 세션에 다시 옮겨 적지 않는다. 요약하거나 줄여서 저장하지 않는다. 파일이 생기기 전에는 작업이 끝난 것이 아니다.
+
+중간 파일을 저장한 뒤에는 반드시 다음 두 명령을 차례로 실행해 **docx까지 만든다.** 저장만 하고 끝내지 않는다.
+
+```
+python scripts/check_numbers.py --report <저장한 .md> --evidence <근거...>
+python scripts/build_report_docx.py --markdown <저장한 .md> --output <같은 이름 .docx>
+```
+
+docx 변환이 실패하면 그 오류를 보고한다. `.md`만 만든 채로 완료했다고 답하지 않는다. pdf로 제출하려면 만들어진 docx를 변환한다.
+
+`check_numbers.py`가 근거 없는 수치를 보고하면 `.md`를 직접 고치지 않는다. 이 파일의 지침을 고치고 판 번호를 올려 다시 생성한다.
+
 ### 목차
 
 아래 9개 장을 이 순서로 쓴다. 장 제목은 `##`, 소제목은 `###`를 쓴다.
@@ -294,3 +323,15 @@ description: 물질 이름이나 SMILES를 입력받아 설치된 합성 경로�
 EPI Suite 데스크톱판은 GUI 전용이라 스크립트로 호출할 수 없다. `scripts/episuite_properties.py`는 EPA가 운영하는 같은 EPI Suite 서비스(`https://episuite.dev/api`)를 쓰며, 보고서에는 사용한 모듈과 버전(예: MPBPWIN v1.44)을 적는다.
 
 ASKCOS의 공식 제공 위치는 GitLab이다. 이를 GitHub 주소로 바꾸거나 QUARC를 같은 모델로 표기하지 않는다. Solar 공식 API 문서: https://console.upstage.ai/api/chat
+
+## 완료 점검
+
+작업을 마치며 다음을 답한다. 하나라도 확인하지 못했으면 못 했다고 적는다.
+
+- **제출물 docx의 경로.** 파일이 실제로 생겼는지 확인한 뒤 적는다. 만들지 못했으면 그 사실과 이유를 가장 먼저 적는다. 중간 파일 `.md`의 경로도 함께 적는다
+- 보고서를 작성한 모델의 응답에 적힌 실제 모델 ID와, 생성에 쓴 `reasoning_effort`·`max_tokens`
+- `check_numbers.py` 결과: 확인한 수치 수와 근거를 찾지 못한 수치 수
+- 보고서 필수 내용 세 가지(물질 선택 이유, 경로·조건·수율 결과, 모델 성능과 한계)가 각각 몇 장에 있는지
+- 실행하지 않은 모델과 그 이유
+- `figures.manifest.json`과 `cpk.manifest.json`의 그림을 모두 본문에 넣었는지
+- docx로 변환했을 때 20장 이하인지
