@@ -32,6 +32,9 @@ TARGET = "보티옥세틴 (vortioxetine), 유리염기, SMILES Cc1ccc(Sc2ccccc2N
 EVIDENCE = [
     "installation-status.json",
     "results/vortioxetine-routes-digest.json",
+    # SynthEx 실제 실행. 3장의 "두 경로 모델이 갈린 지점" 소절이 여기서 나온다.
+    "results/synthex-vortioxetine/comparison.json",
+    "results/synthex-vortioxetine/run-attempts.json",
     "results/vortioxetine-context-v2-step1-CS.json",
     "results/vortioxetine-context-v2-step2-bromo.json",
     "results/vortioxetine-context-step1-CS.json",
