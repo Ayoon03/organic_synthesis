@@ -68,13 +68,23 @@ def main():
     ap.add_argument("--prepare-only", action="store_true")
     ap.add_argument("--skip-generate", action="store_true",
                     help="이미 생성된 Markdown으로 검증과 docx 빌드만 다시 한다.")
+    ap.add_argument("--reasoning-effort", default="max",
+                    choices=["none", "minimal", "low", "medium", "high", "xhigh", "max"],
+                    help="Solar reasoning effort. 생략하면 API에서 추론이 꺼지므로 항상 명시해 보낸다. 기본값 max는 SKILL.md의 설정표와 같다.")
+    ap.add_argument("--max-tokens", type=int, default=65536,
+                    help="출력 토큰 예산. 추론 토큰이 여기에 포함되므로 넉넉히 둔다.")
+    ap.add_argument("--tag", default="",
+                    help="추론 수준 비교처럼 같은 revision으로 여러 번 돌릴 때 파일 이름에 붙일 꼬리표 (예: max, medium).")
     args = ap.parse_args()
 
     outdir = ROOT / "results" / "report"
     outdir.mkdir(parents=True, exist_ok=True)
-    md = outdir / ("vortioxetine-report-r%d.md" % args.revision)
-    docx = outdir / ("vortioxetine-report-r%d.docx" % args.revision)
-    checks = outdir / ("vortioxetine-report-r%d.checks.json" % args.revision)
+    stem = "vortioxetine-report-r%d" % args.revision
+    if args.tag:
+        stem += "-" + args.tag
+    md = outdir / (stem + ".md")
+    docx = outdir / (stem + ".docx")
+    checks = outdir / (stem + ".checks.json")
 
     evidence = [str(ROOT / e) for e in EVIDENCE]
 
@@ -85,7 +95,9 @@ def main():
         cmd = [PY, ROOT / "scripts" / "solar_report.py",
                "--target", args.target,
                "--evidence"] + evidence + [
-               "--output", str(md)]
+               "--output", str(md),
+               "--reasoning-effort", args.reasoning_effort,
+               "--max-tokens", str(args.max_tokens)]
         if args.prepare_only:
             cmd.append("--prepare-only")
         r = run(cmd)
