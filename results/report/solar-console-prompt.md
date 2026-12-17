@@ -1897,7 +1897,7 @@ ASKCOS의 공식 제공 위치는 GitLab이다. 이를 GitHub 주소로 바꾸�
     "name": "SynthEx",
     "source": "https://github.com/schwallergroup/synthex/tree/submission",
     "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
-    "status": "offline_replay_pass_live_requires_api_key"
+    "status": "real_inference_pass"
    },
    {
     "name": "ASKCOS context_recommender v1",
@@ -1925,7 +1925,7 @@ ASKCOS의 공식 제공 위치는 GitLab이다. 이를 GitHub 주소로 바꾸�
    }
   ],
   "platform": "Windows CPU; ASKCOS in WSL Ubuntu Docker",
-  "verified_at": "2026-11-11T05:43:07.148899+00:00",
+  "verified_at": "2026-12-17",
   "extra_tools": {
    "MOPAC": "23.2.6 (https://github.com/openmopac/mopac)",
    "EPI Suite": "MPBPWIN v1.44 (EPA EPI Suite 4.11)",
