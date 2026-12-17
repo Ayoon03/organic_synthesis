@@ -40,17 +40,31 @@ def main():
                "합쳐서 1 GB가 넘어 올리지 않았다. 아래 표의 출처에서 받은 뒤 sha256으로 "
                "같은 파일인지 확인하면 된다.\n")
     out.append("검증 시각: `%s`  \n환경: %s\n" % (status.get("verified_at"), status.get("platform")))
+    if status.get("verified_at_note"):
+        out.append("%s\n" % status["verified_at_note"])
 
     out.append("\n## 모델 저장소와 고정 커밋\n")
     out.append("| 모델 | 원본 | 커밋 | 이번 과제 실행 상태 |")
     out.append("|---|---|---|---|")
     for m in status.get("models", []):
+        # status_ko가 있으면 그 말을 쓴다. 경로 생성 모델에 "추론"은 맞지 않는 등
+        # 모델마다 적절한 표현이 달라서다.  note는 그 뒤에 덧붙인다.
+        text = m.get("status_ko") or STATUS_KO.get(m.get("status"), m.get("status"))
+        note = m.get("note")
+        if note:
+            text = "%s (%s)" % (text, note)
         out.append("| %s | %s | `%s` | %s |" % (
-            m.get("name"), m.get("source"), (m.get("commit") or "")[:12],
-            STATUS_KO.get(m.get("status"), m.get("status"))))
+            m.get("name"), m.get("source"), (m.get("commit") or "")[:12], text))
 
     out.append("\n각 커밋에서 실제로 받은 소스·가중치 파일 목록과 Git blob 해시는 실행 환경의 "
                "`source-manifests/` 아래에 있다.\n")
+
+    # 손으로 쓴 "없으면 무엇이 안 되는가" 절.  이 스크립트가 만들어낼 수 있는
+    # 내용이 아니라 사람의 판단이므로 조각 파일로 두고 여기에 끼워 넣는다.
+    # 예전에는 이 절이 SOURCES.md 안에만 있어서, 스크립트를 다시 돌리면 사라졌다.
+    part = ROOT / "docs" / "sources-impact.part.md"
+    if part.exists():
+        out.append("\n" + part.read_text(encoding="utf-8").rstrip() + "\n")
 
     assets = status.get("assets", [])
     total = sum(a.get("bytes", 0) for a in assets)
