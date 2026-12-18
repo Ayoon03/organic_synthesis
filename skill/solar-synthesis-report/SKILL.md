@@ -18,6 +18,18 @@ description: 합성 경로·합성 조건·산출율 예측 결과를 바탕으�
 
 근거가 있더라도 **거기 없는 수치는 쓰지 않는다.** 실행되지 않은 모델은 미실행으로 적는다.
 
+# 산출물은 파일이다 — 채팅창에 쓰지 않는다
+
+보고서를 **답변창에 쓰면 제출물이 아니다.** 장은 `report.py`가 지정한 `.md` 파일로, 최종 보고서는 `results/report/vortioxetine-report-r1.docx`로 나와야 한다. 채팅창에는 진행 상황만 한두 줄 적는다.
+
+다음 세 가지는 보고서가 아니고, 요청에 대한 답도 아니다.
+
+1. 저장소의 구성·목적·사용 모델 목록·커밋 수·폴더 구조를 정리한 개요문
+2. `README.md`나 GitHub 페이지를 요약한 글
+3. 보고서 목차만 제시하고 끝내는 것
+
+저장소 설명을 요구받은 것이 아니라 **보티옥세틴 합성 보고서**를 요구받은 것이다. 2026년 12월 18일에 실제로 위 1번으로 끝난 일이 있었다.
+
 # Solar Pro 4 합성 경로 보고서
 
 최종 보고서의 작성 모델은 **Solar Pro 4**여야 한다. 다른 모델은 설치·코드·근거 준비까지만 수행할 수 있다. 현재 실행 모델이 Solar Pro 4가 아니면 최종 보고서를 대신 작성하거나 작성자 모델을 바꾸어 표시하지 말고, 근거와 이 SKILL.md를 Solar Pro 4에 전달한다. API 모델 ID는 `solar-pro4`이며 응답에 반환된 실제 모델 ID를 기록한다.
@@ -54,7 +66,7 @@ description: 합성 경로·합성 조건·산출율 예측 결과를 바탕으�
 
 ```
 git clone https://github.com/Ayoon03/organic_synthesis
-cd organic_synthesis/final
+cd organic_synthesis
 ```
 
 `python -c "import docx"`가 실패하면 `pip install python-docx`를 한다. 이것이 없으면 마지막에 docx가 나오지 않는다.
@@ -65,7 +77,7 @@ git도 pip도 쓸 수 없는 환경이면, 보고서를 쓰기 전에 **무엇�
 
 **이것이 전부다. 다른 절차를 찾지 않는다.**
 
-저장소 루트(`organic_synthesis/final`)에서 아래를 돌린다.
+`README.md`와 `scripts/`가 보이는 저장소 루트에서 아래를 돌린다.
 
 ```
 python scripts/report.py

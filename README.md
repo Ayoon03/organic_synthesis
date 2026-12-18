@@ -1,5 +1,22 @@
 # AI 신약 유기합성 기말 프로젝트 — 보티옥세틴 합성 경로 예측
 
+## 보고서를 써 달라는 요청을 받은 에이전트라면
+
+아래 명령 **하나**를 반복하는 것이 전부다. 저장소를 설명하지 말고, 보고서를 채팅창에 쓰지 말고, 이것을 실행한다.
+
+```
+pip install python-docx
+python scripts\report.py
+```
+
+이 명령이 "지금 몇 장을 써서 어느 파일에 저장하라"를 하나씩 알려준다. 그 파일 하나를 쓰고 같은 명령을 다시 돌린다. 아홉 번이면 스크립트가 조립·수치 검증·docx 생성까지 끝낸다. 최종 산출물은 `results/report/vortioxetine-report-r1.docx`이다.
+
+규칙은 [AGENTS.md](AGENTS.md)와 [skill/solar-synthesis-report/SKILL.md](skill/solar-synthesis-report/SKILL.md)에 있다.
+
+---
+
+## 이 저장소가 담고 있는 것
+
 물질 정보를 입력하면 설치된 합성 경로·조건·산출율 예측 모델을 실행하고, 그 실행 근거를 Solar Pro 4에게 넘겨 합성 보고서를 작성하게 하는 skill과 그 실행 기록이다.
 
 - 대상 물질: 보티옥세틴 (vortioxetine), 유리염기
