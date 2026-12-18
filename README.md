@@ -84,8 +84,8 @@
 | 1 | `make_evidence_bundle.py` | 근거를 한 파일로 묶고, 장별 프롬프트를 만든다 |
 | 2 | `solar_chapters.py` | 장마다 한 번씩 Solar Pro 4를 부른다 |
 | 3 | `assemble_report.py` | 장을 순서대로 잇고 **그림 아홉 장을 넣는다** |
-| 4 | `check_numbers.py` | 수치와 필수 내용을 검증한다. 지적이 있으면 다음 단계로 가지 않는다 |
-| 5 | `build_report_docx.py` | 제출용 docx를 만든다 |
+| 4 | `check_numbers.py` | 수치와 필수 내용을 검증한다. 지적은 docx 맨 앞 경고 절로 들어간다 |
+| 5 | `build_report_docx.py` | 제출용 docx를 만든다. 검증 지적이 있어도 만든다 |
 
 장 구성과 장별 지시는 `skill/solar-synthesis-report/references/outline.json`에 있다. 그림은 Solar가 넣지 않고 3단계가 넣으므로, Solar가 그림을 언급하지 않아도 그림은 보고서에 들어간다.
 

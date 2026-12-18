@@ -40,6 +40,12 @@ python scripts\make_evidence_bundle.py
 
 아홉 장을 다 모을 때까지 반복한다. 한 장이 마음에 들지 않으면 **그 장만** 다시 받으면 된다.
 
+아홉 번을 다 하기 전에 결과를 먼저 보고 싶으면, 한 장만 저장한 상태에서 `--allow-partial`을 붙여 돌린다. 받은 장은 제대로 들어가고 나머지는 빈 자리로 남은 docx가 나오므로, 문체와 그림 배치를 미리 볼 수 있다.
+
+```powershell
+python scripts\run_report_pipeline.py --revision 2 --skip-generate --allow-partial
+```
+
 받은 답에서 눈으로 볼 것.
 
 - 지정된 장 제목으로 시작하는가. 다른 장까지 쓰지 않았는가.
@@ -76,7 +82,7 @@ python scripts\check_numbers.py --report results\report\vortioxetine-report-r<�
 
 ## 6단계. docx로 만들기
 
-검증을 통과한 다음에만 만든다.
+**검증을 통과하지 못해도 docx는 만든다.** 제출물이 docx인데 파일 자체가 안 나오면 무엇이 잘못됐는지 볼 수조차 없기 때문이다. 대신 지적이 있으면 문서 맨 앞에 "검증 미통과 — 제출 전에 확인할 것" 절이 들어간다. 그 절은 빌드 스크립트가 넣은 것이고 Solar가 쓴 본문이 아니며, **제출본에는 없어야 한다.** 지적을 해결하고 다시 생성하면 저절로 사라진다.
 
 ```powershell
 python scripts\build_report_docx.py --markdown results\report\vortioxetine-report-r<판번호>.md --output results\report\vortioxetine-report-r<판번호>.docx

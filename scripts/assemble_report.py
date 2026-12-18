@@ -53,6 +53,19 @@ def looks_like_prompt(text):
     return [m for m in PROMPT_MARKERS if m in text]
 
 
+def placeholder(chapter, why):
+    """Stand in for a chapter that has not arrived yet.
+
+    Pasting nine chapters before seeing a single page of output is a long way to
+    go on trust.  With --allow-partial the chapters that exist are assembled and
+    the rest leave a visible marker, so one pasted chapter is enough to see a real
+    docx with its figures in place.
+    """
+    return ("## %s\n\n> **이 장은 비어 있다. %s.**\n"
+            "> 제출본에는 이 자리에 Solar Pro 4가 쓴 본문이 들어가야 한다.\n"
+            % (chapter["heading"], why))
+
+
 def figure_line(fig, captions):
     """An image line plus a visible caption paragraph.
 
@@ -148,6 +161,9 @@ def main():
                     help="장별 Markdown이 들어 있는 폴더. 파일 이름은 ch<번호>-*.md 형식이다.")
     ap.add_argument("--output", required=True)
     ap.add_argument("--target", default=None)
+    ap.add_argument("--allow-partial", action="store_true",
+                    help="아직 받지 못한 장이 있어도 조립한다. 빠진 장은 자리 표시로 남는다. "
+                         "한 장만 받아 보고 docx가 어떻게 나오는지 먼저 확인할 때 쓴다.")
     args = ap.parse_args()
 
     outline = chapter_prompt.load_outline()
@@ -163,6 +179,8 @@ def main():
                        if not p.name.endswith(".prompt.md"))
         if not found:
             missing.append(chapter["heading"])
+            if args.allow_partial:
+                parts.append(placeholder(chapter, "아직 생성되지 않았다"))
             continue
         body = found[0].read_text(encoding="utf-8")
         markers = looks_like_prompt(body)
@@ -184,10 +202,11 @@ def main():
         print("  예: --chapters results/report/r2-chapters")
         return 1
 
-    if missing:
+    if missing and not args.allow_partial:
         print("생성되지 않은 장이 있다. 조립을 멈춘다:")
         for m in missing:
             print("  -", m)
+        print("\n받은 장만으로 먼저 docx를 보려면 --allow-partial 을 붙인다.")
         return 1
 
     toc = "\n".join("%d. %s" % (c["id"], c["heading"].split(". ", 1)[-1])
@@ -216,8 +235,14 @@ def main():
     n_figs = sum(len(c.get("figures") or []) for c in outline["chapters"])
     embedded = len(re.findall(r"^!\[", text, flags=re.M))
     print("보고서 조립 완료: %s" % out)
-    print("  장 %d개, %d자" % (len(parts), len(text)))
+    print("  장 %d개, %d자" % (len(parts) - len(missing), len(text)))
     print("  그림 줄 %d개 (장 구성표 기준 %d개)" % (embedded, n_figs))
+    if missing:
+        print("  아직 비어 있는 장 %d개:" % len(missing))
+        for m in missing:
+            print("    -", m)
+        print("  빈 장에 걸린 그림은 그 장이 올 때 함께 들어간다.")
+        return 0
     if embedded != n_figs:
         print("  그림 수가 맞지 않는다. outline.json과 대조한다.")
         return 1
