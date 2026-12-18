@@ -352,10 +352,27 @@ def figures_section():
     }
 
 
+# installation-status.json records what was installed, not what each model is for.
+# Chapter 9 is asked for a 역할 column, so the role has to be in the evidence or the
+# model has to invent it -- and inventing is exactly what the rules forbid.  These
+# are the roles given in SKILL.md's repository table.
+MODEL_ROLES = {
+    "AiZynthFinder": "합성 경로",
+    "SynthEx": "합성 경로 (보조)",
+    "ASKCOS context_recommender v1": "합성 조건",
+    "ASKCOS context_recommender v2": "합성 조건",
+    "Parrot": "합성 조건",
+    "rxn_yields": "산출율",
+    "DRFP + XGBoost": "산출율",
+}
+
+
 def provenance_section():
     install = load("installation-status.json") or {}
     return {
-        "models": [{"name": m.get("name"), "source": m.get("source"),
+        "models": [{"name": m.get("name"),
+                    "role": MODEL_ROLES.get(m.get("name"), "근거에 역할 미기재"),
+                    "source": m.get("source"),
                     "commit": m.get("commit"), "status": m.get("status")}
                    for m in install.get("models", [])],
         "platform": install.get("platform"),

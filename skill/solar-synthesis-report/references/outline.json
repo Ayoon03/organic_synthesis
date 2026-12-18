@@ -24,7 +24,7 @@
    "evidence_keys": ["target", "yields.citation_rules", "conditions.notes"],
    "figures": [],
    "must_contain": ["용어표"],
-   "instruction": "이 장은 뒤의 여덟 장을 읽기 위한 안내다. 세 부분으로 쓴다.\n\n첫째, 이 보고서가 무엇이고 무엇이 아닌지 한 문단. 모든 수치는 AI 모델의 예측값이며 실험으로 확인한 값이 아니라는 점을 적는다.\n\n둘째, 용어표. `용어 | 뜻 | 이것이 뜻하지 않는 것` 세 열짜리 Markdown 표로 쓴다. 최소한 다음 용어를 넣는다: 정책 확률(policy probability), 점수(score), 예측 수율, 적용 범위(applicability domain), 표기 민감성, 매몰 부피(%Vbur). 셋째 열이 이 보고서의 핵심이다. 예를 들어 '점수'는 확률도 수율도 아니라는 것을 적는다.\n\n셋째, 수치를 읽는 규칙을 불릿 서너 개로. 근거 묶음의 `yields.citation_rules`와 `conditions.notes`에 있는 규칙을 그대로 옮긴다.\n\n분량은 A4 한 쪽 안쪽."
+   "instruction": "이 장은 뒤의 여덟 장을 읽기 위한 안내다. 세 부분으로 쓴다.\n\n첫째, 이 보고서가 무엇이고 무엇이 아닌지 한 문단. 모든 수치는 AI 모델의 예측값이며 실험으로 확인한 값이 아니라는 점을 적는다.\n\n둘째, 용어표. `### 용어표`라는 소제목을 그대로 달고(검증이 이 말을 찾는다) 그 아래에 `용어 | 뜻 | 이것이 뜻하지 않는 것` 세 열짜리 Markdown 표로 쓴다. 최소한 다음 용어를 넣는다: 정책 확률(policy probability), 점수(score), 예측 수율, 적용 범위(applicability domain), 표기 민감성, 매몰 부피(%Vbur). 셋째 열이 이 보고서의 핵심이다. 예를 들어 '점수'는 확률도 수율도 아니라는 것을 적는다.\n\n셋째, 수치를 읽는 규칙을 불릿 서너 개로. 근거 묶음의 `yields.citation_rules`와 `conditions.notes`에 있는 규칙을 그대로 옮긴다.\n\n분량은 A4 한 쪽 안쪽."
   },
   {
    "id": 2,

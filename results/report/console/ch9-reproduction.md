@@ -49,36 +49,42 @@
   "models": [
    {
     "name": "AiZynthFinder",
+    "role": "합성 경로",
     "source": "https://github.com/MolecularAI/aizynthfinder",
     "commit": "21ff546d5f22331b078390a2f12dc04defc3f39c",
     "status": "real_inference_pass"
    },
    {
     "name": "SynthEx",
+    "role": "합성 경로 (보조)",
     "source": "https://github.com/schwallergroup/synthex/tree/submission",
     "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
     "status": "real_inference_pass"
    },
    {
     "name": "ASKCOS context_recommender v1",
+    "role": "합성 조건",
     "source": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
     "commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
     "status": "real_inference_pass"
    },
    {
     "name": "Parrot",
+    "role": "합성 조건",
     "source": "https://github.com/wangxr0526/Parrot",
     "commit": "0fb2325567e21011589641544e32427c8244e2a9",
     "status": "real_inference_pass"
    },
    {
     "name": "rxn_yields",
+    "role": "산출율",
     "source": "https://github.com/rxn4chemistry/rxn_yields",
     "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
     "status": "real_inference_pass"
    },
    {
     "name": "DRFP + XGBoost",
+    "role": "산출율",
     "source": "https://github.com/reymond-group/drfp",
     "commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
     "status": "real_inference_pass"
