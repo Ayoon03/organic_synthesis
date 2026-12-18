@@ -1,5 +1,11 @@
 # 실행 및 재현
 
+> **이 문서는 근거를 처음 만들 때의 안내다. 보고서를 다시 만드는 절차가 아니다.**
+> 근거는 이미 `references/evidence-bundle.json`에 동봉되어 있으므로, 보고서를 쓰려고 아래 명령을 돌릴 필요는 없다.
+> 보고서를 만드는 절차는 `SKILL.md`의 0~6절이고, 제출물은 `report/final.docx`다.
+> **이 문서의 명령을 보고서 본문에 옮기지 않는다.** 보고서에는 어떤 실행 명령도 적지 않는다. `install.ps1`, `run-model.ps1`,
+> `make_figures.py`, `UPSTAGE_API_KEY`, `run_report_pipeline.py`는 모델을 설치하고 예측을 처음 돌릴 때 쓰는 것이다.
+
 기본 폴더: Windows `%USERPROFILE%\synthesis-models`. 설치 안내와 검증 상태는 그 폴더의 `START-HERE.ko.md`, `installation-status.json`을 확인한다. 별도의 API 키가 없으면 SynthEx 실제 생성과 Solar API 보고서 작성은 실행할 수 없다.
 
 PowerShell 예시(실제 실행 파일이 설치된 뒤 사용):
@@ -61,9 +67,12 @@ python scripts\make_evidence_bundle.py
 
 `results\report\solar-console-prompt.md`가 생기며, 그 안에 SKILL.md 전문과 모든 근거가 들어 있다. 콘솔에 그대로 붙여 넣으면 된다. 자세한 절차와 받은 답이 보고서인지 확인하는 방법은 `docs/SOLAR-CONSOLE.ko.md`에 있다.
 
-## 보고서 생성 파이프라인
+## 보고서 생성 파이프라인 (보조 경로)
 
-생성, 검증, docx 빌드를 한 번에 돌린다.
+기본 경로는 에이전트가 `SKILL.md` 0~6절을 따라 직접 `report/final.docx`를 쓰는 것이다. API 키도 네트워크도 필요 없다.
+로컬에 저장소가 있고 python을 돌릴 수 있다면 `python scripts/report.py`를 반복하는 것도 같은 결과를 낸다.
+
+아래는 Upstage API로 Solar를 직접 호출할 때만 쓴다. 생성, 검증, docx 빌드를 한 번에 돌린다.
 
 ```powershell
 $env:UPSTAGE_API_KEY = "<발급받은 키>"
