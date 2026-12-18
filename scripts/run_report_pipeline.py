@@ -92,15 +92,20 @@ def main():
     checks = outdir / (stem + ".checks.json")
 
     evidence = [str(ROOT / e) for e in EVIDENCE]
+    chapters_dir = outdir / (stem + "-chapters")
+
+    # The bundle is rebuilt every run so the evidence the chapters see and the
+    # evidence the checks run against cannot drift apart.
+    r = run([PY, ROOT / "scripts" / "make_evidence_bundle.py"])
+    if r.returncode != 0:
+        return r.returncode
 
     if not args.skip_generate:
         if not args.prepare_only and not os.environ.get("UPSTAGE_API_KEY"):
             print("UPSTAGE_API_KEY가 설정되지 않았다. 요청 자료만 준비한다.")
             args.prepare_only = True
-        cmd = [PY, ROOT / "scripts" / "solar_report.py",
-               "--target", args.target,
-               "--evidence"] + evidence + [
-               "--output", str(md),
+        cmd = [PY, ROOT / "scripts" / "solar_chapters.py",
+               "--outdir", str(chapters_dir),
                "--reasoning-effort", args.reasoning_effort,
                "--max-tokens", str(args.max_tokens)]
         if args.prepare_only:
@@ -110,7 +115,17 @@ def main():
             return r.returncode
         if args.prepare_only:
             print("\n요청 자료만 준비했다. 키를 설정한 뒤 --prepare-only 없이 다시 실행한다.")
+            print("콘솔에서 손으로 돌리려면 results/report/console/ 아래 장별 파일을 쓴다.")
             return 0
+
+    # Assembly owns the chapter order and the figures, so neither depends on
+    # what the model remembered to write.
+    r = run([PY, ROOT / "scripts" / "assemble_report.py",
+             "--chapters", str(chapters_dir), "--output", str(md)])
+    if r.returncode != 0:
+        print("\n조립에 실패했다. 빠진 장을 --only 로 다시 생성한다:")
+        print("  python scripts/solar_chapters.py --outdir %s --only <장번호>" % chapters_dir)
+        return r.returncode
 
     if not md.exists():
         print("보고서 Markdown이 없다:", md)
@@ -121,23 +136,45 @@ def main():
              "--evidence"] + evidence)
     verify_rc = r.returncode
 
-    r = run([PY, ROOT / "scripts" / "build_report_docx.py",
-             "--markdown", str(md), "--output", str(docx)])
-    build_rc = r.returncode
+    # A report that fails verification does not become a docx.  Handing over a
+    # polished file that nobody read is how the 2026-12-17 draft got submitted
+    # as if it were finished.
+    build_rc = 0
+    if verify_rc != 0:
+        print("\n검증에서 지적이 나왔다. docx를 만들지 않는다 ->", checks)
+        failed = json.loads(checks.read_text(encoding="utf-8"))["findings"]
+        by_chapter = {}
+        for f in failed:
+            by_chapter.setdefault(f.get("context") or f["kind"], []).append(f["reason"])
+        for where, reasons in list(by_chapter.items())[:12]:
+            print("  [%s]" % where)
+            for reason in reasons[:3]:
+                print("     -", reason)
+    else:
+        r = run([PY, ROOT / "scripts" / "build_report_docx.py",
+                 "--markdown", str(md), "--output", str(docx)])
+        build_rc = r.returncode
 
     print("\n=== 요약 ===")
-    print("Markdown :", md)
-    print("docx     :", docx)
-    print("검증 결과:", "통과" if verify_rc == 0 else "지적 사항 있음 -> " + str(checks))
+    print("장별 원문 :", chapters_dir)
+    print("Markdown  :", md)
+    print("docx      :", docx if verify_rc == 0 else "(검증 미통과로 생성 안 함)")
+    print("검증 결과 :", "통과" if verify_rc == 0 else "지적 사항 있음 -> " + str(checks))
     if verify_rc != 0:
-        print("\n지적 사항은 보고서를 직접 고쳐서 해결하지 않는다.")
-        print("skill/solar-synthesis-report/SKILL.md의 해당 지침을 다듬고")
-        print("  python scripts/run_report_pipeline.py --revision %d" % (args.revision + 1))
-        print("로 다시 생성한다.")
-    prov = md.with_suffix(".provenance.json")
+        print("\n보고서 본문을 직접 고쳐서 해결하지 않는다. 고칠 곳은 둘 중 하나다.")
+        print("  1. 한두 장만 문제라면 그 장의 지시를 outline.json에서 다듬고 그 장만 다시 생성한다:")
+        print("       python scripts/solar_chapters.py --outdir %s --only <장번호> --overwrite"
+              % chapters_dir)
+        print("       python scripts/run_report_pipeline.py --revision %d --skip-generate"
+              % args.revision)
+        print("  2. 전체가 문제라면 SKILL.md와 outline.json을 다듬고 판 번호를 올려 다시 돌린다:")
+        print("       python scripts/run_report_pipeline.py --revision %d" % (args.revision + 1))
+    prov = chapters_dir / "chapters.provenance.json"
     if prov.exists():
         p = json.loads(prov.read_text(encoding="utf-8"))
-        print("작성 모델:", p.get("author_model"), "| 응답 ID:", p.get("response_id"))
+        models = {c.get("author_model") for c in p.get("chapters", [])}
+        print("작성 모델:", ", ".join(sorted(m for m in models if m)),
+              "| 장 %d개" % len(p.get("chapters", [])))
     return 0 if (verify_rc == 0 and build_rc == 0) else 2
 
 

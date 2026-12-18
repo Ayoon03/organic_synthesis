@@ -28,6 +28,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+OUTLINE = ROOT / "skill" / "solar-synthesis-report" / "references" / "outline.json"
 
 # Values produced by an input ordering that the repository's own data.py showed to
 # be wrong (ligand.base.amine.aryl_halide.pd.additive).  They were replaced by the
@@ -91,6 +92,128 @@ def supported(literal, raw_values):
         if v > 250 and round(v - 273.15, nd) == round(val, nd):
             return True
     return False
+
+
+# Words that only appear when the model has written about the repository rather
+# than about the synthesis.  The 2026-12-17 report was full of them and every
+# number check passed, because a document with no numbers has no wrong numbers.
+MANUAL_WORDS = [
+    "저장소 구성", "저장소 구조", "디렉토리 구조", "주요 디렉토리", "주요 파일",
+    "이 저장소는", "본 저장소는", "폴더 구조", "스타", "포크", "클론",
+]
+
+# Self-praise belongs to a repository pitch, not to a chapter on model limits.
+PRAISE_WORDS = ["모범적", "신뢰도가 높", "우수하다", "뛰어나다", "훌륭하", "체계적으로 구축"]
+
+
+def chapter_slices(text, outline):
+    """Split the report at its chapter headings, in outline order."""
+    spans = {}
+    marks = []
+    for chapter in outline["chapters"]:
+        num = chapter["heading"].split(".", 1)[0]
+        pattern = re.compile(r"^#{1,3}\s*%s\.\s" % re.escape(num), re.M)
+        found = list(pattern.finditer(text))
+        # Skip a match inside the table of contents, which is not a heading.
+        marks.append((chapter, found[0].start() if found else None))
+    for i, (chapter, start) in enumerate(marks):
+        if start is None:
+            spans[chapter["id"]] = None
+            continue
+        nxt = None
+        for _, later in marks[i + 1:]:
+            if later is not None and later > start:
+                nxt = later
+                break
+        spans[chapter["id"]] = text[start:nxt] if nxt else text[start:]
+    return spans
+
+
+def check_required(text):
+    """What the report must contain, not just what it must not.
+
+    The number checks alone cannot tell a report from a repository manual: a
+    document that cites no numbers breaks no number rule.  These checks fail on
+    what is absent — the chapters, the confirmed yields, the figures — which is
+    exactly how the 2026-12-17 run went wrong.
+    """
+    outline = json.loads(OUTLINE.read_text(encoding="utf-8"))
+    findings = []
+    spans = chapter_slices(text, outline)
+
+    for chapter in outline["chapters"]:
+        body = spans.get(chapter["id"])
+        if body is None:
+            findings.append({
+                "severity": "error", "kind": "missing_chapter",
+                "value": None, "unit": None,
+                "reason": "장이 통째로 없다: " + chapter["heading"],
+                "context": chapter["heading"],
+            })
+            continue
+        if len(body.strip()) < 400:
+            findings.append({
+                "severity": "error", "kind": "empty_chapter",
+                "value": None, "unit": None,
+                "reason": "장이 너무 짧다 (%d자): %s" % (len(body.strip()), chapter["heading"]),
+                "context": chapter["heading"],
+            })
+        for needle in chapter.get("must_contain") or []:
+            if needle not in body:
+                findings.append({
+                    "severity": "error", "kind": "missing_required_content",
+                    "value": None, "unit": None,
+                    "reason": "%s에 반드시 들어가야 할 '%s'가 없다." % (chapter["heading"], needle),
+                    "context": chapter["heading"],
+                })
+
+    # The three confirmed step-2 yields.  The last report carried only the
+    # retracted ones, which the old checks would have flagged but nothing
+    # required the real values to be there at all.
+    for value in ("77.56", "70.10", "43.04"):
+        if value not in text:
+            findings.append({
+                "severity": "error", "kind": "missing_confirmed_yield",
+                "value": float(value), "unit": "%",
+                "reason": "확정 수율 %s %%가 보고서에 없다." % value,
+                "context": "",
+            })
+
+    expected_figs = sum(len(c.get("figures") or []) for c in outline["chapters"])
+    actual_figs = len(re.findall(r"^!\[", text, flags=re.M))
+    if actual_figs < expected_figs:
+        findings.append({
+            "severity": "error", "kind": "missing_figures",
+            "value": actual_figs, "unit": None,
+            "reason": "그림이 %d장이어야 하는데 %d장이다. 조립 단계(assemble_report.py)를 거쳤는지 확인한다."
+                      % (expected_figs, actual_figs),
+            "context": "",
+        })
+
+    for word in MANUAL_WORDS:
+        if word in text:
+            findings.append({
+                "severity": "error", "kind": "repository_manual",
+                "value": None, "unit": None,
+                "reason": "저장소 설명서에나 나오는 말이 보고서에 있다: '%s'. 근거 없이 저장소를 "
+                          "요약한 글일 수 있다." % word,
+                "context": " ".join(text[max(0, text.find(word) - 60):
+                                         text.find(word) + 60].split()),
+            })
+
+    limits = spans.get(8)
+    if limits:
+        for word in PRAISE_WORDS:
+            if word in limits:
+                findings.append({
+                    "severity": "error", "kind": "self_praise_in_limits",
+                    "value": None, "unit": None,
+                    "reason": "한계를 다루는 8장에 자평이 들어 있다: '%s'." % word,
+                    "context": " ".join(limits[max(0, limits.find(word) - 60):
+                                               limits.find(word) + 60].split()),
+                })
+
+    return findings
 
 
 def main():
@@ -172,6 +295,8 @@ def main():
                 "reason": "보고서가 참조한 그림 파일이 results/figures 에 없다: " + ref,
                 "context": ref,
             })
+
+    findings.extend(check_required(text))
 
     report = {
         "report": str(Path(args.report).resolve()),

@@ -73,19 +73,42 @@
    python scripts\run_report_pipeline.py --revision 1
    ```
 
-   이 한 줄이 Solar Pro 4 호출, 수치 검증, docx 빌드를 차례로 한다. 키 없이 실행하면 전송 없이 요청 자료만 만든다.
+   이 한 줄이 근거 묶음 생성, 장별 Solar Pro 4 호출, 조립, 수치 검증, docx 빌드를 차례로 한다. 키 없이 실행하면 전송 없이 요청 자료만 만든다.
+
+### 보고서는 장별로 생성된다
+
+보고서는 아홉 장이고 **한 장씩 따로 호출해 만든다.** 한 번에 아홉 장을 요구하면 뒤쪽 지시가 지켜지지 않는다. 2026-12-17 생성본이 그 실패였다. 장 구성이 바뀌고, 확정 수율이 하나도 안 들어가고, 그림이 한 장도 docx에 박히지 않았다.
+
+| 단계 | 스크립트 | 하는 일 |
+|---|---|---|
+| 1 | `make_evidence_bundle.py` | 근거를 한 파일로 묶고, 장별 프롬프트를 만든다 |
+| 2 | `solar_chapters.py` | 장마다 한 번씩 Solar Pro 4를 부른다 |
+| 3 | `assemble_report.py` | 장을 순서대로 잇고 **그림 아홉 장을 넣는다** |
+| 4 | `check_numbers.py` | 수치와 필수 내용을 검증한다. 지적이 있으면 다음 단계로 가지 않는다 |
+| 5 | `build_report_docx.py` | 제출용 docx를 만든다 |
+
+장 구성과 장별 지시는 `skill/solar-synthesis-report/references/outline.json`에 있다. 그림은 Solar가 넣지 않고 3단계가 넣으므로, Solar가 그림을 언급하지 않아도 그림은 보고서에 들어간다.
+
+한 장만 다시 만들려면 전체를 다시 돌릴 필요가 없다.
+
+```powershell
+python scripts\solar_chapters.py --outdir results\report\r1-chapters --only 8 --overwrite
+python scripts\run_report_pipeline.py --revision 1 --skip-generate
+```
 
 ### API 키 없이 콘솔에서 돌릴 때
 
-Solar 웹 콘솔에서 손으로 돌리는 절차는 **[docs/SOLAR-CONSOLE.ko.md](docs/SOLAR-CONSOLE.ko.md)** 에 있다. 무엇을 붙여 넣고, 받은 답이 보고서가 맞는지 어떻게 확인하고, docx로 어떻게 바꾸는지를 순서대로 적어 두었다.
-
-**skill 파일만 주면 보고서가 나오지 않는다.** `SKILL.md`는 지침일 뿐 수치를 담고 있지 않아서, 근거를 함께 주지 않으면 Solar는 쓸 값이 없고 손에 잡히는 다른 것(저장소 설명 등)을 요약한다. 결과가 보고서처럼 보이기 때문에 알아채기 어렵다. 그래서 모든 근거를 한 파일로 묶어 함께 넣는다.
+Solar 웹 콘솔에서 손으로 돌리는 절차는 **[docs/SOLAR-CONSOLE.ko.md](docs/SOLAR-CONSOLE.ko.md)** 에 있다. 장마다 한 번씩, 아홉 번 붙여 넣는다.
 
 ```powershell
 python scripts\make_evidence_bundle.py
 ```
 
-`results/report/evidence-bundle.json`(근거 전부)과 `results/report/solar-console-prompt.md`(SKILL.md까지 합쳐 붙여 넣기만 하면 되는 파일)가 생긴다. skill을 고쳤으면 ZIP과 묶음을 다시 만든다.
+`results/report/console/ch1..ch9*.md`가 생긴다. 각 파일 안에 그 장의 지시와 그 장이 쓸 근거가 함께 들어 있으므로, 파일 하나를 통째로 붙여 넣으면 된다. 가장 큰 장도 4만 자 아래다.
+
+**skill만 건네도 보고서가 나온다.** 같은 명령이 `skill/solar-synthesis-report/references/evidence-bundle.json`도 함께 쓴다. 근거가 skill 안에 동봉되므로, 교수가 ZIP 하나만 받아도 보티옥세틴 보고서를 재현할 수 있다. 근거가 입력에 없으면 `SKILL.md`의 맨 앞 멈춤 조건이 걸려 Solar는 "근거 묶음 없음"이라고만 답하고 보고서를 쓰지 않는다. 근거 없이 쓰인 글은 겉보기에 보고서와 비슷해서 더 위험하기 때문이다.
+
+skill을 고쳤으면 ZIP과 묶음을 다시 만든다.
 
 ```powershell
 python scripts\make_skill_zip.py
@@ -93,7 +116,10 @@ python scripts\make_skill_zip.py
 
 ## 보고서 문장을 고치는 방법
 
-보고서 본문은 Solar Pro 4가 쓴 문장 그대로여야 한다. 문체나 내용이 마음에 들지 않으면 **보고서 파일을 직접 고치지 않는다.** `skill/solar-synthesis-report/SKILL.md`의 해당 지침을 다듬고 판 번호를 올려 다시 생성한다.
+보고서 본문은 Solar Pro 4가 쓴 문장 그대로여야 한다. 문체나 내용이 마음에 들지 않으면 **보고서 파일을 직접 고치지 않는다.** 고칠 곳은 둘 중 하나다.
+
+1. 한 장의 내용이나 문체가 문제라면 `references/outline.json`의 그 장 `instruction`을 다듬고 그 장만 다시 생성한다.
+2. 모든 장에 걸친 문제라면 `skill/solar-synthesis-report/SKILL.md`의 문체·사실 규칙을 다듬고 판 번호를 올려 다시 생성한다.
 
 ```powershell
 python scripts\run_report_pipeline.py --revision 2

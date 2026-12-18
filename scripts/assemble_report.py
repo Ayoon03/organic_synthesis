@@ -1,0 +1,196 @@
+# -*- coding: utf-8 -*-
+"""Stitch the per-chapter answers into one report and put the figures in.
+
+Two jobs, both of which used to be the model's and should never have been.
+
+Figures.  The old prompt asked Solar to write the Markdown image lines itself,
+and build_report_docx.py embedded whatever lines it found.  On 2026-12-17 Solar
+wrote none, so the docx carried zero figures and the readability marks went with
+them.  Here the image lines come from outline.json instead: every figure listed
+for a chapter is inserted whether or not Solar mentioned it.  Solar writes the
+sentences under a figure; it does not decide whether the figure exists.
+
+Chapter order and the table of contents.  Asking for nine chapters in one answer
+produced ten chapters in a different order.  Each chapter is generated on its
+own and assembled here in outline order, so the layout cannot drift.
+
+Output: one Markdown file, ready for check_numbers.py and build_report_docx.py.
+"""
+
+import sys as _sys
+if hasattr(_sys.stdout, "reconfigure"):
+    _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+import argparse
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+sys_path_root = Path(__file__).resolve().parent
+if str(sys_path_root) not in _sys.path:
+    _sys.path.insert(0, str(sys_path_root))
+
+import chapter_prompt
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def figure_line(fig, captions):
+    """An image line plus a visible caption paragraph.
+
+    The alt text is kept to '그림 N' on purpose.  Markdown image syntax has no
+    escape for brackets, and one manifest caption contains
+    '1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠'; with the caption in the alt text the
+    ']' ended the alt early and build_report_docx.py stopped recognising the
+    line as an image, so that figure vanished from the docx without a word.
+    The caption now sits under the figure where a reader can see it anyway.
+    """
+    caption = captions.get(fig["path"], "")
+    line = "![그림 %s](%s)" % (fig["number"], fig["path"])
+    if caption:
+        return line + "\n\n*" + caption.replace("*", "") + "*"
+    return line
+
+
+def load_captions():
+    """Captions come from the figure manifests, not from the model."""
+    captions = {}
+    for rel, prefix in (("results/figures/figures.manifest.json", "figures/"),
+                        ("results/figures/cpk/cpk.manifest.json", "figures/cpk/")):
+        path = ROOT / rel
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for fig in data.get("figures", []):
+            captions[prefix + fig["file"]] = fig.get("caption", "")
+    return captions
+
+
+def strip_model_images(text):
+    """Drop any image line the model wrote.
+
+    It was told not to write them.  If it does anyway the path is usually
+    invented, and a wrong path becomes a missing figure in the docx.
+    """
+    return "\n".join(line for line in text.splitlines()
+                     if not re.match(r"^\s*!\[", line))
+
+
+def place_figures(body, figures, captions):
+    """Insert this chapter's figures, wherever the chapter put their captions."""
+    lines = body.splitlines()
+    placed = set()
+
+    for fig in figures:
+        if fig.get("position") != "body":
+            continue
+        # The chapter was asked for '### 그림 <번호> 설명'.  Put the image just
+        # above that heading so the sentences read as its caption.
+        pattern = re.compile(r"^#{2,4}\s*그림\s*%s\b" % re.escape(str(fig["number"])))
+        for i, line in enumerate(lines):
+            if pattern.match(line):
+                lines.insert(i, figure_line(fig, captions) + "\n")
+                placed.add(fig["path"])
+                break
+
+    top = [figure_line(f, captions) for f in figures
+           if f.get("position") == "top" and f["path"] not in placed]
+    for f in figures:
+        if f.get("position") == "top":
+            placed.add(f["path"])
+
+    # Anything the chapter never referred to still goes in, at the end, with the
+    # manifest caption.  A figure is never silently dropped.
+    tail = [figure_line(f, captions) for f in figures if f["path"] not in placed]
+
+    out = []
+    if top:
+        out.extend(top + [""])
+    out.extend(lines)
+    if tail:
+        out.extend(["", "<!-- 본문에서 언급되지 않아 장 끝에 넣은 그림 -->"] + tail)
+    return "\n".join(out)
+
+
+def normalise_heading(body, heading):
+    """Guarantee the chapter opens with its outline heading, exactly once."""
+    lines = body.strip().splitlines()
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if lines and re.match(r"^#{1,3}\s", lines[0]):
+        lines[0] = "## " + heading
+    else:
+        lines.insert(0, "## " + heading)
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--chapters", required=True,
+                    help="장별 Markdown이 들어 있는 폴더. 파일 이름은 ch<번호>-*.md 형식이다.")
+    ap.add_argument("--output", required=True)
+    ap.add_argument("--target", default=None)
+    args = ap.parse_args()
+
+    outline = chapter_prompt.load_outline()
+    captions = load_captions()
+    chapters_dir = Path(args.chapters).resolve()
+    target = args.target or outline["target"]["name_ko"]
+
+    missing = []
+    parts = []
+    for chapter in outline["chapters"]:
+        found = sorted(chapters_dir.glob("ch%d-*.md" % chapter["id"]))
+        if not found:
+            missing.append(chapter["heading"])
+            continue
+        body = found[0].read_text(encoding="utf-8")
+        body = strip_model_images(body)
+        body = normalise_heading(body, chapter["heading"])
+        body = place_figures(body, chapter.get("figures") or [], captions)
+        parts.append(body)
+
+    if missing:
+        print("생성되지 않은 장이 있다. 조립을 멈춘다:")
+        for m in missing:
+            print("  -", m)
+        return 1
+
+    toc = "\n".join("%d. %s" % (c["id"], c["heading"].split(". ", 1)[-1])
+                    for c in outline["chapters"])
+    header = """# %s 합성 경로 예측 보고서
+
+| 항목 | 내용 |
+|---|---|
+| 대상 물질 | %s |
+| SMILES | `%s` |
+| 작성 모델 | Solar Pro 4 (`solar-pro4`) |
+| 작성일 | %s |
+| 저장소 | https://github.com/Ayoon03/organic_synthesis |
+
+## 목차
+
+%s
+""" % (target, outline["target"]["name_ko"], outline["target"]["smiles"],
+       date.today().isoformat(), toc)
+
+    out = Path(args.output).resolve()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    text = header + "\n" + "\n\n".join(parts) + "\n"
+    out.write_text(text, encoding="utf-8")
+
+    n_figs = sum(len(c.get("figures") or []) for c in outline["chapters"])
+    embedded = len(re.findall(r"^!\[", text, flags=re.M))
+    print("보고서 조립 완료: %s" % out)
+    print("  장 %d개, %d자" % (len(parts), len(text)))
+    print("  그림 줄 %d개 (장 구성표 기준 %d개)" % (embedded, n_figs))
+    if embedded != n_figs:
+        print("  그림 수가 맞지 않는다. outline.json과 대조한다.")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    _sys.exit(main())
