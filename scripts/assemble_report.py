@@ -181,7 +181,7 @@ def main():
             print("  - %s  (프롬프트 표지: '%s')" % (name, marker))
         print("\nresults/report/console/ 은 콘솔에 붙여 넣을 프롬프트 폴더다.")
         print("콘솔에서 받은 답변을 따로 저장한 폴더를 --chapters 에 넘긴다.")
-        print("  예: --chapters results/report/r1-chapters")
+        print("  예: --chapters results/report/r2-chapters")
         return 1
 
     if missing:

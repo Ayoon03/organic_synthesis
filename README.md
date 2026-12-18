@@ -92,8 +92,8 @@
 한 장만 다시 만들려면 전체를 다시 돌릴 필요가 없다.
 
 ```powershell
-python scripts\solar_chapters.py --outdir results\report\r1-chapters --only 8 --overwrite
-python scripts\run_report_pipeline.py --revision 1 --skip-generate
+python scripts\solar_chapters.py --outdir results\report\r2-chapters --only 8 --overwrite
+python scripts\run_report_pipeline.py --revision 2 --skip-generate
 ```
 
 ### API 키 없이 콘솔에서 돌릴 때

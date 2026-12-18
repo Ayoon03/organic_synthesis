@@ -92,7 +92,14 @@ def main():
     checks = outdir / (stem + ".checks.json")
 
     evidence = [str(ROOT / e) for e in EVIDENCE]
-    chapters_dir = outdir / (stem + "-chapters")
+    # Named the way docs/SOLAR-CONSOLE.ko.md and SKILL.md tell a person to name it,
+    # so the folder the pipeline writes and the folder someone fills in by hand from
+    # the console are the same one.
+    # The tag stays in the name so a reasoning-level comparison (same revision,
+    # several tags) does not have each run reuse the previous run's chapters:
+    # solar_chapters.py skips a chapter file that already exists.
+    chapters_dir = outdir / ("r%d%s-chapters"
+                             % (args.revision, "-" + args.tag if args.tag else ""))
 
     # The bundle is rebuilt every run so the evidence the chapters see and the
     # evidence the checks run against cannot drift apart.
