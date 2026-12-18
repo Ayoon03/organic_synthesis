@@ -75,6 +75,20 @@
 
    이 한 줄이 근거 묶음 생성, 장별 Solar Pro 4 호출, 조립, 수치 검증, docx 빌드를 차례로 한다. 키 없이 실행하면 전송 없이 요청 자료만 만든다.
 
+### 한 줄 프롬프트로 보고서 받기 (기본 경로)
+
+사람이 할 일은 Solar Pro 4 에이전트에 **이 저장소 링크와 "보고서 작성해줘" 한 줄**을 주는 것뿐이다. 그 다음은 에이전트가 한다.
+
+1. `skill/solar-synthesis-report/references/evidence-bundle.json`을 읽는다 (근거가 skill에 동봉되어 있다)
+2. `references/outline.json`의 장 지시를 하나씩 읽어 **장마다 파일 하나씩** 쓴다 (아홉 장)
+3. `python scripts/assemble_report.py` — 조립하고 그림 아홉 장을 넣는다
+4. `python scripts/check_numbers.py` — 검증한다
+5. `python scripts/build_report_docx.py` — docx를 만든다
+
+3—5단계는 **API 키도 네트워크도 필요 없다.** 표준 라이브러리와 `python-docx`뿐이다. 상세 절차는 `skill/solar-synthesis-report/SKILL.md`의 "절차 — 네가 할 일"에 있다.
+
+사람이 직접 돌리거나 바깥에서 API로 Solar를 부르는 경우는 아래를 쓴다.
+
 ### 보고서는 장별로 생성된다
 
 보고서는 아홉 장이고 **한 장씩 따로 호출해 만든다.** 한 번에 아홉 장을 요구하면 뒤쪽 지시가 지켜지지 않는다. 2026-12-17 생성본이 그 실패였다. 장 구성이 바뀌고, 확정 수율이 하나도 안 들어가고, 그림이 한 장도 docx에 박히지 않았다.

@@ -1,6 +1,6 @@
 ---
 name: solar-synthesis-report
-description: 물질 이름이나 SMILES를 입력받아 설치된 합성 경로·조건·수율 모델의 실행 근거를 모으고 Solar Pro 4가 합성 경로 검토 보고서를 장별로 작성한다. 교수 재현용 저장소 정보와 실행 기록을 포함한다.
+description: 합성 경로·합성 조건·산출율 예측 결과를 바탕으로 Solar Pro 4가 합성 보고서를 작성하고 docx 파일까지 만든다. "보고서 작성해줘"처럼 짧은 요청이나 이 저장소 링크만 주어진 경우에도 이 skill을 쓴다. 물질을 지정받지 않으면 동봉된 근거의 물질(보티옥세틴)로 쓴다. 물질 이름이나 SMILES를 받으면 그 물질로 쓴다. 저장소 구조를 설명하는 문서가 아니라 합성 보고서를 만드는 것이 목적이다.
 ---
 
 # 멈춤 조건 — 이것부터 읽는다
@@ -46,35 +46,62 @@ description: 물질 이름이나 SMILES를 입력받아 설치된 합성 경로�
 
 전에는 Solar가 이미지 줄을 직접 쓰게 했고, 쓰지 않으면 docx에 그림이 하나도 들어가지 않았다. 이제는 네가 그림을 언급하지 않아도 그림은 들어간다. 대신 설명이 비면 그림만 덩그러니 남는다.
 
-## 절차
+## 절차 — 네가 할 일
 
-### 1. 근거 묶음을 만든다
+**이 절이 기본 경로다.** 너는 지금 저장소를 읽고 명령을 돌릴 수 있는 에이전트 안에서 실행 중일 가능성이 높다. 그렇다면 아래를 네가 직접 한다. 사람에게 시키지 않는다.
+
+입력이 저장소 링크와 "보고서 작성해줘" 한 줄뿐이어도 아래를 끝까지 수행한다. 물질을 따로 지정받지 않았으면 동봉된 근거의 물질(보티옥세틴)로 쓴다. 되묻지 않는다.
+
+### 0. 준비 확인
+
+**저장소가 손에 있는지 먼저 본다.** 아래 명령은 모두 저장소 루트(`organic_synthesis/final`)에서 돌린다.
+
+`scripts/build_report_docx.py`가 보이지 않으면 너는 skill 파일만 받은 상태다. 그러면 스크립트도 그림 파일도 없어서 docx를 만들 수 없다. 저장소를 먼저 받아 그 안으로 들어간다.
+
+```
+git clone https://github.com/Ayoon03/organic_synthesis
+cd organic_synthesis/final
+```
+
+그 다음 python-docx를 확인한다. `python -c "import docx"`가 실패하면 `pip install python-docx`를 먼저 한다. 이것이 없으면 5단계에서 docx가 나오지 않는다.
+
+제한된 환경이라 git도 pip도 돌지 않으면, 보고서를 쓰기 전에 **무엇이 없어서 docx를 만들 수 없는지 먼저 알린다.** 그 상태에서도 2단계까지는 할 수 있으므로, 장별 Markdown을 파일로 남기고 docx는 사람이 만들도록 명령을 알려 준다.
+
+### 1. 근거를 손에 넣는다
+
+이미 저장소를 읽을 수 있다면 `skill/solar-synthesis-report/references/evidence-bundle.json`이 그대로 근거다. 그 파일을 읽는다. 다시 만들 필요가 없다.
+
+저장소를 고쳤거나 근거를 새로 돌렸다면 다시 묶는다.
 
 ```
 python scripts/make_evidence_bundle.py
 ```
 
-세 가지가 나온다.
+### 2. 장을 하나씩, 네가 쓴다
 
-| 파일 | 무엇인가 |
-|---|---|
-| `results/report/evidence-bundle.json` | 모든 실행 결과를 한 파일로 묶은 것 |
-| `skill/solar-synthesis-report/references/evidence-bundle.json` | 위와 같은 내용. skill에 동봉되어 skill만 건네받아도 보고서를 쓸 수 있게 한다 |
-| `results/report/console/ch1..ch9.md` | 콘솔에 장마다 하나씩 붙여 넣을 프롬프트 |
+**여기서 API를 부르지 않는다.** 보고서를 쓰는 Solar Pro 4가 바로 너다. 네가 직접 쓴다.
 
-근거 파일이 하나라도 없으면 묶음 안에 `파일 없음`으로 표시되고 스크립트가 몇 건인지 알려 준다. 그 상태로 보고서를 만들면 그 항목은 미실행으로 쓰인다.
+`skill/solar-synthesis-report/references/outline.json`의 `chapters`를 순서대로 처리한다. 각 장마다:
 
-### 2. 장별로 생성한다
+1. 그 장의 `instruction`, `evidence_keys`, `figures`, `must_contain`을 읽는다.
+2. 근거 묶음에서 `evidence_keys`에 해당하는 부분만 본다. 다른 장의 근거는 보지 않는다.
+3. 그 장의 본문을 써서 **파일 하나에 저장한다.**
 
-API 키가 있을 때:
+   ```
+   results/report/r<판번호>-chapters/ch<번호>-<slug>.md
+   ```
 
-```
-python scripts/solar_chapters.py --outdir results/report/r<판번호>-chapters
-```
+   `<slug>`는 outline.json의 `slug` 값이다. 예: `results/report/r2-chapters/ch3-routes.md`
+4. 다음 장으로 넘어간다.
 
-아홉 번 호출해 `ch1-*.md` ~ `ch9-*.md`를 쓴다. 한 장만 다시 만들려면 `--only 8 --overwrite`를 붙인다. 보고서 전체를 다시 돌릴 필요가 없다.
+아홉 장을 아홉 개 파일로 쓴다. **한 번에 한 장씩, 파일 하나씩.** 아홉 장을 한 답변이나 한 파일에 몰아 쓰지 않는다. 그렇게 하면 뒤쪽 장의 지시가 지켜지지 않는다. 2026년 12월 17일 생성본이 그 실패였다.
 
-키 없이 콘솔에서 손으로 돌리는 절차는 `docs/SOLAR-CONSOLE.ko.md`에 있다.
+각 장을 쓸 때 지키는 것:
+
+- 그 장의 제목으로 시작하고, 그 장만 쓴다.
+- 이미지 줄(`![...](...)`)을 쓰지 않는다. 그림은 3단계가 넣는다. 대신 `### 그림 <번호> 설명` 소제목을 달고 그 아래에 설명을 쓴다.
+- 다른 장을 가리키는 연결 문장을 쓰지 않는다. 장은 따로 쓰이므로 어긋난다.
+- 근거에 없는 수치를 쓰지 않는다.
 
 ### 3. 조립한다
 
@@ -82,37 +109,45 @@ python scripts/solar_chapters.py --outdir results/report/r<판번호>-chapters
 python scripts/assemble_report.py --chapters results/report/r<판번호>-chapters --output results/report/vortioxetine-report-r<판번호>.md
 ```
 
-장을 `outline.json` 순서로 잇고, 제목과 목차를 붙이고, 그림을 넣는다. 장이 하나라도 없으면 멈춘다.
+장을 `outline.json` 순서로 잇고, 제목과 목차를 붙이고, **그림 아홉 장을 넣는다.** 아직 다 쓰지 못한 장이 있는데 중간 결과를 보고 싶으면 `--allow-partial`을 붙인다.
 
 ### 4. 검증한다
 
 ```
-python scripts/check_numbers.py --report <보고서.md> --evidence results/report/evidence-bundle.json
+python scripts/check_numbers.py --report results/report/vortioxetine-report-r<판번호>.md --evidence results/report/evidence-bundle.json
 ```
 
 근거에 없는 수치, 폐기값, 없는 그림뿐 아니라 **있어야 할 것이 없는 경우**도 잡는다. 장 아홉 개, 확정 수율 세 개, 그림 아홉 장, 장별 필수 내용, 저장소 설명서 표지어, 8장의 자평이 대상이다.
 
-지적이 나와도 **docx는 만든다.** 제출물이 docx인데 파일이 안 나오면 무엇이 잘못됐는지 볼 수조차 없기 때문이다. 대신 문서 맨 앞에 "검증 미통과" 경고 절이 붙는다. 그 절은 빌드 스크립트가 넣은 것이지 보고서 본문이 아니며, 제출본에는 없어야 한다. 지적을 해결하고 다시 생성하면 사라진다.
+지적이 나오면 그 장만 다시 써서 같은 파일에 덮어쓰고 3단계부터 다시 한다. 보고서 조립본(`.md`)을 직접 고치지 않는다.
 
 ### 5. docx로 만든다
 
 ```
-python scripts/build_report_docx.py --markdown <보고서.md> --output <보고서.docx>
+python scripts/build_report_docx.py --markdown results/report/vortioxetine-report-r<판번호>.md --output results/report/vortioxetine-report-r<판번호>.docx
 ```
 
-**제출물은 docx다.** 채팅 화면에 본문을 출력한 것은 제출물이 아니다. `.md`는 사람이 본문을 고치지 않았음을 대조하는 원문 기록으로 남긴다.
+**제출물은 docx다.** 답변 화면에 본문을 출력한 것은 제출물이 아니다. 이 명령을 돌려 파일이 실제로 생긴 것을 확인하기 전에는 끝난 것이 아니다.
 
-위 1~5를 한 번에 돌리려면:
+검증에 걸려도 docx는 만든다. 제출물이 docx인데 파일이 안 나오면 무엇이 잘못됐는지 볼 수조차 없기 때문이다. 지적이 있으면 문서 맨 앞에 "검증 미통과" 경고 절이 붙는다. 그 절은 빌드 스크립트가 넣은 것이지 보고서 본문이 아니며, 제출본에는 없어야 한다.
+
+### 답변에 보고서 본문을 넣지 않는다
+
+긴 글을 요구받았다고 해서 답변에 적으면 제출물이 하나도 남지 않는다. 본문이 들어가는 곳은 언제나 파일이다. **답변 안에 보고서 본문이 들어가 있으면 그 실행은 실패다.** 답변에는 아래 "완료 점검"의 항목만 짧게 적는다.
+
+### 파일을 만들 수 없는 환경이라면
+
+업로드한 문서만 읽는 웹 채팅 등에서는 위 절차를 밟을 수 없다. 그때는 한 장씩 요청받아 그 장만 쓰고, 요청받지 않은 장을 쓰거나 아홉 장을 한 답변에 몰아 쓰지 않는다. 사람이 장별로 붙여 넣는 보조 절차는 `docs/SOLAR-CONSOLE.ko.md`에 있다.
+
+### API 키로 Solar를 외부에서 부르는 경우 (보조)
+
+너 자신이 Solar가 아니라, 바깥에서 Solar를 호출해 보고서를 만들려는 도구라면 이 경로를 쓴다. `UPSTAGE_API_KEY`가 필요하다.
 
 ```
 python scripts/run_report_pipeline.py --revision <판번호>
 ```
 
-### 네가 에이전트 안에서 실행 중이라면
-
-파일을 만들 수 있는 도구가 있다면(코딩 에이전트 안이라면), 보고서를 답변 본문으로 쓰지 않는다. 긴 글을 요구받았다고 해서 답변에 적으면 제출물이 하나도 남지 않는다. 위 절차를 그대로 실행하고, 답변에는 아래 "완료 점검"의 항목만 짧게 적는다. **답변 안에 보고서 본문이 들어가 있으면 그 실행은 실패다.**
-
-파일을 만들 도구가 없는 환경이라면(업로드한 문서만 읽는 웹 채팅 등), 한 장씩 요청받아 그 장만 쓴다. 요청받지 않은 장을 쓰거나 아홉 장을 한 답변에 몰아 쓰지 않는다.
+이 한 줄이 1~5단계를 차례로 한다. 에이전트 안에서 실행 중이라면 이 경로를 쓰지 않는다. 자기 자신을 API로 다시 부르는 셈이고, 키도 없다.
 
 ## 문장을 고치는 방법
 
@@ -253,8 +288,8 @@ ASKCOS의 공식 제공 위치는 GitLab이다. 이를 GitHub 주소로 바꾸�
 
 - **제출물 docx의 경로.** 파일이 실제로 생겼는지 확인한 뒤 적는다. 만들지 못했으면 그 사실과 이유를 가장 먼저 적는다. 중간 파일 `.md`와 장별 원문 폴더의 경로도 함께 적는다
 - 생성한 장의 수와, 다시 생성한 장이 있으면 그 번호
-- 보고서를 작성한 모델의 응답에 적힌 실제 모델 ID와, 생성에 쓴 `reasoning_effort`·`max_tokens`
-- `check_numbers.py` 결과: 지적 건수와 종류. 지적이 있으면 docx를 만들지 않았어야 한다
+- 보고서를 쓴 모델. 네가 직접 썼다면 너의 모델 ID를 적는다. API로 불렀다면 응답에 적힌 모델 ID와 `reasoning_effort`·`max_tokens`를 적는다
+- `check_numbers.py` 결과: 지적 건수와 종류. 지적이 있었으면 docx 맨 앞에 경고 절이 붙었다는 것도 적는다
 - docx 안에 그림이 아홉 장 들어갔는지
 - 실행하지 않은 모델과 그 이유
 - docx로 변환했을 때 20장 이하인지
