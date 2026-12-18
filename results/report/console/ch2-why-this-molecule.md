@@ -48,12 +48,14 @@
   "smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1"
  },
  "routes.search_statistics": {
-  "search_time": 3.3979618549346924,
-  "number_of_routes": 3,
-  "number_of_solved_routes": 3,
+  "search_time": 51.54725909233093,
+  "number_of_nodes": 1554,
+  "number_of_routes": 775,
+  "number_of_solved_routes": 355,
   "top_score": 0.9976287063411217,
   "number_of_steps": 1,
-  "precursors_in_stock": "Cc1ccc(S)c(C)c1, Nc1ccccc1N1CCNCC1",
+  "max_transforms": 6,
+  "precursors_in_stock": "Cc1ccc(S)c(C)c1, Fc1ccccc1N1CCNCC1",
   "precursors_availability": "zinc;zinc"
  },
  "yields.domain_scope": {

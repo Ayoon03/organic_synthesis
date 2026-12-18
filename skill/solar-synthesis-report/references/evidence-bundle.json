@@ -11,16 +11,148 @@
   "model": "AiZynthFinder",
   "repository": "https://github.com/MolecularAI/aizynthfinder",
   "target_smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+  "which_search_to_report": "보고서에 적는 탐색 통계는 deep_search다. shallow_search는 설정 비교용이며 그 숫자(경로 3개, 3.4초)를 보고서의 탐색 결과로 쓰지 않는다.",
   "search_statistics": {
-   "search_time": 3.3979618549346924,
-   "number_of_routes": 3,
-   "number_of_solved_routes": 3,
+   "search_time": 51.54725909233093,
+   "number_of_nodes": 1554,
+   "number_of_routes": 775,
+   "number_of_solved_routes": 355,
    "top_score": 0.9976287063411217,
    "number_of_steps": 1,
-   "precursors_in_stock": "Cc1ccc(S)c(C)c1, Nc1ccccc1N1CCNCC1",
+   "max_transforms": 6,
+   "precursors_in_stock": "Cc1ccc(S)c(C)c1, Fc1ccccc1N1CCNCC1",
    "precursors_availability": "zinc;zinc"
   },
-  "routes": [],
+  "shallow_search_for_comparison": {
+   "note": "max_transforms 2, return_first 기본값으로 돌린 얕은 탐색이다. 설정 차이를 보이는 용도로만 쓴다.",
+   "statistics": {
+    "search_time": 3.3979618549346924,
+    "number_of_nodes": 5,
+    "number_of_routes": 3,
+    "number_of_solved_routes": 3,
+    "top_score": 0.9976287063411217,
+    "number_of_steps": 1,
+    "max_transforms": 2,
+    "precursors_in_stock": "Cc1ccc(S)c(C)c1, Nc1ccccc1N1CCNCC1",
+    "precursors_availability": "zinc;zinc"
+   }
+  },
+  "routes": [
+   {
+    "rank": 1,
+    "n_steps": 1,
+    "tree_depth": 2,
+    "leaf_precursors": [
+     "Cc1ccc(S)c(C)c1",
+     "Fc1ccccc1N1CCNCC1"
+    ],
+    "in_stock": [
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.0026000000070780516,
+      "library_occurence": 358
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "n_steps": 1,
+    "tree_depth": 2,
+    "leaf_precursors": [
+     "Cc1ccc(S)c(C)c1",
+     "Brc1ccccc1N1CCNCC1"
+    ],
+    "in_stock": [
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.0005000000237487257,
+      "library_occurence": 204
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "n_steps": 1,
+    "tree_depth": 2,
+    "leaf_precursors": [
+     "Cc1ccc(S)c(C)c1",
+     "Nc1ccccc1N1CCNCC1"
+    ],
+    "in_stock": [
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.579200029373169,
+      "library_occurence": 25
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "n_steps": 1,
+    "tree_depth": 2,
+    "leaf_precursors": [
+     "Cc1ccc(S)c(C)c1",
+     "Clc1ccccc1N1CCNCC1"
+    ],
+    "in_stock": [
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.008700000122189522,
+      "library_occurence": 275
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "n_steps": 2,
+    "tree_depth": 4,
+    "leaf_precursors": [
+     "Cc1ccc(N)c(C)c1",
+     "Nc1ccccc1S",
+     "ClCCNCCCl"
+    ],
+    "in_stock": [
+     true,
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.579200029373169,
+      "library_occurence": 25
+     },
+     {
+      "depth": 3,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.19660000503063202,
+      "library_occurence": 215
+     }
+    ]
+   }
+  ],
+  "routes_note": "deep_search가 남긴 상위 10개 가운데 5개다. 원시 파일에는 25개가 들어 있다.",
   "adopted_route": {
    "step1": {
     "name": "C–S 교차 커플링",
@@ -32,7 +164,8 @@
     "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
     "note": "피페라진의 질소 하나만 아릴화된다고 보았다."
    },
-   "source": "이 두 반응식은 AiZynthFinder 결과를 사람이 읽고 채택한 것이며, 조건·수율 모델의 입력으로 쓴 것이다."
+   "source": "이 두 반응식은 AiZynthFinder 결과를 사람이 읽고 채택한 것이며, 조건·수율 모델의 입력으로 쓴 것이다.",
+   "not_in_model_output": "1-브로모-2-요오도벤젠은 AiZynthFinder 상위 25개 경로에 없다. 모델이 낸 분해는 이탈기가 플루오로 또는 아미노인 아릴 파트너였고, 사람이 이탈기를 할로겐으로 바꾸어 다시 구성했다. 보고서는 이 경로를 '모델 출력 그대로'라고 쓰지 않고, 모델이 가리킨 분해 위치를 사람이 보완한 것이라고 적는다."
   }
  },
  "synthex": {
@@ -631,7 +764,20 @@
     "score": -4.013689041137695
    }
   ],
+  "step2_adopted": {
+   "chosen": "ASKCOS context_recommender v1, step2_bromo 순위 1",
+   "temperature_c": 101.5,
+   "solvent": "톨루엔 (Cc1ccccc1), 끓는점 110.6 C",
+   "palladium_source": "Pd(dba) 계 (O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd])",
+   "ligand": "Xantphos",
+   "base": "소듐 tert-뷰톡시드 NaOtBu (CC(C)(C)[O-].[Na+])",
+   "score": 0.12245175987482071,
+   "why_this_one": "부흐발트–하트비히 아민화에 필요한 네 가지(Pd 원료, 포스핀 리간드, 염기, 용매)를 모두 갖춘 한 벌이다. ASKCOS v2의 step2_bromo 순위 1은 염기가 없고 팔라듐이 [Pd]로만 나와 이 반응의 조건으로 불완전하다.",
+   "temperature_needs_no_correction": "101.5 C는 부흐발트–하트비히 아민화의 통상 범위 안이고 톨루엔 끓는점 110.6 C보다 낮다. 모델이 낸 온도를 그대로 쓴다. 근거에 없는 '문헌 온도'를 끼워 넣지 않는다.",
+   "alternative_in_evidence": "SynthEx가 낸 Pd2(dba)3 / BINAP / NaOtBu / 80~110 C도 성립하는 한 벌이다. 같은 방향을 가리키므로 보강 근거로 적는다."
+  },
   "notes": [
+   "2단계 채택 조건은 step2_adopted 한 곳에만 있다. 다른 모델의 순위는 비교용이다.",
    "ASKCOS v2는 온도를 켈빈으로 반환한다. 보고서에는 켈빈과 섭씨를 함께 적는다.",
    "Parrot USPTO 체크포인트는 온도를 예측하지 않는다. 온도 칸은 '모델 미출력'으로 적는다.",
    "점수(score)는 확률도 수율도 아니다. 순위 비교에만 쓴다."
@@ -1867,7 +2013,7 @@
    }
   ],
   "yield_scope_reminder": "2단계 수율 예측값은 반응 종류는 일치하지만 기질이 학습 분포 밖이다. DRFP 회귀기의 학습 데이터 3,955행은 아민이 전부 p-톨루이딘이고 피페라진이 한 번도 나오지 않으므로 아민과 할라이드 양쪽에서 벗어난 이중 외삽이다. 1단계 C-S 커플링은 두 수율 모델 모두 적용 범위 밖이라 숫자가 없다. 수율을 근거로 단계를 비교하거나 경로 순위를 만들지 않는다.",
-  "not_covered": "SynthEx 미실행. 하네스별 비교 미실행. 이 파일의 어떤 판단도 실험으로 확인되지 않았다."
+  "not_covered": "하네스별 비교 미실행. 이 파일의 어떤 판단도 실험으로 확인되지 않았다. SynthEx는 실행되었으나(LLM 호출 4회 중 3회 실패 뒤 gemini-3.1-flash-lite로 성공), 저장소 기본 LLM이 아닌 모델로 돌아갔으므로 보조 근거로만 쓴다."
  },
  "figures": {
   "figures": [

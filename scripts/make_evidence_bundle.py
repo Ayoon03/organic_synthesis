@@ -76,29 +76,48 @@ def route_section():
     digest = load("results/vortioxetine-routes-digest.json")
     if digest is None:
         return {"status": MISSING, "file": "results/vortioxetine-routes-digest.json"}
-    shallow = digest.get("shallow_search", {})
-    stats = shallow.get("statistics", {})
-    routes = []
-    for r in digest.get("routes", [])[:5]:
-        routes.append({
-            "rank": r.get("rank"),
-            "n_steps": r.get("n_steps"),
-            "leaf_precursors": [p.get("smiles") for p in r.get("leaf_precursors", [])],
-            "in_stock": [p.get("in_stock") for p in r.get("leaf_precursors", [])],
-            "templates": [{"depth": t.get("depth"),
-                           "policy_probability": (t.get("metadata") or {}).get("policy_probability"),
-                           "library_occurence": (t.get("metadata") or {}).get("library_occurence")}
-                          for t in r.get("reaction_templates", [])],
-        })
+
+    def stats_of(block):
+        st = (block or {}).get("statistics", {}) or {}
+        return {k: st.get(k) for k in
+                ("search_time", "number_of_nodes", "number_of_routes",
+                 "number_of_solved_routes", "top_score", "number_of_steps",
+                 "max_transforms", "precursors_in_stock", "precursors_availability")}
+
+    def routes_of(block, limit):
+        out = []
+        for r in (block or {}).get("routes", [])[:limit]:
+            out.append({
+                "rank": r.get("rank"),
+                "n_steps": r.get("n_steps"),
+                "tree_depth": r.get("tree_depth"),
+                "leaf_precursors": [p.get("smiles") for p in r.get("leaf_precursors", [])],
+                "in_stock": [p.get("in_stock") for p in r.get("leaf_precursors", [])],
+                "templates": [{"depth": t.get("depth"),
+                               "classification": (t.get("metadata") or {}).get("classification"),
+                               "policy_probability": (t.get("metadata") or {}).get("policy_probability"),
+                               "library_occurence": (t.get("metadata") or {}).get("library_occurence")}
+                              for t in r.get("reaction_templates", [])],
+            })
+        return out
+
+    deep = digest.get("deep_search") or {}
+    shallow = digest.get("shallow_search") or {}
     return {
-        "model": shallow.get("model"),
-        "repository": shallow.get("repository"),
-        "target_smiles": shallow.get("target_smiles"),
-        "search_statistics": {k: stats.get(k) for k in
-                              ("search_time", "number_of_routes", "number_of_solved_routes",
-                               "top_score", "number_of_steps", "precursors_in_stock",
-                               "precursors_availability")},
-        "routes": routes,
+        "model": deep.get("model") or shallow.get("model"),
+        "repository": deep.get("repository") or shallow.get("repository"),
+        "target_smiles": deep.get("target_smiles") or shallow.get("target_smiles"),
+        "which_search_to_report": (
+            "보고서에 적는 탐색 통계는 deep_search다. shallow_search는 설정 비교용이며 "
+            "그 숫자(경로 3개, 3.4초)를 보고서의 탐색 결과로 쓰지 않는다."),
+        "search_statistics": stats_of(deep),
+        "shallow_search_for_comparison": {
+            "note": "max_transforms 2, return_first 기본값으로 돌린 얕은 탐색이다. 설정 차이를 보이는 용도로만 쓴다.",
+            "statistics": stats_of(shallow),
+        },
+        "routes": routes_of(deep, 5),
+        "routes_note": ("deep_search가 남긴 상위 10개 가운데 5개다. 원시 파일에는 %s개가 들어 있다."
+                        % deep.get("routes_in_raw_file")),
         "adopted_route": {
             "step1": {
                 "name": "C–S 교차 커플링",
@@ -111,6 +130,11 @@ def route_section():
                 "note": "피페라진의 질소 하나만 아릴화된다고 보았다.",
             },
             "source": "이 두 반응식은 AiZynthFinder 결과를 사람이 읽고 채택한 것이며, 조건·수율 모델의 입력으로 쓴 것이다.",
+            "not_in_model_output": (
+                "1-브로모-2-요오도벤젠은 AiZynthFinder 상위 25개 경로에 없다. 모델이 낸 분해는 "
+                "이탈기가 플루오로 또는 아미노인 아릴 파트너였고, 사람이 이탈기를 할로겐으로 바꾸어 "
+                "다시 구성했다. 보고서는 이 경로를 '모델 출력 그대로'라고 쓰지 않고, 모델이 가리킨 "
+                "분해 위치를 사람이 보완한 것이라고 적는다."),
         },
     }
 
@@ -168,7 +192,27 @@ def conditions_section():
                    "reaction_smiles": data.get("reaction_smiles")}
             row.update({k: v for k, v in cond.items() if v != ""})
             out["parrot"].append(row)
+    out["step2_adopted"] = {
+        "chosen": "ASKCOS context_recommender v1, step2_bromo 순위 1",
+        "temperature_c": 101.5,
+        "solvent": "톨루엔 (Cc1ccccc1), 끓는점 110.6 C",
+        "palladium_source": "Pd(dba) 계 (O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd])",
+        "ligand": "Xantphos",
+        "base": "소듐 tert-뷰톡시드 NaOtBu (CC(C)(C)[O-].[Na+])",
+        "score": 0.12245175987482071,
+        "why_this_one": (
+            "부흐발트–하트비히 아민화에 필요한 네 가지(Pd 원료, 포스핀 리간드, 염기, 용매)를 "
+            "모두 갖춘 한 벌이다. ASKCOS v2의 step2_bromo 순위 1은 염기가 없고 팔라듐이 "
+            "[Pd]로만 나와 이 반응의 조건으로 불완전하다."),
+        "temperature_needs_no_correction": (
+            "101.5 C는 부흐발트–하트비히 아민화의 통상 범위 안이고 톨루엔 끓는점 110.6 C보다 낮다. "
+            "모델이 낸 온도를 그대로 쓴다. 근거에 없는 '문헌 온도'를 끼워 넣지 않는다."),
+        "alternative_in_evidence": (
+            "SynthEx가 낸 Pd2(dba)3 / BINAP / NaOtBu / 80~110 C도 성립하는 한 벌이다. "
+            "같은 방향을 가리키므로 보강 근거로 적는다."),
+    }
     out["notes"] = [
+        "2단계 채택 조건은 step2_adopted 한 곳에만 있다. 다른 모델의 순위는 비교용이다.",
         "ASKCOS v2는 온도를 켈빈으로 반환한다. 보고서에는 켈빈과 섭씨를 함께 적는다.",
         "Parrot USPTO 체크포인트는 온도를 예측하지 않는다. 온도 칸은 '모델 미출력'으로 적는다.",
         "점수(score)는 확률도 수율도 아니다. 순위 비교에만 쓴다.",

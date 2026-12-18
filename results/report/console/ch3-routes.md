@@ -19,11 +19,17 @@
 
 AiZynthFinder와 SynthEx의 경로 예측 결과를 쓴다. 이 장에 실제 경로가 없으면 보고서가 성립하지 않는다. 소절 네 개로 나눈다.
 
-**3.1 실행 설정과 탐색 통계** — `routes.model`, `repository`, `search_statistics`를 표로. 탐색 설정(`return_first=false`, 500회)을 적고, 기본값으로 돌리면 첫 해에서 멈춰 비교할 후보가 남지 않는다는 점을 한 문장으로 덧붙인다.
+**3.1 실행 설정과 탐색 통계** — `routes.search_statistics`를 표로 옮긴다. **이것이 심화 탐색의 통계다.** `routes.shallow_search_for_comparison`의 숫자(경로 3개, 3.4초)를 탐색 결과로 쓰지 않는다. 설정을 비교하는 한 문장에만 쓸 수 있다. 탐색 설정(`return_first=false`, 500회)을 적고, 기본값으로 돌리면 첫 해에서 멈춰 비교할 후보가 남지 않는다는 점을 덧붙인다. **표에 적는 수는 `search_statistics`에 있는 값만 쓴다.** 거기 없는 수를 기억이나 저장소 문서에서 가져오지 않는다.
 
-**3.2 상위 후보와 제외 기준** — `routes.routes`의 상위 다섯 개를 `순위 | 단계 수 | 출발물질 | 재고 | 정책 확률` 표로 옮긴다. 그 다음 **버린 경로**를 반드시 쓴다. 정책 확률이 가장 높은 후보(0.5792)가 아릴–NH₂를 이탈기로 삼아 질소가 사라지는 성립하지 않는 분해라는 점, 그래서 1위를 버렸다는 점을 적는다. 점수가 가장 높은 경로를 버렸다는 사실이 이 장에서 가장 중요하다.
+**3.2 상위 후보와 제외 기준** — `routes.routes`의 다섯 개를 `순위 | 단계 수 | 출발물질 | 재고 | 정책 확률` 표로 옮긴다. 값은 표에 있는 그대로 쓴다.
 
-**3.3 채택 경로** — `routes.adopted_route`의 1·2단계 반응 SMILES를 그대로 인용하고, 각 단계가 무슨 반응인지 쓴다. 이 두 반응식이 조건·수율 모델의 입력이 되었다는 점을 적는다. 1-브로모-2-요오도벤젠은 AiZynthFinder 상위 25개 경로 어디에도 없어 사람이 문헌식으로 보완했다는 점을 밝힌다.
+그 다음 **버린 경로**를 반드시 쓴다. 표에서 **정책 확률이 가장 높은 후보**(순위 3, 0.5792)는 아릴–NH₂를 이탈기로 삼아 목표 분자의 질소가 사라지는, 성립하지 않는 분해다. 그래서 정책이 가장 자신 있어 한 분해를 버렸다는 점을 적는다. **"1위를 버렸다"고 쓰지 않는다.** AiZynthFinder의 순위와 정책 확률은 서로 다른 값이며, 버린 것은 정책 확률이 가장 높은 후보다. 순위 5는 2단계 분해이고 나머지는 1단계 분해라는 점도 한 문장 덧붙인다.
+
+정책 확률이 높다는 것이 화학적으로 옳다는 뜻이 아니라는 점이 이 장에서 가장 중요하며, 8장으로 이어진다.
+
+**3.3 채택 경로** — `routes.adopted_route`의 1·2단계 반응 SMILES를 그대로 인용하고, 각 단계가 무슨 반응인지 쓴다. 이 두 반응식이 조건·수율 모델의 입력이 되었다는 점을 적는다.
+
+`routes.adopted_route.not_in_model_output`을 반드시 쓴다. **이 경로를 "AI가 예측한 경로"라고 부르지 않는다.** 1-브로모-2-요오도벤젠은 AiZynthFinder 상위 25개 경로에 없다. 모델이 가리킨 것은 분해 위치(C–S 결합 하나)이고, 이탈기를 할로젠으로 바꾼 것은 사람의 보완이다. 어디까지가 모델 출력이고 어디부터가 사람의 판단인지 한 문단으로 구분해 적는다. 이것을 흐리면 8장의 한계 서술과 어긋난다.
 
 **3.4 두 경로 모델이 갈린 지점** — `synthex.where_they_diverged`의 항목을 `항목 | AiZynthFinder | SynthEx | 갈린 지점` 네 열 표로 전부 옮긴다. 임의로 빼지 않는다. 표 아래에 두 가지를 문장으로 해석한다. 첫째, 서로 다른 두 방법론이 같은 2단계 뼈대에 도달했으므로 채택 경로가 보강된다는 점. 둘째, 두 모델이 **함께 틀린** 사례(활성화기 없는 오쏘 아미노아릴 플루오라이드의 SNAr 분해를 둘 다 제안했고 SynthEx는 자체 비평까지 통과시켰다)가 있다는 점. 두 번째가 8장으로 이어진다.
 
@@ -57,16 +63,148 @@ SynthEx는 보조 근거다. AiZynthFinder 결과를 대신하지 않는다. Syn
   "model": "AiZynthFinder",
   "repository": "https://github.com/MolecularAI/aizynthfinder",
   "target_smiles": "Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
+  "which_search_to_report": "보고서에 적는 탐색 통계는 deep_search다. shallow_search는 설정 비교용이며 그 숫자(경로 3개, 3.4초)를 보고서의 탐색 결과로 쓰지 않는다.",
   "search_statistics": {
-   "search_time": 3.3979618549346924,
-   "number_of_routes": 3,
-   "number_of_solved_routes": 3,
+   "search_time": 51.54725909233093,
+   "number_of_nodes": 1554,
+   "number_of_routes": 775,
+   "number_of_solved_routes": 355,
    "top_score": 0.9976287063411217,
    "number_of_steps": 1,
-   "precursors_in_stock": "Cc1ccc(S)c(C)c1, Nc1ccccc1N1CCNCC1",
+   "max_transforms": 6,
+   "precursors_in_stock": "Cc1ccc(S)c(C)c1, Fc1ccccc1N1CCNCC1",
    "precursors_availability": "zinc;zinc"
   },
-  "routes": [],
+  "shallow_search_for_comparison": {
+   "note": "max_transforms 2, return_first 기본값으로 돌린 얕은 탐색이다. 설정 차이를 보이는 용도로만 쓴다.",
+   "statistics": {
+    "search_time": 3.3979618549346924,
+    "number_of_nodes": 5,
+    "number_of_routes": 3,
+    "number_of_solved_routes": 3,
+    "top_score": 0.9976287063411217,
+    "number_of_steps": 1,
+    "max_transforms": 2,
+    "precursors_in_stock": "Cc1ccc(S)c(C)c1, Nc1ccccc1N1CCNCC1",
+    "precursors_availability": "zinc;zinc"
+   }
+  },
+  "routes": [
+   {
+    "rank": 1,
+    "n_steps": 1,
+    "tree_depth": 2,
+    "leaf_precursors": [
+     "Cc1ccc(S)c(C)c1",
+     "Fc1ccccc1N1CCNCC1"
+    ],
+    "in_stock": [
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.0026000000070780516,
+      "library_occurence": 358
+     }
+    ]
+   },
+   {
+    "rank": 2,
+    "n_steps": 1,
+    "tree_depth": 2,
+    "leaf_precursors": [
+     "Cc1ccc(S)c(C)c1",
+     "Brc1ccccc1N1CCNCC1"
+    ],
+    "in_stock": [
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.0005000000237487257,
+      "library_occurence": 204
+     }
+    ]
+   },
+   {
+    "rank": 3,
+    "n_steps": 1,
+    "tree_depth": 2,
+    "leaf_precursors": [
+     "Cc1ccc(S)c(C)c1",
+     "Nc1ccccc1N1CCNCC1"
+    ],
+    "in_stock": [
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.579200029373169,
+      "library_occurence": 25
+     }
+    ]
+   },
+   {
+    "rank": 4,
+    "n_steps": 1,
+    "tree_depth": 2,
+    "leaf_precursors": [
+     "Cc1ccc(S)c(C)c1",
+     "Clc1ccccc1N1CCNCC1"
+    ],
+    "in_stock": [
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.008700000122189522,
+      "library_occurence": 275
+     }
+    ]
+   },
+   {
+    "rank": 5,
+    "n_steps": 2,
+    "tree_depth": 4,
+    "leaf_precursors": [
+     "Cc1ccc(N)c(C)c1",
+     "Nc1ccccc1S",
+     "ClCCNCCCl"
+    ],
+    "in_stock": [
+     true,
+     true,
+     true
+    ],
+    "templates": [
+     {
+      "depth": 1,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.579200029373169,
+      "library_occurence": 25
+     },
+     {
+      "depth": 3,
+      "classification": "0.0 Unrecognized",
+      "policy_probability": 0.19660000503063202,
+      "library_occurence": 215
+     }
+    ]
+   }
+  ],
+  "routes_note": "deep_search가 남긴 상위 10개 가운데 5개다. 원시 파일에는 25개가 들어 있다.",
   "adopted_route": {
    "step1": {
     "name": "C–S 교차 커플링",
@@ -78,7 +216,8 @@ SynthEx는 보조 근거다. AiZynthFinder 결과를 대신하지 않는다. Syn
     "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
     "note": "피페라진의 질소 하나만 아릴화된다고 보았다."
    },
-   "source": "이 두 반응식은 AiZynthFinder 결과를 사람이 읽고 채택한 것이며, 조건·수율 모델의 입력으로 쓴 것이다."
+   "source": "이 두 반응식은 AiZynthFinder 결과를 사람이 읽고 채택한 것이며, 조건·수율 모델의 입력으로 쓴 것이다.",
+   "not_in_model_output": "1-브로모-2-요오도벤젠은 AiZynthFinder 상위 25개 경로에 없다. 모델이 낸 분해는 이탈기가 플루오로 또는 아미노인 아릴 파트너였고, 사람이 이탈기를 할로겐으로 바꾸어 다시 구성했다. 보고서는 이 경로를 '모델 출력 그대로'라고 쓰지 않고, 모델이 가리킨 분해 위치를 사람이 보완한 것이라고 적는다."
   }
  },
  "synthex": {

@@ -57,6 +57,12 @@ NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 CLAIM_RE = re.compile(
     r"(-?\d+(?:\.\d+)?)\s*(%|퍼센트|K\b|°C|℃)"
 )
+# Counts the report states with a Korean counting suffix, comma grouping included.
+# "노드 1,554개" slipped past CLAIM_RE twice: the comma split the number and the
+# suffix is not a unit, so a count absent from the evidence was never challenged.
+COUNT_RE = re.compile(
+    r"(\d{1,3}(?:,\d{3})+|\d{3,})\s*(개|건|회|단계|줄|행)"
+)
 # Only genuinely ambiguous small integers are waved through (step numbers, counts,
 # "3개 후보").  Anything with a decimal point must match the evidence exactly at the
 # precision it was written with, so a fabricated "91.3%" cannot pass as "about 91".
@@ -241,6 +247,22 @@ def main():
 
     text = Path(args.report).resolve().read_text(encoding="utf-8")
     findings = []
+
+    for m in COUNT_RE.finditer(text):
+        plain = m.group(1).replace(",", "")
+        start = max(0, m.start() - 70)
+        context = " ".join(text[start:m.end() + 40].split())
+        if int(plain) in TRIVIAL_INTS:
+            continue
+        if not supported(plain, raw_values):
+            findings.append({
+                "severity": "error",
+                "kind": "unsupported_count",
+                "value": int(plain),
+                "unit": m.group(2),
+                "reason": "이 개수는 제공된 근거 JSON 어디에도 없다.",
+                "context": context,
+            })
 
     for m in CLAIM_RE.finditer(text):
         val = float(m.group(1))
