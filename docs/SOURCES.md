@@ -2,8 +2,10 @@
 
 이 저장소에는 코드와 실행 결과만 올린다. 모델 가중치와 재고 데이터베이스는 합쳐서 1 GB가 넘어 올리지 않았다. 아래 표의 출처에서 받은 뒤 sha256으로 같은 파일인지 확인하면 된다.
 
-검증 시각: `2026-11-11T05:43:07.148899+00:00`  
+검증 시각: `2026-12-17`  
 환경: Windows CPU; ASKCOS in WSL Ubuntu Docker
+
+모델별 검증 시각은 각 models 항목의 verified_at에 있다. 증거 파일 sha256은 2026-12-17에 저장소에 커밋된 파일로 다시 계산했다. scripts/verify_installation_status.py가 대조한다.
 
 
 ## 모델 저장소와 고정 커밋
@@ -11,7 +13,7 @@
 | 모델 | 원본 | 커밋 | 이번 과제 실행 상태 |
 |---|---|---|---|
 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder | `21ff546d5f22` | 실제 추론 성공 |
-| SynthEx | https://github.com/schwallergroup/synthex/tree/submission | `e4ff392ef0e9` | 실제 생성 성공 (2026-12-17, run_id `f4461918bd074236`). LLM은 `gemini-3.1-flash-lite`로 교체해 실행했다 |
+| SynthEx | https://github.com/schwallergroup/synthex/tree/submission | `e4ff392ef0e9` | 실제 생성 성공 (2026-12-17, run_id `f4461918bd074236`. 저장소 기본 모델 `gemini-3.1-pro-preview`는 무료 등급 할당량이 0이라 호출할 수 없어 `gemini-3.1-flash-lite`로 교체해 실행했다. 실패한 시도를 포함한 기록은 `results/synthex-vortioxetine/run-attempts.json`에 있다) |
 | ASKCOS context_recommender v1 | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | `d3422bf7681d` | 실제 추론 성공 |
 | Parrot | https://github.com/wangxr0526/Parrot | `0fb2325567e2` | 실제 추론 성공 |
 | rxn_yields | https://github.com/rxn4chemistry/rxn_yields | `d9e6b87ce1b8` | 실제 추론 성공 |
@@ -43,6 +45,7 @@
 모델 가중치가 없는 상태에서 "보고서 비슷한 글"이 나오는 것이 가장 위험한 실패 방식이다. 근거
 JSON이 없으면 보고서를 쓰지 않는다는 규칙을 `SKILL.md`에 못박아 두었다.
 
+
 ## 커밋하지 않은 대용량 파일 (19개, 합계 1.08 GB)
 
 | 파일 | 크기 | 출처 | sha256 |
@@ -72,8 +75,8 @@ JSON이 없으면 보고서를 쓰지 않는다는 규칙을 `SKILL.md`에 못�
 
 ## 설치 시 주의
 
-- SynthEx live requires external LLM credentials; replay is not real synthesis prediction.
-- Solar Pro 4 report execution has not been performed. Skill work stopped at user request.
+- SynthEx live generation succeeded on 2026-12-17 using gemini-3.1-flash-lite; the repository default model has a free-tier quota of 0. See results/synthex-vortioxetine/run-attempts.json for all four attempts.
+- Solar Pro 4 report generation has not been performed yet; it requires UPSTAGE_API_KEY. The submission skill itself is complete at skill/solar-synthesis-report.
 - CPU inference adapters verified; legacy training dependency metadata can produce pip-check warnings; see START-HERE.ko.md.
 
 ## 올리지 않는 것

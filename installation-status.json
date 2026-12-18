@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-11-11T05:43:07.148899+00:00",
+  "verified_at": "2026-12-17",
   "platform": "Windows CPU; ASKCOS in WSL Ubuntu Docker",
   "models": [
     {
@@ -9,16 +9,20 @@
       "path": "C:\\Users\\LG\\aizynthfinder",
       "status": "real_inference_pass",
       "evidence": "results\\aizynthfinder-smoke.json",
-      "evidence_sha256": "03c21191fe16e4ac6f4a9f3069a7512caf4b49f68861f7856ee7c29495dc17ff"
+      "evidence_sha256": "2af29eccb3962835cbdaf9509f8512e02c2b1af2a852fcc5d844af41c902331c",
+      "verified_at": "2026-11-11"
     },
     {
       "name": "SynthEx",
       "source": "https://github.com/schwallergroup/synthex/tree/submission",
       "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
       "path": "C:\\Users\\LG\\synthex",
-      "status": "offline_replay_pass_live_requires_api_key",
-      "evidence": "results\\synthex-offline\\manifest.json",
-      "evidence_sha256": "d52fd43615fb81b3ea15e4df8633a7cf7ebe3d2358bc24d83db6758cdf391776"
+      "status": "real_inference_pass",
+      "evidence": "results\\synthex-vortioxetine\\raw\\manifest.json",
+      "evidence_sha256": "0c2a5ecdf612860cf54aa362bae7abb23269213a9cf75bdb1782a5c8b7313b71",
+      "status_ko": "실제 생성 성공",
+      "note": "2026-12-17, run_id `f4461918bd074236`. 저장소 기본 모델 `gemini-3.1-pro-preview`는 무료 등급 할당량이 0이라 호출할 수 없어 `gemini-3.1-flash-lite`로 교체해 실행했다. 실패한 시도를 포함한 기록은 `results/synthex-vortioxetine/run-attempts.json`에 있다",
+      "verified_at": "2026-12-17"
     },
     {
       "name": "ASKCOS context_recommender v1",
@@ -27,7 +31,8 @@
       "path": "C:\\Users\\LG\\synthesis-models\\repos\\context_recommender",
       "status": "real_inference_pass",
       "evidence": "results\\context-launcher.json",
-      "evidence_sha256": "70d2a69671d7a8784a8993c9eada4135deac19d31c1349438be1fa57fece2a3a"
+      "evidence_sha256": "70d2a69671d7a8784a8993c9eada4135deac19d31c1349438be1fa57fece2a3a",
+      "verified_at": "2026-11-11"
     },
     {
       "name": "Parrot",
@@ -36,7 +41,8 @@
       "path": "C:\\Users\\LG\\synthesis-models\\repos\\Parrot",
       "status": "real_inference_pass",
       "evidence": "results\\parrot-smoke.json",
-      "evidence_sha256": "eb3748b18c458ba9b8ad341bcb54c05f6f4c99d7aadf3d820e9234293b81a485"
+      "evidence_sha256": "7a76d060561ce0e1a5b668d00be369d2ac8c80430e2beec50b1599df6d409db6",
+      "verified_at": "2026-11-11"
     },
     {
       "name": "rxn_yields",
@@ -45,7 +51,8 @@
       "path": "C:\\Users\\LG\\synthesis-models\\repos\\rxn_yields",
       "status": "real_inference_pass",
       "evidence": "results\\rxn-yields-smoke.json",
-      "evidence_sha256": "59c87c50ea38b2b77e6e1a89da4b15066cfa03c1812a6f102280530d345e1966"
+      "evidence_sha256": "d10e9327989aaf2478fc3b40fe1f04a3800128b672bae5073045b78068f5252c",
+      "verified_at": "2026-11-11"
     },
     {
       "name": "DRFP + XGBoost",
@@ -54,7 +61,8 @@
       "path": "C:\\Users\\LG\\synthesis-models\\repos\\drfp",
       "status": "real_inference_pass",
       "evidence": "results\\drfp-smoke.json",
-      "evidence_sha256": "1cf718cf43571ebc97848ca6163aca4df42abb3620a5e2fd10720de84b507be3"
+      "evidence_sha256": "fbd53874bba06bbda21dceef70a819f0baa92408a954cdeb8e69b18015b79f32",
+      "verified_at": "2026-11-11"
     }
   ],
   "assets": [
@@ -155,8 +163,9 @@
     }
   ],
   "notes": [
-    "SynthEx live requires external LLM credentials; replay is not real synthesis prediction.",
-    "Solar Pro 4 report execution has not been performed. Skill work stopped at user request.",
+    "SynthEx live generation succeeded on 2026-12-17 using gemini-3.1-flash-lite; the repository default model has a free-tier quota of 0. See results/synthex-vortioxetine/run-attempts.json for all four attempts.",
+    "Solar Pro 4 report generation has not been performed yet; it requires UPSTAGE_API_KEY. The submission skill itself is complete at skill/solar-synthesis-report.",
     "CPU inference adapters verified; legacy training dependency metadata can produce pip-check warnings; see START-HERE.ko.md."
-  ]
+  ],
+  "verified_at_note": "모델별 검증 시각은 각 models 항목의 verified_at에 있다. 증거 파일 sha256은 2026-12-17에 저장소에 커밋된 파일로 다시 계산했다. scripts/verify_installation_status.py가 대조한다."
 }
