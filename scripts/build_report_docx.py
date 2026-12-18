@@ -22,7 +22,21 @@ from pathlib import Path
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Inches, Pt, RGBColor
+from docx.shared import Inches, Mm, Pt, RGBColor
+
+
+# SKILL.md 4절의 폭 표와 같은 값이다. 전체 폭으로 넣으면 그림만으로 세 쪽을 쓴다.
+FIGURE_WIDTH_MM = {
+    "fig1-target.png": 75,
+    "fig6-aizynth-disconnections.png": 94,
+    "fig4-route-overview.png": 94,
+    "fig2-step1-CS-coupling.png": 110,
+    "fig3-step2-CN-amination.png": 110,
+    "fig5-halide-variants.png": 110,
+    "cpk1-bromoiodobenzene.png": 55,
+    "cpk2-step2-substrate.png": 55,
+    "cpk3-vortioxetine-nitrogens.png": 55,
+}
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -127,7 +141,7 @@ def build(md_path, out_path, figdir, title):
             if candidate.exists():
                 p = doc.add_paragraph()
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                p.add_run().add_picture(str(candidate), width=Inches(5.6))
+                p.add_run().add_picture(str(candidate), width=Mm(FIGURE_WIDTH_MM.get(candidate.name, 110)))
                 if alt:
                     cap = doc.add_paragraph()
                     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER

@@ -29,7 +29,7 @@ AiZynthFinder와 SynthEx의 경로 예측 결과를 쓴다. 이 장에 실제 �
 
 SynthEx는 보조 근거다. AiZynthFinder 결과를 대신하지 않는다. SynthEx가 저장소 기본 LLM이 아닌 `gemini-3.1-flash-lite`로 돌아갔다는 사실과 그 이유를 한 문장으로 적는다.
 
-분량은 A4 세 쪽 안쪽.
+분량은 2,000자 안쪽. 표는 최대 두 개.
 
 ## 이 장에 들어가는 그림
 
