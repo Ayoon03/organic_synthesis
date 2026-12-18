@@ -251,10 +251,16 @@ def main():
 
     raw_values = set()
     ev_files = []
+    # The structure, not only the numbers: the subject-aware checks below need to
+    # know which row a number came from, which a flat set of values cannot say.
+    bundle = {}
     for name in args.evidence:
         p = Path(name).resolve()
         data = json.loads(p.read_bytes().decode("utf-8-sig"))
         collect_numbers(data, raw_values)
+        _c = data.get("conditions") if isinstance(data, dict) else None
+        if isinstance(_c, dict) and "askcos_v1" in _c and not bundle:
+            bundle = data
         ev_files.append(p.name)
 
     text = Path(args.report).resolve().read_text(encoding="utf-8")
@@ -319,6 +325,72 @@ def main():
                 "reason": "이 값은 제공된 근거 JSON 어디에도 없다.",
                 "context": context,
             })
+
+    # Every number is checked against the evidence one at a time, so two DIFFERENT
+    # values for the SAME thing both pass.  A 2026-12-18 report gave ASKCOS v2's
+    # step-2 temperature as 36.5 C in a table and 53.9 C in the sentence under it;
+    # 36.5 C is that model's step-1 rank-2 row, which nothing should cite.  These two
+    # checks look at a number's SUBJECT, not just whether it exists somewhere.
+    cond = (bundle.get("conditions") or {})
+    cite_t, off_t = {}, {}
+    for model_key in ("askcos_v1", "askcos_v2", "parrot"):
+        for row in cond.get(model_key, []):
+            if not isinstance(row, dict) or row.get("rank") is None:
+                continue
+            for temp in (row.get("temperature_c"), row.get("temperature_k")):
+                if temp is None:
+                    continue
+                key = round(float(temp), 1)
+                (cite_t if row.get("cite_me") else off_t).setdefault(key, []).append(
+                    row.get("label") or "%s %s" % (model_key, row.get("step")))
+
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:C|\u2103|K)\b", text):
+        key = round(float(m.group(1)), 1)
+        if key in off_t and key not in cite_t:
+            start = max(0, m.start() - 90)
+            findings.append({
+                "severity": "error",
+                "kind": "off_rank_temperature",
+                "value": float(m.group(1)),
+                "unit": "C/K",
+                "reason": ("순위 2 이하 행의 온도다 (%s). 그 행은 cite_me가 false이므로 "
+                           "보고서에 수치로 적지 않는다." % ", ".join(sorted(set(off_t[key])))),
+                "context": " ".join(text[start:m.end() + 40].split()),
+            })
+
+    # A temperature can exist in the evidence and still be the wrong row.  The same
+    # report labelled a line "2단계" and put a step-1 temperature in it.  Scope by
+    # line: if a line names one step and carries a temperature that belongs only to
+    # the other step, the row was read off the wrong line.
+    step_t = {"step1": set(), "step2": set()}
+    for model_key in ("askcos_v1", "askcos_v2", "parrot"):
+        for row in cond.get(model_key, []):
+            if not isinstance(row, dict) or not row.get("step"):
+                continue
+            bucket = "step1" if row["step"] == "step1" else "step2"
+            for temp in (row.get("temperature_c"), row.get("temperature_k")):
+                if temp is not None:
+                    step_t[bucket].add(round(float(temp), 1))
+    only1 = step_t["step1"] - step_t["step2"]
+    only2 = step_t["step2"] - step_t["step1"]
+    for line in text.split("\n"):
+        says1, says2 = "1단계" in line, "2단계" in line
+        if says1 == says2:
+            continue
+        wrong, said = (only1, "2단계") if says2 else (only2, "1단계")
+        for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:C|\u2103|K)\b", line):
+            v = round(float(m.group(1)), 1)
+            if v in wrong:
+                findings.append({
+                    "severity": "error",
+                    "kind": "wrong_step_temperature",
+                    "value": float(m.group(1)),
+                    "unit": "C/K",
+                    "reason": ("%s라고 적은 줄에 다른 단계의 온도가 들어 있다. "
+                               "근거에서 이 값은 %s 행에만 있다. 행의 label을 확인한다."
+                               % (said, "1단계" if v in only1 else "2단계")),
+                    "context": " ".join(line.split())[:150],
+                })
 
     # chloro yield must carry its uncertainty
     if re.search(r"43\.0\d?", text):

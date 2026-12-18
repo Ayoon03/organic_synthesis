@@ -411,6 +411,9 @@
  },
  "conditions.notes": [
   "2단계 채택 조건은 step2_adopted 한 곳에만 있다. 다른 모델의 순위는 비교용이다.",
+  "행마다 label이 붙어 있다. 어느 모델의 어느 반응, 몇 순위인지 그 한 줄에 적혀 있으니 step과 rank를 손으로 맞추지 말고 label을 읽는다.",
+  "온도는 temperature_display를 그대로 옮긴다. 켈빈과 섭씨가 이미 함께 적혀 있고, 온도를 내지 않는 모델은 '모델 미출력'이라고 적혀 있다. 직접 환산하지 않는다.",
+  "cite_me가 false인 행(순위 2 이하)의 수치는 보고서에 적지 않는다. 순위에 따라 무엇이 달라지는지는 수치 없이 문장으로 쓴다.",
   "ASKCOS v2는 온도를 켈빈으로 반환한다. 보고서에는 켈빈과 섭씨를 함께 적는다.",
   "Parrot USPTO 체크포인트는 온도를 예측하지 않는다. 온도 칸은 '모델 미출력'으로 적는다.",
   "점수(score)는 확률도 수율도 아니다. 순위 비교에만 쓴다."
@@ -425,7 +428,10 @@
    "solvent_smiles": "CC(C)O",
    "reagents_smiles": "OCCO.O=C([O-])[O-].[K+]",
    "catalyst_smiles": "",
-   "score": 0.030002469196915627
+   "score": 0.030002469196915627,
+   "label": "ASKCOS v1 · 1단계 C–S 커플링 · 순위 1",
+   "temperature_display": "94.0 °C",
+   "cite_me": true
   },
   {
    "step": "step1",
@@ -436,7 +442,10 @@
    "solvent_smiles": "CN(C)C=O",
    "reagents_smiles": "O=C([O-])[O-].[K+]",
    "catalyst_smiles": "",
-   "score": 0.020879635587334633
+   "score": 0.020879635587334633,
+   "label": "ASKCOS v1 · 1단계 C–S 커플링 · 순위 2",
+   "temperature_display": "105.0 °C",
+   "cite_me": false
   },
   {
    "step": "step1",
@@ -447,7 +456,10 @@
    "solvent_smiles": "O",
    "reagents_smiles": "O=C([O-])[O-].[K+]",
    "catalyst_smiles": "",
-   "score": 0.02031620778143406
+   "score": 0.02031620778143406,
+   "label": "ASKCOS v1 · 1단계 C–S 커플링 · 순위 3",
+   "temperature_display": "78.8 °C",
+   "cite_me": false
   },
   {
    "step": "step2_bromo",
@@ -458,7 +470,10 @@
    "solvent_smiles": "Cc1ccccc1",
    "reagents_smiles": "C1=CC=C(P(C2=CC=CC=C2)C2=C(C3=C(P(C4=CC=CC=C4)C4=CC=CC=C4)C=CC4=C3C=CC=C4)C3=C(C=CC=C3)C=C2)C=C1.CC(C)(C)[O-].[Na+]",
    "catalyst_smiles": "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]",
-   "score": 0.12245175987482071
+   "score": 0.12245175987482071,
+   "label": "ASKCOS v1 · 2단계 아민화 (브로모 기질) · 순위 1",
+   "temperature_display": "101.5 °C",
+   "cite_me": true
   },
   {
    "step": "step2_bromo",
@@ -469,7 +484,10 @@
    "solvent_smiles": "Cc1ccccc1",
    "reagents_smiles": "CC(C)(C)P(C1=CC=CC=C1C1=CC=CC=C1)C(C)(C)C.CC(C)(C)[O-].[Na+]",
    "catalyst_smiles": "O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd]",
-   "score": 0.025523778051137924
+   "score": 0.025523778051137924,
+   "label": "ASKCOS v1 · 2단계 아민화 (브로모 기질) · 순위 2",
+   "temperature_display": "89.2 °C",
+   "cite_me": false
   },
   {
    "step": "step2_bromo",
@@ -480,7 +498,10 @@
    "solvent_smiles": "C1COCCO1",
    "reagents_smiles": "CNCCNC",
    "catalyst_smiles": "",
-   "score": 0.023133866488933563
+   "score": 0.023133866488933563,
+   "label": "ASKCOS v1 · 2단계 아민화 (브로모 기질) · 순위 3",
+   "temperature_display": "104.1 °C",
+   "cite_me": false
   },
   {
    "step": "step2_iodo",
@@ -491,7 +512,10 @@
    "solvent_smiles": "Cc1cc(C)nc(C)c1",
    "reagents_smiles": "",
    "catalyst_smiles": "[OH2--].[Cu+].[Cu+]",
-   "score": 0.059024978429079056
+   "score": 0.059024978429079056,
+   "label": "ASKCOS v1 · 2단계 아민화 (아이오도 기질) · 순위 1",
+   "temperature_display": "185.5 °C",
+   "cite_me": true
   },
   {
    "step": "step2_iodo",
@@ -502,7 +526,10 @@
    "solvent_smiles": "CS(C)=O",
    "reagents_smiles": "CC(=O)[O-].[Cs+]",
    "catalyst_smiles": "",
-   "score": 0.039612896740436554
+   "score": 0.039612896740436554,
+   "label": "ASKCOS v1 · 2단계 아민화 (아이오도 기질) · 순위 2",
+   "temperature_display": "94.5 °C",
+   "cite_me": false
   },
   {
    "step": "step2_iodo",
@@ -513,7 +540,10 @@
    "solvent_smiles": "Cc1ccccc1",
    "reagents_smiles": "O=C([O-])[O-].[Cs+]",
    "catalyst_smiles": "",
-   "score": 0.021663926541805267
+   "score": 0.021663926541805267,
+   "label": "ASKCOS v1 · 2단계 아민화 (아이오도 기질) · 순위 3",
+   "temperature_display": "112.0 °C",
+   "cite_me": false
   }
  ],
  "literature_check": "근거 묶음에 이 항목이 없다",

@@ -48,6 +48,10 @@ EVIDENCE = [
     "results/vortioxetine-yield-drfp-ordercheck.json",
     "results/vortioxetine-domain-scope.json",
     "results/figures/figures.manifest.json",
+    # The bundle itself, so the checks that need a row's label, step and rank --
+    # not just its number -- have something to read.  The raw files carry the same
+    # numbers but say nothing about which row a number in the report came from.
+    "skill/solar-synthesis-report/references/evidence-bundle.json",
     # 추가 분석. 보고서의 "구조와 물성으로 본 검토" 장이 이 파일들에서 나온다.
     "results/extra-analysis/state-analysis.json",
     "results/extra-analysis/steric-analysis.json",

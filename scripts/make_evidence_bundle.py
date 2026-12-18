@@ -72,6 +72,37 @@ def load(rel):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+STEP_NAMES = {"step1": "1단계 C–S 커플링",
+              "step2_bromo": "2단계 아민화 (브로모 기질)",
+              "step2_iodo": "2단계 아민화 (아이오도 기질)"}
+
+
+def label_conditions(rows):
+    """Tag every condition row so one row cannot be mistaken for another.
+
+    The rows were a flat list carrying only `step` and `rank`, so anything
+    reading them had to join those itself.  A 2026-12-18 report put ASKCOS v2's
+    step1 rank-2 temperature (309.6 K) into a step-2 table row, because nothing
+    on the row said which reaction or which rank it belonged to.  Each row now
+    says so in words, and carries the temperature already formatted, so a
+    reader copies one field instead of computing one.
+    """
+    for r in rows:
+        if "step" not in r or "rank" not in r:
+            continue
+        model = (r.get("model") or "").replace(" context_recommender", "")
+        r["label"] = "%s · %s · 순위 %d" % (
+            model or "?", STEP_NAMES.get(r["step"], r["step"]), r["rank"])
+        k, c = r.get("temperature_k"), r.get("temperature_c")
+        if k is not None and c is not None:
+            r["temperature_display"] = "%.2f K (%.1f °C)" % (k, c)
+        elif c is not None:
+            r["temperature_display"] = "%.1f °C" % c
+        else:
+            r["temperature_display"] = "모델 미출력"
+        r["cite_me"] = (r["rank"] == 1)
+    return rows
+
 def route_section():
     digest = load("results/vortioxetine-routes-digest.json")
     if digest is None:
@@ -301,8 +332,16 @@ def conditions_section():
             "금속·염기만 겹치는 것이 아니라 촉매계가 사실상 일치한다. 서로 다른 두 방법론이 같은 "
             "촉매계에 도달했으므로 채택 조건의 근거가 그만큼 강하다."),
     }
+    for _m in ("askcos_v1", "askcos_v2", "parrot"):
+        label_conditions(out[_m])
     out["notes"] = [
         "2단계 채택 조건은 step2_adopted 한 곳에만 있다. 다른 모델의 순위는 비교용이다.",
+        "행마다 label이 붙어 있다. 어느 모델의 어느 반응, 몇 순위인지 그 한 줄에 적혀 있으니 "
+        "step과 rank를 손으로 맞추지 말고 label을 읽는다.",
+        "온도는 temperature_display를 그대로 옮긴다. 켈빈과 섭씨가 이미 함께 적혀 있고, "
+        "온도를 내지 않는 모델은 '모델 미출력'이라고 적혀 있다. 직접 환산하지 않는다.",
+        "cite_me가 false인 행(순위 2 이하)의 수치는 보고서에 적지 않는다. 순위에 따라 무엇이 "
+        "달라지는지는 수치 없이 문장으로 쓴다.",
         "ASKCOS v2는 온도를 켈빈으로 반환한다. 보고서에는 켈빈과 섭씨를 함께 적는다.",
         "Parrot USPTO 체크포인트는 온도를 예측하지 않는다. 온도 칸은 '모델 미출력'으로 적는다.",
         "점수(score)는 확률도 수율도 아니다. 순위 비교에만 쓴다.",
