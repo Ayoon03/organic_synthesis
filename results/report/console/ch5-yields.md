@@ -31,9 +31,21 @@
 
 **5.4 두 번째 모델과 폐기된 값** — `yields.drfp_xgb`의 결과와 `domain_warning`을 적는다. 그리고 `yields.retracted_values`를 다룬다. 입력 성분 순서를 저장소 기준과 다르게 넣어 얻었던 값이 있었고 폐기했다는 **사실**만 적는다. 폐기된 숫자 자체는 본문에 쓰지 않는다.
 
+**5.5 조건을 바꾸면 수율이 어떻게 달라지는가** — `yields.condition_sensitivity`를 쓴다. 이 절이 5장에서 가장 중요하다.
+
+`both_models_on_the_same_grid`를 `리간드 | 염기 | rxn_yields | DRFP | 차이` 표로 **열두 행 전부** 옮긴다. 줄이지 않는다. 표 아래에 네 가지를 적는다.
+
+첫째, `most_important_reading`. 조건을 바꿀 때의 폭이 할라이드를 바꿀 때의 폭보다 크다는 것, 즉 이 반응의 수율을 좌우하는 것은 할라이드보다 리간드와 염기라는 점이다.
+
+둘째, `agreement`의 두 항목. 두 모델이 방향은 같고 값은 다르다는 것, 그리고 **5.1의 두 값이 가까워 보였던 것은 두 모델이 서로 다른 칸을 답했기 때문**이라는 것이다. 같은 칸에서 비교하면 더 벌어진다.
+
+셋째, `vocabulary`. 리간드와 염기는 HTE 표에 실제로 있는 것만 썼고 어휘 밖 성분은 넣지 않았다는 점이다.
+
+넷째, `what_it_does_not_show`. 어느 조건이 옳은지는 말하지 않으며, 이 격자의 조건도 4장이 채택한 ASKCOS 조건이 아니라는 점이다.
+
 **전체 수율은 낼 수 없다고 적는다.** 1단계에 수치가 없으므로 두 단계를 곱할 수 없다.
 
-분량은 1,200자 안쪽. 표는 5.1의 한 개만.
+분량은 2,000자 안쪽. 표는 5.1의 할라이드 표와 5.5의 격자 표 두 개까지. 5.5의 격자 표는 열두 행을 다 쓴다.
 
 ## 이 장에 들어가는 그림
 
@@ -249,6 +261,163 @@
     "repos/rxn_yields/trained_models/suzuki_miyaura/random_split_0_split_4032/checkpoint-3780-epoch-15",
     "repos/rxn_yields/trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2"
    ]
+  },
+  "condition_sensitivity": {
+   "what_this_answers": "보고서의 수율 세 값은 모두 같은 조건에서 나왔다. HTE 데이터에서 평균 수율이 가장 높은 조합이다. 그래서 숫자가 할라이드 때문에 달라진 것인지 조건 때문인지 알 수 없었다. 리간드와 염기를 바꿔 다시 물은 결과가 이것이다.",
+   "grid": "리간드 4종 x 염기 3종 = 12건. 기질은 채택 경로의 브로모 중간체로 고정했다.",
+   "vocabulary": "리간드와 염기는 Dreher & Doyle HTE 표에 실제로 들어 있는 것만 썼다. rxn_yields 쪽은 모든 입력의 unk_tokens가 0임을 확인했다. 표 밖의 성분을 넣으면 분포를 벗어나므로 넣지 않았다.",
+   "held_fixed": {
+    "aryl_halide": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+    "amine": "C1CNCCN1",
+    "pd": "O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F",
+    "additive": "c1ccc(-c2ccon2)cc1"
+   },
+   "rxn_yields": {
+    "range_percent": [
+     17.662431592829407,
+     90.37875665755683
+    ],
+    "spread_percentage_points": 72.71632506472743,
+    "best_at": "tBuXPhos / MTBD",
+    "worst_at": "XPhos / P2Et",
+    "report_value_was_at": "tBuXPhos / P2Et"
+   },
+   "drfp": {
+    "range_percent": [
+     19.793643951416016,
+     77.94232177734375
+    ],
+    "spread_percentage_points": 58.148677825927734,
+    "best_at": "AdBrettPhos / MTBD",
+    "worst_at": "XPhos / P2Et",
+    "report_value_was_at": "tBuXPhos / MTBD"
+   },
+   "both_models_on_the_same_grid": [
+    {
+     "ligand": "tBuXPhos",
+     "base": "MTBD",
+     "rxn_yields_percent": 90.37875665755683,
+     "drfp_percent": 77.24669647216797,
+     "gap_percentage_points": 13.132060185388866
+    },
+    {
+     "ligand": "tBuBrettPhos",
+     "base": "MTBD",
+     "rxn_yields_percent": 90.30324597921324,
+     "drfp_percent": 71.24620056152344,
+     "gap_percentage_points": 19.057045417689807
+    },
+    {
+     "ligand": "AdBrettPhos",
+     "base": "MTBD",
+     "rxn_yields_percent": 89.31120663335213,
+     "drfp_percent": 77.94232177734375,
+     "gap_percentage_points": 11.368884856008378
+    },
+    {
+     "ligand": "tBuXPhos",
+     "base": "BTMG",
+     "rxn_yields_percent": 79.81321641233113,
+     "drfp_percent": 68.85078430175781,
+     "gap_percentage_points": 10.962432110573317
+    },
+    {
+     "ligand": "AdBrettPhos",
+     "base": "BTMG",
+     "rxn_yields_percent": 76.65767632510389,
+     "drfp_percent": 61.308815002441406,
+     "gap_percentage_points": 15.348861322662486
+    },
+    {
+     "ligand": "tBuBrettPhos",
+     "base": "BTMG",
+     "rxn_yields_percent": 74.73514272185838,
+     "drfp_percent": 63.27174758911133,
+     "gap_percentage_points": 11.463395132747053
+    },
+    {
+     "ligand": "tBuXPhos",
+     "base": "P2Et",
+     "rxn_yields_percent": 70.10168186343357,
+     "drfp_percent": 52.273250579833984,
+     "gap_percentage_points": 17.828431283599585
+    },
+    {
+     "ligand": "tBuBrettPhos",
+     "base": "P2Et",
+     "rxn_yields_percent": 69.02035405465118,
+     "drfp_percent": 44.30402755737305,
+     "gap_percentage_points": 24.716326497278132
+    },
+    {
+     "ligand": "AdBrettPhos",
+     "base": "P2Et",
+     "rxn_yields_percent": 52.56695447317345,
+     "drfp_percent": 51.239219665527344,
+     "gap_percentage_points": 1.3277348076461095
+    },
+    {
+     "ligand": "XPhos",
+     "base": "MTBD",
+     "rxn_yields_percent": 44.169658671877066,
+     "drfp_percent": 34.112754821777344,
+     "gap_percentage_points": 10.056903850099722
+    },
+    {
+     "ligand": "XPhos",
+     "base": "BTMG",
+     "rxn_yields_percent": 35.27957818423172,
+     "drfp_percent": 36.24355697631836,
+     "gap_percentage_points": -0.9639787920866425
+    },
+    {
+     "ligand": "XPhos",
+     "base": "P2Et",
+     "rxn_yields_percent": 17.662431592829407,
+     "drfp_percent": 19.793643951416016,
+     "gap_percentage_points": -2.131212358586609
+    }
+   ],
+   "agreement": {
+    "same_cell_gap_mean_pp": 11.529772217863894,
+    "same_cell_gap_max_pp": 24.716326497278132,
+    "what_they_agree_on": "방향은 같다. 두 모델 모두 염기를 MTBD > BTMG > P2Et 순으로 보았고, 리간드 가운데 XPhos를 크게 낮게 보았다. 상위 세 칸도 같은 세 칸이다.",
+    "what_they_disagree_on": "값은 다르다. 같은 칸에서 평균 11.5 %p, 최대 24.7 %p 벌어진다. 보고서의 두 값(70.10 %와 77.25 %)이 가까워 보였던 것은 두 모델이 **서로 다른 칸**을 답했기 때문이다. rxn_yields는 P2Et, DRFP는 MTBD로 물었다. 같은 칸에서 비교하면 두 값은 17.8 %p 벌어진다."
+   },
+   "base_means": {
+    "P2Et": {
+     "rxn_yields": 52.3378554960219,
+     "drfp": 41.9025354385376
+    },
+    "BTMG": {
+     "rxn_yields": 66.62140341088127,
+     "drfp": 57.41872596740723
+    },
+    "MTBD": {
+     "rxn_yields": 78.54071698549981,
+     "drfp": 65.13699340820312
+    }
+   },
+   "ligand_means": {
+    "tBuXPhos": {
+     "rxn_yields": 80.09788497777384,
+     "drfp": 66.12357711791992
+    },
+    "XPhos": {
+     "rxn_yields": 32.37055614964606,
+     "drfp": 30.04998524983724
+    },
+    "tBuBrettPhos": {
+     "rxn_yields": 78.01958091857428,
+     "drfp": 59.6073252360026
+    },
+    "AdBrettPhos": {
+     "rxn_yields": 72.8452791438765,
+     "drfp": 63.496785481770836
+    }
+   },
+   "what_it_does_not_show": "어느 조건이 옳은지는 말하지 않는다. 기질과 아민은 여전히 두 회귀기의 학습 분포 밖이고, 폭이 크다는 것은 모델의 답이 조건에 민감하다는 뜻이지 그 조건에서 실제로 그 수율이 난다는 뜻이 아니다. 또한 이 격자의 조건은 4장이 채택한 ASKCOS 조건이 아니다. 조건 모델이 추천한 조건으로 수율을 물은 것은 여전히 아니다.",
+   "most_important_reading": "조건을 바꿀 때의 폭(rxn_yields 72.7 %p, DRFP 58.2 %p)이 할라이드를 바꿀 때의 폭(34.5 %p, 43.2 %p)보다 크다. 이 반응에서 수율을 좌우하는 것은 어느 할라이드를 쓰느냐보다 어느 리간드와 염기를 쓰느냐라고 두 모델이 함께 말하고 있다."
   },
   "retracted_values": {
    "file": "results/vortioxetine-yield-rxnyields-bh.json",

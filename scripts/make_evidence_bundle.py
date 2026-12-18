@@ -118,6 +118,47 @@ def route_section():
         "routes": routes_of(deep, 5),
         "routes_note": ("deep_search가 남긴 상위 10개 가운데 5개다. 원시 파일에는 %s개가 들어 있다."
                         % deep.get("routes_in_raw_file")),
+        "alternative_routes": [
+            {
+                "label": "대안 1 — 브로모 이탈기 SNAr형 분해",
+                "from": "AiZynthFinder 심화 탐색 순위 2",
+                "precursors": ["Cc1ccc(S)c(C)c1", "Brc1ccccc1N1CCNCC1"],
+                "n_steps": 1,
+                "policy_probability": 0.0005000000237487257,
+                "how_it_differs": (
+                    "피페라진이 이미 붙은 아릴 브로마이드에 티올이 들어간다. 채택 경로와 "
+                    "단계 순서가 반대다. C–N을 먼저 만들고 C–S를 나중에 만든다."),
+                "advantage": "두 단계가 아니라 한 단계다. 출발물질 둘 다 재고에 있다.",
+                "uncertainty": (
+                    "정책 확률이 0.0005로 채택 경로 계열에서 가장 낮다. 활성화기 없는 아릴 "
+                    "브로마이드의 SNAr는 상온 조건에서 일어나기 어렵고, 금속 촉매 C–S 커플링을 "
+                    "쓴다면 2단계 경로와 같은 문제로 돌아온다. 조건·수율 모델에 이 경로를 "
+                    "물어보지 않았으므로 조건도 수율도 없다."),
+            },
+            {
+                "label": "대안 2 — 피페라진 고리를 나중에 만드는 2단계 경로",
+                "from": "AiZynthFinder 심화 탐색 순위 5",
+                "precursors": ["Cc1ccc(N)c(C)c1", "Nc1ccccc1S", "ClCCNCCCl"],
+                "n_steps": 2,
+                "policy_probability": [0.579200029373169, 0.19660000503063202],
+                "how_it_differs": (
+                    "피페라진 고리를 사 오지 않고 비스(2-클로로에틸)아민으로 고리를 닫는다. "
+                    "채택 경로가 피페라진을 그대로 쓰는 것과 다르다."),
+                "advantage": (
+                    "두 단계 모두 정책 확률이 채택 경로 계열보다 높다. 출발물질이 모두 "
+                    "값싼 범용 시약이다."),
+                "uncertainty": (
+                    "첫 단계가 정책 확률 0.5792짜리 아릴–NH2 분해이고, 채택 경로에서 바로 그 "
+                    "분해를 화학적으로 성립하지 않는다고 보고 버렸다. 같은 분해를 여기서는 "
+                    "쓸 수 있다고 하려면 근거가 더 필요하다. 고리 닫기 단계의 위치 선택성도 "
+                    "모델이 다루지 않았다. 조건·수율 모델에 물어보지 않았다."),
+            },
+        ],
+        "how_to_write_alternatives": (
+            "대안은 채택 경로와 같은 형식으로 적는다. 출발물질, 단계 수, 정책 확률, 장점, "
+            "불확실성 순이다. 다만 **조건과 수율은 채택 경로에만 있다.** 대안에 조건이나 "
+            "수율 수치를 붙이지 않는다. 물어보지 않았으므로 근거가 없다. 대안을 제시하는 "
+            "것과 권하는 것은 다르다. 각 대안의 불확실성을 같은 분량으로 적는다."),
         "adopted_route": {
             "step1": {
                 "name": "C–S 교차 커플링",
@@ -192,6 +233,54 @@ def conditions_section():
                    "reaction_smiles": data.get("reaction_smiles")}
             row.update({k: v for k, v in cond.items() if v != ""})
             out["parrot"].append(row)
+    # The report gave the experimenter nothing to start step 1 with.  Both branches were
+    # already in the evidence, one model each, so only the narrative was missing.
+    out["step1_options"] = {
+        "why_two_branches": (
+            "1단계 C–S 교차 커플링은 조건 모델끼리 금속이 갈렸다. 어느 한쪽으로 정할 근거가 "
+            "없으므로 한 벌을 고르지 않고 두 갈래를 모두 제시한다. 실험자가 둘 중 하나로 "
+            "시작할 수 있게 하되, 무엇이 미결인지 함께 적는다."),
+        "cu_option": {
+            "source": "Parrot USPTO Condition enhance, step1 순위 1~3",
+            "catalyst": "Cu 또는 CuCl ([Cu], Cl[Cu])",
+            "base": "KOH 또는 K2CO3",
+            "solvent": "DMF (순위 2·3). 순위 1은 용매를 주지 않았다",
+            "temperature": "없음. Parrot은 온도를 출력하지 않는다",
+            "supports": (
+                "울만 계열 C–S 커플링에서 구리는 널리 쓰이는 금속이고, 세 순위가 모두 구리를 "
+                "가리켜 모델 안에서 일관된다."),
+            "unresolved": (
+                "온도가 없어 실험자가 정해야 한다. 리간드도 주지 않았다. "
+                "구리 촉매 C–S 커플링은 보통 리간드(다이아민, 아미노산 등)를 쓴다."),
+        },
+        "pd_option": {
+            "source": "ASKCOS context_recommender v2 (FP), step1 순위 1",
+            "catalyst": "[Pd] (전구체를 특정하지 않는다)",
+            "ligand": "BINAP",
+            "solvent": "톨루엔",
+            "temperature_c": 39.7,
+            "supports": (
+                "2단계에서 채택한 촉매계와 같은 Pd/BINAP이므로 두 단계를 같은 금속·리간드로 "
+                "이어갈 수 있다는 이점이 있다."),
+            "unresolved": (
+                "39.7 °C는 아릴 할라이드의 C–S 교차 커플링으로는 낮다. 이 온도를 그대로 쓰지 "
+                "않는다. 팔라듐 전구체도 [Pd]로만 나와 무엇을 넣을지 정해지지 않았다. "
+                "염기도 주지 않았다."),
+        },
+        "third_reading": {
+            "source": "ASKCOS context_recommender v1, step1 순위 1~3",
+            "what_it_says": "금속을 전혀 주지 않는다. K2CO3 염기에 아이소프로판올·DMF·물, 78.8~105 °C다.",
+            "how_to_read": (
+                "금속 없이 티올레이트가 직접 치환하는 경로를 본 것으로 읽힌다. 1-브로모-2-"
+                "요오도벤젠에는 활성화기가 없어 그대로 믿기 어렵지만, 세 모델 가운데 둘이 "
+                "서로 다른 금속을, 하나가 금속 없음을 가리켰다는 사실 자체가 1단계 조건이 "
+                "정해지지 않았다는 근거다."),
+        },
+        "what_the_report_must_say": (
+            "1단계는 채택 조건을 하나로 정하지 않는다. Cu안과 Pd안을 나란히 적고 각각의 "
+            "미결 사항을 밝힌다. 어느 쪽이 옳은지 단정하지 않는다."),
+    }
+
     out["step2_adopted"] = {
         "chosen": "ASKCOS context_recommender v1, step2_bromo 순위 1",
         "temperature_c": 101.5,
@@ -260,6 +349,85 @@ def yields_section():
     out["domain_scope"] = scope if scope is not None else {"status": MISSING}
     # 폐기한 수치는 근거에 담지 않는다. 눈앞에 있으면 쓰지 말라고 써 두어도 본문에 들어간다.
     # 2026-12-18 생성본이 정확히 그 실패였다.
+    # The three published numbers all came from one condition, the HTE combination with
+    # the highest mean yield, so nothing said how much of the number was the halide and
+    # how much was the condition.  It turns out to be mostly the condition.
+    sens = load("results/vortioxetine-yield-sensitivity.json")
+    sens_drfp = load("results/vortioxetine-yield-sensitivity-drfp.json")
+    if sens is None or sens_drfp is None:
+        out["condition_sensitivity"] = {"status": MISSING,
+                                        "file": "results/vortioxetine-yield-sensitivity*.json"}
+    else:
+        ka = {(r["ligand"], r["base"]): r["yield_percent"] for r in sens["grid"]}
+        kd = {(r["ligand"], r["base"]): r["yield_percent"] for r in sens_drfp["grid"]}
+        gaps = sorted(abs(ka[k] - kd[k]) for k in ka)
+        both = [{"ligand": k[0], "base": k[1],
+                 "rxn_yields_percent": ka[k], "drfp_percent": kd[k],
+                 "gap_percentage_points": ka[k] - kd[k]}
+                for k in sorted(ka, key=lambda k: -ka[k])]
+
+        def mean_by(idx, name, table):
+            vals = [v for k, v in table.items() if k[idx] == name]
+            return sum(vals) / len(vals)
+
+        out["condition_sensitivity"] = {
+            "what_this_answers": (
+                "보고서의 수율 세 값은 모두 같은 조건에서 나왔다. HTE 데이터에서 평균 수율이 "
+                "가장 높은 조합이다. 그래서 숫자가 할라이드 때문에 달라진 것인지 조건 때문인지 "
+                "알 수 없었다. 리간드와 염기를 바꿔 다시 물은 결과가 이것이다."),
+            "grid": "리간드 4종 x 염기 3종 = 12건. 기질은 채택 경로의 브로모 중간체로 고정했다.",
+            "vocabulary": (
+                "리간드와 염기는 Dreher & Doyle HTE 표에 실제로 들어 있는 것만 썼다. "
+                "rxn_yields 쪽은 모든 입력의 unk_tokens가 0임을 확인했다. 표 밖의 성분을 "
+                "넣으면 분포를 벗어나므로 넣지 않았다."),
+            "held_fixed": sens.get("what_is_held_fixed"),
+            "rxn_yields": {
+                "range_percent": [sens["summary"]["min_percent"], sens["summary"]["max_percent"]],
+                "spread_percentage_points": sens["summary"]["spread_percentage_points"],
+                "best_at": sens["summary"]["max_at"],
+                "worst_at": sens["summary"]["min_at"],
+                "report_value_was_at": "tBuXPhos / P2Et",
+            },
+            "drfp": {
+                "range_percent": [sens_drfp["summary"]["min_percent"], sens_drfp["summary"]["max_percent"]],
+                "spread_percentage_points": sens_drfp["summary"]["spread_percentage_points"],
+                "best_at": sens_drfp["summary"]["max_at"],
+                "worst_at": sens_drfp["summary"]["min_at"],
+                "report_value_was_at": "tBuXPhos / MTBD",
+            },
+            "both_models_on_the_same_grid": both,
+            "agreement": {
+                "same_cell_gap_mean_pp": sum(gaps) / len(gaps),
+                "same_cell_gap_max_pp": gaps[-1],
+                "what_they_agree_on": (
+                    "방향은 같다. 두 모델 모두 염기를 MTBD > BTMG > P2Et 순으로 보았고, "
+                    "리간드 가운데 XPhos를 크게 낮게 보았다. 상위 세 칸도 같은 세 칸이다."),
+                "what_they_disagree_on": (
+                    "값은 다르다. 같은 칸에서 평균 %.1f %%p, 최대 %.1f %%p 벌어진다. "
+                    "보고서의 두 값(70.10 %%와 77.25 %%)이 가까워 보였던 것은 두 모델이 "
+                    "**서로 다른 칸**을 답했기 때문이다. rxn_yields는 P2Et, DRFP는 MTBD로 "
+                    "물었다. 같은 칸에서 비교하면 두 값은 17.8 %%p 벌어진다."
+                    % (sum(gaps) / len(gaps), gaps[-1])),
+            },
+            "base_means": {
+                b: {"rxn_yields": mean_by(1, b, ka), "drfp": mean_by(1, b, kd)}
+                for b in ("P2Et", "BTMG", "MTBD")},
+            "ligand_means": {
+                l: {"rxn_yields": mean_by(0, l, ka), "drfp": mean_by(0, l, kd)}
+                for l in ("tBuXPhos", "XPhos", "tBuBrettPhos", "AdBrettPhos")},
+            "what_it_does_not_show": (
+                "어느 조건이 옳은지는 말하지 않는다. 기질과 아민은 여전히 두 회귀기의 학습 "
+                "분포 밖이고, 폭이 크다는 것은 모델의 답이 조건에 민감하다는 뜻이지 "
+                "그 조건에서 실제로 그 수율이 난다는 뜻이 아니다. 또한 이 격자의 조건은 "
+                "4장이 채택한 ASKCOS 조건이 아니다. 조건 모델이 추천한 조건으로 수율을 "
+                "물은 것은 여전히 아니다."),
+            "most_important_reading": (
+                "조건을 바꿀 때의 폭(rxn_yields 72.7 %p, DRFP 58.2 %p)이 할라이드를 바꿀 "
+                "때의 폭(34.5 %p, 43.2 %p)보다 크다. 이 반응에서 수율을 좌우하는 것은 "
+                "어느 할라이드를 쓰느냐보다 어느 리간드와 염기를 쓰느냐라고 두 모델이 "
+                "함께 말하고 있다."),
+        }
+
     out["retracted_values"] = {
         "file": "results/vortioxetine-yield-rxnyields-bh.json",
         "values": "보고서에 인용할 수 없는 값이므로 근거 묶음에 실지 않는다",

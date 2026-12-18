@@ -28,6 +28,8 @@
 1. 채택한 경로가 몇 단계이고 각 단계가 어떤 반응인지. 두 경로 모델이 같은 뼈대에 도달했다는 점이 근거라는 것
 2. 2단계 조건으로 ASKCOS v1의 한 벌을 쓰기로 했다는 것과, 온도를 포함해 모델이 낸 값을 그대로 쓴다는 것
 3. 채택 경로의 2단계 기질이 브로모 중간체라는 것과, 기대 수율을 브로모 기준으로 본다는 것. 모델 이름만 밝히고 숫자는 쓰지 않는다
+4. 1단계는 조건을 하나로 정하지 못했고 Cu안과 Pd안을 모두 남겼다는 것, 그리고 그것이 실험자가 먼저 정해야 할 일이라는 것
+5. 수율을 좌우하는 것이 할라이드보다 리간드와 염기라는 것(5.5에서 본 대로). 이것이 실험 설계에 주는 함의를 한 문장으로
 4. 클로로 기질에 단일 수치를 쓰지 않기로 한 것과 그 까닭
 5. 1단계 수율을 숫자로 내지 않기로 한 것과 그 까닭
 
@@ -35,7 +37,7 @@
 
 **실험을 시작한다면 무엇부터 확인할지** — 세 줄. 예측이 가장 불확실한 곳을 먼저 확인하는 순서로 쓴다.
 
-분량은 1,000자 안쪽.
+분량은 1,200자 안쪽. 표 없음.
 
 ## 이 장에 들어가는 그림
 
@@ -315,239 +317,45 @@
   "source": "이 두 반응식은 AiZynthFinder 결과를 사람이 읽고 채택한 것이며, 조건·수율 모델의 입력으로 쓴 것이다.",
   "not_in_model_output": "1-브로모-2-요오도벤젠은 AiZynthFinder 상위 25개 경로에 없다. 모델이 낸 분해는 이탈기가 플루오로 또는 아미노인 아릴 파트너였고, 사람이 이탈기를 할로겐으로 바꾸어 다시 구성했다. 보고서는 이 경로를 '모델 출력 그대로'라고 쓰지 않고, 모델이 가리킨 분해 위치를 사람이 보완한 것이라고 적는다."
  },
- "conditions.askcos_v2": [
-  {
-   "step": "step1",
-   "rank": 1,
-   "model": "ASKCOS context_recommender v2 (FP)",
-   "reaction_smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
-   "temperature_k": 312.85,
+ "conditions.step2_adopted": {
+  "chosen": "ASKCOS context_recommender v1, step2_bromo 순위 1",
+  "temperature_c": 101.5,
+  "solvent": "톨루엔 (Cc1ccccc1), 끓는점 110.6 C",
+  "palladium_source": "Pd(dba) 계 (O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd])",
+  "ligand": "BINAP (C44H32P2, 2,2'-비스(다이페닐포스피노)-1,1'-바이나프틸)",
+  "base": "소듐 tert-뷰톡시드 NaOtBu (CC(C)(C)[O-].[Na+])",
+  "score": 0.12245175987482071,
+  "why_this_one": "부흐발트–하트비히 아민화에 필요한 네 가지(Pd 원료, 포스핀 리간드, 염기, 용매)를 모두 갖춘 한 벌이다. ASKCOS v2의 step2_bromo 순위 1은 염기가 없고 팔라듐이 [Pd]로만 나와 이 반응의 조건으로 불완전하다.",
+  "temperature_needs_no_correction": "101.5 C는 부흐발트–하트비히 아민화의 통상 범위 안이고 톨루엔 끓는점 110.6 C보다 낮다. 모델이 낸 온도를 그대로 쓴다. 근거에 없는 '문헌 온도'를 끼워 넣지 않는다.",
+  "alternative_in_evidence": "SynthEx가 낸 Pd2(dba)3 / BINAP / NaOtBu / 80~110 C는 리간드까지 같은 BINAP이다. 금속·염기만 겹치는 것이 아니라 촉매계가 사실상 일치한다. 서로 다른 두 방법론이 같은 촉매계에 도달했으므로 채택 조건의 근거가 그만큼 강하다."
+ },
+ "conditions.step1_options": {
+  "why_two_branches": "1단계 C–S 교차 커플링은 조건 모델끼리 금속이 갈렸다. 어느 한쪽으로 정할 근거가 없으므로 한 벌을 고르지 않고 두 갈래를 모두 제시한다. 실험자가 둘 중 하나로 시작할 수 있게 하되, 무엇이 미결인지 함께 적는다.",
+  "cu_option": {
+   "source": "Parrot USPTO Condition enhance, step1 순위 1~3",
+   "catalyst": "Cu 또는 CuCl ([Cu], Cl[Cu])",
+   "base": "KOH 또는 K2CO3",
+   "solvent": "DMF (순위 2·3). 순위 1은 용매를 주지 않았다",
+   "temperature": "없음. Parrot은 온도를 출력하지 않는다",
+   "supports": "울만 계열 C–S 커플링에서 구리는 널리 쓰이는 금속이고, 세 순위가 모두 구리를 가리켜 모델 안에서 일관된다.",
+   "unresolved": "온도가 없어 실험자가 정해야 한다. 리간드도 주지 않았다. 구리 촉매 C–S 커플링은 보통 리간드(다이아민, 아미노산 등)를 쓴다."
+  },
+  "pd_option": {
+   "source": "ASKCOS context_recommender v2 (FP), step1 순위 1",
+   "catalyst": "[Pd] (전구체를 특정하지 않는다)",
+   "ligand": "BINAP",
+   "solvent": "톨루엔",
    "temperature_c": 39.7,
-   "agents": [
-    {
-     "smiles": "Brc1ccccc1I",
-     "role": "REACTANT",
-     "amount": 1.0
-    },
-    {
-     "smiles": "Cc1ccc(S)c(C)c1",
-     "role": "REACTANT",
-     "amount": 1.016102910041809
-    },
-    {
-     "smiles": "Cc1ccccc1",
-     "role": null,
-     "amount": 18.9206600189209
-    },
-    {
-     "smiles": "[Pd]",
-     "role": null,
-     "amount": 0.02045302838087082
-    },
-    {
-     "smiles": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
-     "role": null,
-     "amount": 0.035655077546834946
-    }
-   ],
-   "score": 0.06033001138389183
+   "supports": "2단계에서 채택한 촉매계와 같은 Pd/BINAP이므로 두 단계를 같은 금속·리간드로 이어갈 수 있다는 이점이 있다.",
+   "unresolved": "39.7 °C는 아릴 할라이드의 C–S 교차 커플링으로는 낮다. 이 온도를 그대로 쓰지 않는다. 팔라듐 전구체도 [Pd]로만 나와 무엇을 넣을지 정해지지 않았다. 염기도 주지 않았다."
   },
-  {
-   "step": "step1",
-   "rank": 2,
-   "model": "ASKCOS context_recommender v2 (FP)",
-   "reaction_smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
-   "temperature_k": 309.6,
-   "temperature_c": 36.5,
-   "agents": [
-    {
-     "smiles": "Brc1ccccc1I",
-     "role": "REACTANT",
-     "amount": 1.0
-    },
-    {
-     "smiles": "Cc1ccc(S)c(C)c1",
-     "role": "REACTANT",
-     "amount": 1.0
-    },
-    {
-     "smiles": "Cc1ccccc1",
-     "role": null,
-     "amount": 19.34910774230957
-    },
-    {
-     "smiles": "[Pd]",
-     "role": null,
-     "amount": 0.02039184793829918
-    },
-    {
-     "smiles": "O=C(C=Cc1ccccc1)C=Cc1ccccc1",
-     "role": null,
-     "amount": 0.039522428065538406
-    },
-    {
-     "smiles": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
-     "role": null,
-     "amount": 0.03146995231509209
-    }
-   ],
-   "score": 0.02735283442789796
+  "third_reading": {
+   "source": "ASKCOS context_recommender v1, step1 순위 1~3",
+   "what_it_says": "금속을 전혀 주지 않는다. K2CO3 염기에 아이소프로판올·DMF·물, 78.8~105 °C다.",
+   "how_to_read": "금속 없이 티올레이트가 직접 치환하는 경로를 본 것으로 읽힌다. 1-브로모-2-요오도벤젠에는 활성화기가 없어 그대로 믿기 어렵지만, 세 모델 가운데 둘이 서로 다른 금속을, 하나가 금속 없음을 가리켰다는 사실 자체가 1단계 조건이 정해지지 않았다는 근거다."
   },
-  {
-   "step": "step1",
-   "rank": 3,
-   "model": "ASKCOS context_recommender v2 (FP)",
-   "reaction_smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
-   "temperature_k": 308.95,
-   "temperature_c": 35.8,
-   "agents": [
-    {
-     "smiles": "Brc1ccccc1I",
-     "role": "REACTANT",
-     "amount": 1.0
-    },
-    {
-     "smiles": "Cc1ccc(S)c(C)c1",
-     "role": "REACTANT",
-     "amount": 1.0
-    },
-    {
-     "smiles": "Cc1ccccc1",
-     "role": null,
-     "amount": 19.86418914794922
-    },
-    {
-     "smiles": "[Pd]",
-     "role": null,
-     "amount": 0.00989049207419157
-    },
-    {
-     "smiles": "CC(C)(C)O[Na]",
-     "role": null,
-     "amount": 3.413471221923828
-    },
-    {
-     "smiles": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
-     "role": null,
-     "amount": 0.026697231456637383
-    }
-   ],
-   "score": 0.02692521356826032
-  },
-  {
-   "step": "step2_bromo",
-   "rank": 1,
-   "model": "ASKCOS context_recommender v2 (FP)",
-   "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
-   "temperature_k": 327.05,
-   "temperature_c": 53.9,
-   "agents": [
-    {
-     "smiles": "C1CNCCN1",
-     "role": "REACTANT",
-     "amount": 2.321843147277832
-    },
-    {
-     "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
-     "role": "REACTANT",
-     "amount": 1.0
-    },
-    {
-     "smiles": "Cc1ccccc1",
-     "role": null,
-     "amount": 14.161654472351074
-    },
-    {
-     "smiles": "[Pd]",
-     "role": null,
-     "amount": 0.03131616488099098
-    },
-    {
-     "smiles": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
-     "role": null,
-     "amount": 0.05051535367965698
-    }
-   ],
-   "score": 0.07828798462630462
-  },
-  {
-   "step": "step2_bromo",
-   "rank": 2,
-   "model": "ASKCOS context_recommender v2 (FP)",
-   "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
-   "temperature_k": 338.24,
-   "temperature_c": 65.1,
-   "agents": [
-    {
-     "smiles": "C1CNCCN1",
-     "role": "REACTANT",
-     "amount": 2.279000759124756
-    },
-    {
-     "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
-     "role": "REACTANT",
-     "amount": 1.0
-    },
-    {
-     "smiles": "Cc1ccccc1",
-     "role": null,
-     "amount": 14.826224327087402
-    },
-    {
-     "smiles": "CC(=O)[O-].CC(=O)[O-].[Pd+2]",
-     "role": null,
-     "amount": 0.058815691620111465
-    },
-    {
-     "smiles": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
-     "role": null,
-     "amount": 0.054620761424303055
-    }
-   ],
-   "score": 0.05024788251585894
-  },
-  {
-   "step": "step2_bromo",
-   "rank": 3,
-   "model": "ASKCOS context_recommender v2 (FP)",
-   "reaction_smiles": "C1CNCCN1.Cc1ccc(Sc2ccccc2Br)c(C)c1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
-   "temperature_k": 320.49,
-   "temperature_c": 47.3,
-   "agents": [
-    {
-     "smiles": "C1CNCCN1",
-     "role": "REACTANT",
-     "amount": 1.9879083633422852
-    },
-    {
-     "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
-     "role": "REACTANT",
-     "amount": 1.0
-    },
-    {
-     "smiles": "Cc1ccccc1",
-     "role": null,
-     "amount": 14.977930068969727
-    },
-    {
-     "smiles": "[Pd]",
-     "role": null,
-     "amount": 0.01759025640785694
-    },
-    {
-     "smiles": "CC(C)(C)O[Na]",
-     "role": null,
-     "amount": 2.5679612159729004
-    },
-    {
-     "smiles": "c1ccc(P(c2ccccc2)c2ccc3ccccc3c2c2c(P(c3ccccc3)c3ccccc3)ccc3ccccc32)cc1",
-     "role": null,
-     "amount": 0.03924811631441116
-    }
-   ],
-   "score": 0.037658150232346255
-  }
- ],
+  "what_the_report_must_say": "1단계는 채택 조건을 하나로 정하지 않는다. Cu안과 Pd안을 나란히 적고 각각의 미결 사항을 밝힌다. 어느 쪽이 옳은지 단정하지 않는다."
+ },
  "yields.rxn_yields": {
   "model": "rxn_yields Buchwald-Hartwig FullCV_01_split_2768 checkpoint-1730-epoch-10",
   "repository": "https://github.com/rxn4chemistry/rxn_yields",
@@ -611,6 +419,163 @@
    }
   ],
   "sensitivity_protocol": "randomize_smiles(random_type=\"rotated\") applied to aryl halide and product only; condition components held at canonical form; seed 20261215"
+ },
+ "yields.condition_sensitivity": {
+  "what_this_answers": "보고서의 수율 세 값은 모두 같은 조건에서 나왔다. HTE 데이터에서 평균 수율이 가장 높은 조합이다. 그래서 숫자가 할라이드 때문에 달라진 것인지 조건 때문인지 알 수 없었다. 리간드와 염기를 바꿔 다시 물은 결과가 이것이다.",
+  "grid": "리간드 4종 x 염기 3종 = 12건. 기질은 채택 경로의 브로모 중간체로 고정했다.",
+  "vocabulary": "리간드와 염기는 Dreher & Doyle HTE 표에 실제로 들어 있는 것만 썼다. rxn_yields 쪽은 모든 입력의 unk_tokens가 0임을 확인했다. 표 밖의 성분을 넣으면 분포를 벗어나므로 넣지 않았다.",
+  "held_fixed": {
+   "aryl_halide": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+   "amine": "C1CNCCN1",
+   "pd": "O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F",
+   "additive": "c1ccc(-c2ccon2)cc1"
+  },
+  "rxn_yields": {
+   "range_percent": [
+    17.662431592829407,
+    90.37875665755683
+   ],
+   "spread_percentage_points": 72.71632506472743,
+   "best_at": "tBuXPhos / MTBD",
+   "worst_at": "XPhos / P2Et",
+   "report_value_was_at": "tBuXPhos / P2Et"
+  },
+  "drfp": {
+   "range_percent": [
+    19.793643951416016,
+    77.94232177734375
+   ],
+   "spread_percentage_points": 58.148677825927734,
+   "best_at": "AdBrettPhos / MTBD",
+   "worst_at": "XPhos / P2Et",
+   "report_value_was_at": "tBuXPhos / MTBD"
+  },
+  "both_models_on_the_same_grid": [
+   {
+    "ligand": "tBuXPhos",
+    "base": "MTBD",
+    "rxn_yields_percent": 90.37875665755683,
+    "drfp_percent": 77.24669647216797,
+    "gap_percentage_points": 13.132060185388866
+   },
+   {
+    "ligand": "tBuBrettPhos",
+    "base": "MTBD",
+    "rxn_yields_percent": 90.30324597921324,
+    "drfp_percent": 71.24620056152344,
+    "gap_percentage_points": 19.057045417689807
+   },
+   {
+    "ligand": "AdBrettPhos",
+    "base": "MTBD",
+    "rxn_yields_percent": 89.31120663335213,
+    "drfp_percent": 77.94232177734375,
+    "gap_percentage_points": 11.368884856008378
+   },
+   {
+    "ligand": "tBuXPhos",
+    "base": "BTMG",
+    "rxn_yields_percent": 79.81321641233113,
+    "drfp_percent": 68.85078430175781,
+    "gap_percentage_points": 10.962432110573317
+   },
+   {
+    "ligand": "AdBrettPhos",
+    "base": "BTMG",
+    "rxn_yields_percent": 76.65767632510389,
+    "drfp_percent": 61.308815002441406,
+    "gap_percentage_points": 15.348861322662486
+   },
+   {
+    "ligand": "tBuBrettPhos",
+    "base": "BTMG",
+    "rxn_yields_percent": 74.73514272185838,
+    "drfp_percent": 63.27174758911133,
+    "gap_percentage_points": 11.463395132747053
+   },
+   {
+    "ligand": "tBuXPhos",
+    "base": "P2Et",
+    "rxn_yields_percent": 70.10168186343357,
+    "drfp_percent": 52.273250579833984,
+    "gap_percentage_points": 17.828431283599585
+   },
+   {
+    "ligand": "tBuBrettPhos",
+    "base": "P2Et",
+    "rxn_yields_percent": 69.02035405465118,
+    "drfp_percent": 44.30402755737305,
+    "gap_percentage_points": 24.716326497278132
+   },
+   {
+    "ligand": "AdBrettPhos",
+    "base": "P2Et",
+    "rxn_yields_percent": 52.56695447317345,
+    "drfp_percent": 51.239219665527344,
+    "gap_percentage_points": 1.3277348076461095
+   },
+   {
+    "ligand": "XPhos",
+    "base": "MTBD",
+    "rxn_yields_percent": 44.169658671877066,
+    "drfp_percent": 34.112754821777344,
+    "gap_percentage_points": 10.056903850099722
+   },
+   {
+    "ligand": "XPhos",
+    "base": "BTMG",
+    "rxn_yields_percent": 35.27957818423172,
+    "drfp_percent": 36.24355697631836,
+    "gap_percentage_points": -0.9639787920866425
+   },
+   {
+    "ligand": "XPhos",
+    "base": "P2Et",
+    "rxn_yields_percent": 17.662431592829407,
+    "drfp_percent": 19.793643951416016,
+    "gap_percentage_points": -2.131212358586609
+   }
+  ],
+  "agreement": {
+   "same_cell_gap_mean_pp": 11.529772217863894,
+   "same_cell_gap_max_pp": 24.716326497278132,
+   "what_they_agree_on": "방향은 같다. 두 모델 모두 염기를 MTBD > BTMG > P2Et 순으로 보았고, 리간드 가운데 XPhos를 크게 낮게 보았다. 상위 세 칸도 같은 세 칸이다.",
+   "what_they_disagree_on": "값은 다르다. 같은 칸에서 평균 11.5 %p, 최대 24.7 %p 벌어진다. 보고서의 두 값(70.10 %와 77.25 %)이 가까워 보였던 것은 두 모델이 **서로 다른 칸**을 답했기 때문이다. rxn_yields는 P2Et, DRFP는 MTBD로 물었다. 같은 칸에서 비교하면 두 값은 17.8 %p 벌어진다."
+  },
+  "base_means": {
+   "P2Et": {
+    "rxn_yields": 52.3378554960219,
+    "drfp": 41.9025354385376
+   },
+   "BTMG": {
+    "rxn_yields": 66.62140341088127,
+    "drfp": 57.41872596740723
+   },
+   "MTBD": {
+    "rxn_yields": 78.54071698549981,
+    "drfp": 65.13699340820312
+   }
+  },
+  "ligand_means": {
+   "tBuXPhos": {
+    "rxn_yields": 80.09788497777384,
+    "drfp": 66.12357711791992
+   },
+   "XPhos": {
+    "rxn_yields": 32.37055614964606,
+    "drfp": 30.04998524983724
+   },
+   "tBuBrettPhos": {
+    "rxn_yields": 78.01958091857428,
+    "drfp": 59.6073252360026
+   },
+   "AdBrettPhos": {
+    "rxn_yields": 72.8452791438765,
+    "drfp": 63.496785481770836
+   }
+  },
+  "what_it_does_not_show": "어느 조건이 옳은지는 말하지 않는다. 기질과 아민은 여전히 두 회귀기의 학습 분포 밖이고, 폭이 크다는 것은 모델의 답이 조건에 민감하다는 뜻이지 그 조건에서 실제로 그 수율이 난다는 뜻이 아니다. 또한 이 격자의 조건은 4장이 채택한 ASKCOS 조건이 아니다. 조건 모델이 추천한 조건으로 수율을 물은 것은 여전히 아니다.",
+  "most_important_reading": "조건을 바꿀 때의 폭(rxn_yields 72.7 %p, DRFP 58.2 %p)이 할라이드를 바꿀 때의 폭(34.5 %p, 43.2 %p)보다 크다. 이 반응에서 수율을 좌우하는 것은 어느 할라이드를 쓰느냐보다 어느 리간드와 염기를 쓰느냐라고 두 모델이 함께 말하고 있다."
  },
  "yields.domain_scope": {
   "generated_by": "local model runs on this PC",

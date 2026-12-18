@@ -29,9 +29,13 @@
 
 `conditions.step2_adopted.alternative_in_evidence`를 쓴다. SynthEx가 낸 Pd₂(dba)₃ / BINAP / NaOtBu / 80~110 °C는 **리간드까지 같은 BINAP**이다. 금속과 염기만 겹치는 것이 아니라 촉매계가 사실상 일치한다. 서로 다른 두 방법론이 같은 촉매계에 도달했다는 점이 채택 조건의 가장 강한 근거이므로, 그렇게 쓴다.
 
+**4.4 1단계 조건 — 두 갈래** — `conditions.step1_options`를 쓴다. 1단계는 **채택 조건을 하나로 정하지 않는다.** 조건 모델끼리 금속이 갈렸기 때문이다. `cu_option`(Parrot, 구리)과 `pd_option`(ASKCOS v2, 팔라듐)을 `갈래 | 촉매 | 리간드 | 염기 | 용매 | 온도` 표로 나란히 놓고, 표 아래에 각 갈래의 근거(`supports`)와 **미결 사항**(`unresolved`)을 같은 분량으로 적는다.
+
+미결 사항을 흐리지 않는다. Cu안은 온도와 리간드가 없고, Pd안의 39.7 °C는 이 반응에 낮으며 팔라듐 전구체가 특정되지 않았다. `third_reading`의 ASKCOS v1이 금속을 아예 주지 않았다는 점도 한 문장 적는다. 세 모델이 금속에 대해 셋 다 다른 답을 냈다는 사실이 1단계가 정해지지 않았다는 가장 분명한 근거다.
+
 1단계 온도는 `extra_analysis.state_analysis`의 용매 끓는점과 대조한 결과를 적는다. 끓는점을 넘는 추천은 상압에서 쓸 수 없다고 쓴다.
 
-분량은 1,300자 안쪽. 표는 4.1의 한 개뿐이다.
+분량은 1,900자 안쪽. 표는 4.4의 두 갈래 표 한 개만. 4.1은 문장으로 쓴다.
 
 ## 이 장에 들어가는 그림
 
@@ -468,6 +472,33 @@
     "score": -4.013689041137695
    }
   ],
+  "step1_options": {
+   "why_two_branches": "1단계 C–S 교차 커플링은 조건 모델끼리 금속이 갈렸다. 어느 한쪽으로 정할 근거가 없으므로 한 벌을 고르지 않고 두 갈래를 모두 제시한다. 실험자가 둘 중 하나로 시작할 수 있게 하되, 무엇이 미결인지 함께 적는다.",
+   "cu_option": {
+    "source": "Parrot USPTO Condition enhance, step1 순위 1~3",
+    "catalyst": "Cu 또는 CuCl ([Cu], Cl[Cu])",
+    "base": "KOH 또는 K2CO3",
+    "solvent": "DMF (순위 2·3). 순위 1은 용매를 주지 않았다",
+    "temperature": "없음. Parrot은 온도를 출력하지 않는다",
+    "supports": "울만 계열 C–S 커플링에서 구리는 널리 쓰이는 금속이고, 세 순위가 모두 구리를 가리켜 모델 안에서 일관된다.",
+    "unresolved": "온도가 없어 실험자가 정해야 한다. 리간드도 주지 않았다. 구리 촉매 C–S 커플링은 보통 리간드(다이아민, 아미노산 등)를 쓴다."
+   },
+   "pd_option": {
+    "source": "ASKCOS context_recommender v2 (FP), step1 순위 1",
+    "catalyst": "[Pd] (전구체를 특정하지 않는다)",
+    "ligand": "BINAP",
+    "solvent": "톨루엔",
+    "temperature_c": 39.7,
+    "supports": "2단계에서 채택한 촉매계와 같은 Pd/BINAP이므로 두 단계를 같은 금속·리간드로 이어갈 수 있다는 이점이 있다.",
+    "unresolved": "39.7 °C는 아릴 할라이드의 C–S 교차 커플링으로는 낮다. 이 온도를 그대로 쓰지 않는다. 팔라듐 전구체도 [Pd]로만 나와 무엇을 넣을지 정해지지 않았다. 염기도 주지 않았다."
+   },
+   "third_reading": {
+    "source": "ASKCOS context_recommender v1, step1 순위 1~3",
+    "what_it_says": "금속을 전혀 주지 않는다. K2CO3 염기에 아이소프로판올·DMF·물, 78.8~105 °C다.",
+    "how_to_read": "금속 없이 티올레이트가 직접 치환하는 경로를 본 것으로 읽힌다. 1-브로모-2-요오도벤젠에는 활성화기가 없어 그대로 믿기 어렵지만, 세 모델 가운데 둘이 서로 다른 금속을, 하나가 금속 없음을 가리켰다는 사실 자체가 1단계 조건이 정해지지 않았다는 근거다."
+   },
+   "what_the_report_must_say": "1단계는 채택 조건을 하나로 정하지 않는다. Cu안과 Pd안을 나란히 적고 각각의 미결 사항을 밝힌다. 어느 쪽이 옳은지 단정하지 않는다."
+  },
   "step2_adopted": {
    "chosen": "ASKCOS context_recommender v1, step2_bromo 순위 1",
    "temperature_c": 101.5,

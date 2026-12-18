@@ -1,0 +1,99 @@
+{
+  "model": "DRFP + upstream Buchwald-Hartwig XGBoost",
+  "repository": "https://github.com/reymond-group/drfp",
+  "what_varies": "리간드 4종과 염기 3종. rxn_yields 민감도와 같은 격자다.",
+  "what_is_held_fixed": {
+    "aryl_halide": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+    "amine": "C1CNCCN1",
+    "pd": "O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F",
+    "additive": "c1ccc(-c2ccon2)cc1"
+  },
+  "substrate": "채택 경로 2단계의 브로모 중간체",
+  "baseline_reproduced": 77.24669647216797,
+  "baseline_condition": "tBuXPhos / MTBD. 보고서의 77.25 %가 이 칸이다.",
+  "note_on_differing_baselines": "두 모델의 보고서 값은 같은 조건이 아니다. rxn_yields는 P2Et, DRFP는 MTBD로 물었다. 이 격자가 둘을 같은 조건에서 비교할 수 있게 한다.",
+  "grid": [
+    {
+      "ligand": "tBuXPhos",
+      "base": "P2Et",
+      "yield_percent": 52.273250579833984,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuXPhos",
+      "base": "BTMG",
+      "yield_percent": 68.85078430175781,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuXPhos",
+      "base": "MTBD",
+      "yield_percent": 77.24669647216797,
+      "is_report_baseline": true
+    },
+    {
+      "ligand": "XPhos",
+      "base": "P2Et",
+      "yield_percent": 19.793643951416016,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "XPhos",
+      "base": "BTMG",
+      "yield_percent": 36.24355697631836,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "XPhos",
+      "base": "MTBD",
+      "yield_percent": 34.112754821777344,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuBrettPhos",
+      "base": "P2Et",
+      "yield_percent": 44.30402755737305,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuBrettPhos",
+      "base": "BTMG",
+      "yield_percent": 63.27174758911133,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuBrettPhos",
+      "base": "MTBD",
+      "yield_percent": 71.24620056152344,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "AdBrettPhos",
+      "base": "P2Et",
+      "yield_percent": 51.239219665527344,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "AdBrettPhos",
+      "base": "BTMG",
+      "yield_percent": 61.308815002441406,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "AdBrettPhos",
+      "base": "MTBD",
+      "yield_percent": 77.94232177734375,
+      "is_report_baseline": false
+    }
+  ],
+  "summary": {
+    "n": 12,
+    "min_percent": 19.793643951416016,
+    "min_at": "XPhos / P2Et",
+    "max_percent": 77.94232177734375,
+    "max_at": "AdBrettPhos / MTBD",
+    "spread_percentage_points": 58.148677825927734,
+    "report_baseline_percent": 77.24669647216797
+  },
+  "interpretation": "예측일 뿐 실험 수율이 아니다. 기질과 아민은 여전히 학습 분포 밖이다. 폭은 조건을 바꿨을 때 모델의 답이 얼마나 움직이는지를 보여줄 뿐이다."
+}

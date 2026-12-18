@@ -1,0 +1,131 @@
+{
+  "model": "rxn_yields Buchwald-Hartwig FullCV_01_split_2768 checkpoint-1730-epoch-10",
+  "repository": "https://github.com/rxn4chemistry/rxn_yields",
+  "what_varies": "리간드 4종과 염기 3종. 둘 다 Dreher & Doyle HTE 표에 실제로 들어 있는 것뿐이다.",
+  "what_is_held_fixed": {
+    "aryl_halide": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
+    "amine": "C1CNCCN1",
+    "pd": "O=S(=O)(O[Pd]1c2ccccc2-c2ccccc2N~1)C(F)(F)F",
+    "additive": "c1ccc(-c2ccon2)cc1"
+  },
+  "substrate": "채택 경로 2단계의 브로모 중간체",
+  "vocabulary_check": "모든 반응의 unk_tokens가 0이어야 어휘 안이다. 아래 표에 함께 적었다.",
+  "baseline_reproduced": 70.10168186343357,
+  "normalization": {
+    "mean": 32.70961316731369,
+    "sample_std": 27.162499161167496,
+    "derivation": "FullCV_01 Output percent, iloc[:2767]; 공개된 예측값과 같은 상수"
+  },
+  "convention": {
+    "order": "aryl_halide.amine.pd_catalyst.ligand.base.additive>>product",
+    "source": "rxn_yields/data.py generate_buchwald_hartwig_rxns"
+  },
+  "grid": [
+    {
+      "ligand": "tBuXPhos",
+      "base": "P2Et",
+      "yield_percent": 70.10168186343357,
+      "n_tokens": 225,
+      "unk_tokens": 0,
+      "is_report_baseline": true
+    },
+    {
+      "ligand": "tBuXPhos",
+      "base": "BTMG",
+      "yield_percent": 79.81321641233113,
+      "n_tokens": 207,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuXPhos",
+      "base": "MTBD",
+      "yield_percent": 90.37875665755683,
+      "n_tokens": 200,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "XPhos",
+      "base": "P2Et",
+      "yield_percent": 17.662431592829407,
+      "n_tokens": 225,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "XPhos",
+      "base": "BTMG",
+      "yield_percent": 35.27957818423172,
+      "n_tokens": 207,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "XPhos",
+      "base": "MTBD",
+      "yield_percent": 44.169658671877066,
+      "n_tokens": 200,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuBrettPhos",
+      "base": "P2Et",
+      "yield_percent": 69.02035405465118,
+      "n_tokens": 231,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuBrettPhos",
+      "base": "BTMG",
+      "yield_percent": 74.73514272185838,
+      "n_tokens": 213,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "tBuBrettPhos",
+      "base": "MTBD",
+      "yield_percent": 90.30324597921324,
+      "n_tokens": 206,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "AdBrettPhos",
+      "base": "P2Et",
+      "yield_percent": 52.56695447317345,
+      "n_tokens": 255,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "AdBrettPhos",
+      "base": "BTMG",
+      "yield_percent": 76.65767632510389,
+      "n_tokens": 237,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    },
+    {
+      "ligand": "AdBrettPhos",
+      "base": "MTBD",
+      "yield_percent": 89.31120663335213,
+      "n_tokens": 230,
+      "unk_tokens": 0,
+      "is_report_baseline": false
+    }
+  ],
+  "summary": {
+    "n": 12,
+    "min_percent": 17.662431592829407,
+    "min_at": "XPhos / P2Et",
+    "max_percent": 90.37875665755683,
+    "max_at": "tBuXPhos / MTBD",
+    "spread_percentage_points": 72.71632506472743,
+    "report_baseline_percent": 70.10168186343357
+  },
+  "interpretation": "예측일 뿐 실험 수율이 아니다. 어휘 안에서 리간드와 염기만 바꾼 결과이며, 기질과 아민은 여전히 이 회귀기의 학습 분포 밖이다. 폭은 조건을 바꿨을 때 모델의 답이 얼마나 움직이는지를 보여줄 뿐 어느 조건이 옳은지를 말하지 않는다."
+}
