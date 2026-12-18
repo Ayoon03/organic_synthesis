@@ -79,11 +79,15 @@
 
 사람이 할 일은 Solar Pro 4 에이전트에 **이 저장소 링크와 "보고서 작성해줘" 한 줄**을 주는 것뿐이다. 그 다음은 에이전트가 한다.
 
-1. `skill/solar-synthesis-report/references/evidence-bundle.json`을 읽는다 (근거가 skill에 동봉되어 있다)
-2. `references/outline.json`의 장 지시를 하나씩 읽어 **장마다 파일 하나씩** 쓴다 (아홉 장)
-3. `python scripts/assemble_report.py` — 조립하고 그림 아홉 장을 넣는다
-4. `python scripts/check_numbers.py` — 검증한다
-5. `python scripts/build_report_docx.py` — docx를 만든다
+에이전트는 명령 **하나를 반복**한다.
+
+```powershell
+python scripts\report.py
+```
+
+이 명령이 지금 할 차례인 일 한 가지만 알려 준다. 보통은 "이 장을 써서 이 파일에 저장하라"이고, 쓸 지시와 근거가 함께 출력된다. 에이전트는 그 파일 하나를 쓰고 같은 명령을 다시 돌릴 뿐이다. 아홉 장을 다 쓰면 조립·검증·docx 생성까지 스스로 끝낸다.
+
+에이전트가 경로를 정하거나, 어느 장까지 썼는지 세거나, 조립·docx 명령을 따로 돌릴 필요가 없다. 83 KB짜리 근거 파일을 열어 볼 필요도 없다.
 
 3—5단계는 **API 키도 네트워크도 필요 없다.** 표준 라이브러리와 `python-docx`뿐이다. 상세 절차는 `skill/solar-synthesis-report/SKILL.md`의 "절차 — 네가 할 일"에 있다.
 
