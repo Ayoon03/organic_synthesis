@@ -27,6 +27,13 @@ import json
 from datetime import date
 from pathlib import Path
 
+# chapter_prompt sits next to this file.  Put that directory on the path
+# explicitly: `python -I` drops the script's own directory, and without this the
+# import fails with no hint that the -I is what broke it.
+_here = Path(__file__).resolve().parent
+if str(_here) not in _sys.path:
+    _sys.path.insert(0, str(_here))
+
 import chapter_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +50,19 @@ TARGET = {
 }
 
 MISSING = "파일 없음"
+
+
+def write_lf(path, text):
+    """Write with LF endings, whatever the platform.
+
+    Path.write_text translates '\\n' to os.linesep, so on Windows the bundle came
+    out CRLF while git (core.autocrlf=true) stored it LF.  make_skill_zip.py packs
+    the working copy, so the ZIP's copy of evidence-bundle.json differed from the
+    committed one by exactly one byte per line -- which broke that script's promise
+    that an unchanged skill always yields a byte-identical ZIP.  Same content, but
+    anyone rebuilding the ZIP to check saw a diff.
+    """
+    path.write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
 
 
 def load(rel):
@@ -368,7 +388,7 @@ def main():
     }
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(bundle, ensure_ascii=False, indent=1)
-    OUT_JSON.write_text(text, encoding="utf-8")
+    write_lf(OUT_JSON, text)
 
     # The skill carries its own copy.  SKILL.md tells the model to fall back to
     # this file when the request arrives without evidence; before 2026-12-18 the
@@ -376,7 +396,7 @@ def main():
     # summary of the repository instead.  Shipping it inside the skill is what
     # makes "hand over the skill and it works" true.
     SKILL_BUNDLE.parent.mkdir(parents=True, exist_ok=True)
-    SKILL_BUNDLE.write_text(text, encoding="utf-8")
+    write_lf(SKILL_BUNDLE, text)
 
     # One paste-ready file per chapter.  The single-shot prompt this replaces
     # was 88 KB, which no console input box takes in one go.
@@ -388,7 +408,7 @@ def main():
     for chapter in outline["chapters"]:
         body = chapter_prompt.build(chapter, bundle, outline)
         path = OUT_CONSOLE / ("ch%d-%s.md" % (chapter["id"], chapter["slug"]))
-        path.write_text(body, encoding="utf-8")
+        write_lf(path, body)
         sizes.append((path.name, len(body)))
 
     digest = hashlib.sha256(text.encode("utf-8")).hexdigest()

@@ -2,8 +2,16 @@
 """Check that every number in a generated report is backed by the evidence files.
 
 Usage:
-  python -I scripts/check_numbers.py --report results/vortioxetine-report.md \
-      --evidence results/a.json results/b.json ...
+  python scripts/check_numbers.py --report results/vortioxetine-report.md \
+      --evidence results/report/evidence-bundle.json
+
+This is the invocation the README and docs/SOLAR-CONSOLE.ko.md give.  `python -I`
+also works here, because this script imports nothing from the scripts folder, but
+do not carry the -I over to the other scripts: make_evidence_bundle.py,
+solar_chapters.py and assemble_report.py all import the sibling module
+chapter_prompt, and -I drops the script's own directory from sys.path.  Those
+three add their directory back explicitly, so they survive it; a new script that
+forgets to will not.
 
 The script pulls every numeric literal out of the evidence JSON, builds the set of
 values a report may legitimately quote (the raw value plus the same value rounded

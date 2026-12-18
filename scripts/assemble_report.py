@@ -37,6 +37,22 @@ import chapter_prompt
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# Phrases that only a generated prompt carries, never an answer.  The prompt
+# folder (results/report/console) and the answer folder hold files with the same
+# names, so pointing --chapters at the wrong one assembles a "report" made of
+# instructions.  Verification catches it, but several minutes later and without
+# saying which mistake was made.
+PROMPT_MARKERS = (
+    "# 지금 쓸 장:",
+    "## 이 장의 근거 (JSON)",
+    "너는 Solar Pro 4이고, 보티옥세틴 합성 경로 보고서의",
+)
+
+
+def looks_like_prompt(text):
+    return [m for m in PROMPT_MARKERS if m in text]
+
+
 def figure_line(fig, captions):
     """An image line plus a visible caption paragraph.
 
@@ -140,17 +156,33 @@ def main():
     target = args.target or outline["target"]["name_ko"]
 
     missing = []
+    prompts = []
     parts = []
     for chapter in outline["chapters"]:
-        found = sorted(chapters_dir.glob("ch%d-*.md" % chapter["id"]))
+        found = sorted(p for p in chapters_dir.glob("ch%d-*.md" % chapter["id"])
+                       if not p.name.endswith(".prompt.md"))
         if not found:
             missing.append(chapter["heading"])
             continue
         body = found[0].read_text(encoding="utf-8")
+        markers = looks_like_prompt(body)
+        if markers:
+            prompts.append((found[0].name, markers[0]))
+            continue
         body = strip_model_images(body)
         body = normalise_heading(body, chapter["heading"])
         body = place_figures(body, chapter.get("figures") or [], captions)
         parts.append(body)
+
+    if prompts:
+        print("이 폴더에 든 것은 Solar의 답변이 아니라 프롬프트다. 조립을 멈춘다:")
+        print("  %s" % chapters_dir)
+        for name, marker in prompts:
+            print("  - %s  (프롬프트 표지: '%s')" % (name, marker))
+        print("\nresults/report/console/ 은 콘솔에 붙여 넣을 프롬프트 폴더다.")
+        print("콘솔에서 받은 답변을 따로 저장한 폴더를 --chapters 에 넘긴다.")
+        print("  예: --chapters results/report/r1-chapters")
+        return 1
 
     if missing:
         print("생성되지 않은 장이 있다. 조립을 멈춘다:")
