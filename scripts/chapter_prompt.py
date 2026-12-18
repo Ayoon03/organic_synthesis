@@ -95,6 +95,24 @@ def build(chapter, bundle, outline=None):
     others = ", ".join("%d장 %s" % (c["id"], c["heading"].split(". ", 1)[-1])
                        for c in outline["chapters"] if c["id"] != chapter["id"])
 
+    # outline.json 하나에만 적어 두면 콘솔에 붙여넣는 쪽에서는 보이지 않는다.
+    # 장별 지시가 서로 어긋나 표가 열 개로 불어난 적이 있어 장마다 다시 싣는다.
+    inv = outline.get("table_inventory") or {}
+    mine = [t for t in inv.get("tables", []) if t["where"].startswith(str(chapter["id"]))]
+    if inv:
+        if mine:
+            rows = "\n".join("- **%s** — 열은 `%s`. %s"
+                              % (t["where"], t["columns"], t["rows"]) for t in mine)
+            table_block = ("\n## 이 장의 표\n\n이 장에 들어갈 표는 아래가 전부다. "
+                           "**여기 없는 표를 만들지 않는다.** 위 지시와 이 목록이 다르면 "
+                           "이 목록을 따르고, 어긋난 자리를 보고서에 적지 않는다.\n\n%s\n"
+                           % rows)
+        else:
+            table_block = ("\n## 이 장의 표\n\n**없다.** 이 장에는 표를 만들지 않는다. "
+                           "표로 만들고 싶은 내용이 있으면 문장으로 쓴다.\n")
+    else:
+        table_block = ""
+
     return """%s
 
 # 지금 쓸 장: %s
@@ -104,7 +122,7 @@ def build(chapter, bundle, outline=None):
 ## 이 장의 지시
 
 %s
-%s%s
+%s%s%s
 ## 이 장의 근거 (JSON)
 
 ```json
@@ -113,6 +131,6 @@ def build(chapter, bundle, outline=None):
 
 위 지시에 따라 `%s`로 시작하는 Markdown을 지금 쓴다. 설명이나 머리말 없이 본문만 낸다.
 """ % (RULES, chapter["heading"], others, chapter["instruction"],
-       fig_block, must_block,
+       fig_block, must_block, table_block,
        json.dumps(evidence, ensure_ascii=False, indent=1),
        chapter["heading"])
