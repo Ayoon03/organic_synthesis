@@ -69,7 +69,7 @@
       "subject": "조건 제안",
       "aizynthfinder": "출력하지 않는다. 조건은 ASKCOS·Parrot가 맡는다",
       "synthex": "경로 1에 대해 C–N 단계 Pd₂(dba)₃/BINAP/NaOtBu/톨루엔 80~110 °C, C–S 단계 Pd(OAc)₂/Xantphos/DIPEA/1,4-다이옥세인 100 °C를 제안했다",
-      "verdict": "ASKCOS v1이 2단계 브로모 기질에 준 Pd(dba)/Xantphos/NaOtBu 한 벌과 금속·염기 선택이 겹친다. 다만 SynthEx의 다이옥세인 100 °C는 끓는점 101.1 °C 바로 아래이고, ASKCOS v1의 104.1 °C는 끓는점을 넘었다(4장 상태 판정 참조). 두 모델이 같은 용매를 골랐지만 온도에서 갈렸다"
+      "verdict": "ASKCOS v1이 2단계 브로모 기질에 준 Pd(dba)/BINAP/NaOtBu 한 벌과 리간드까지 같다. 금속·염기만이 아니라 촉매계가 사실상 일치한다. 다만 SynthEx의 다이옥세인 100 °C는 끓는점 101.1 °C 바로 아래이고, ASKCOS v1의 104.1 °C는 끓는점을 넘었다(4장 상태 판정 참조). 두 모델이 같은 용매를 골랐지만 온도에서 갈렸다"
     }
   ],
   "synthex_failures_observed": [

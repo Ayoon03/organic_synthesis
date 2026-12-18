@@ -41,6 +41,18 @@ OUTLINE = ROOT / "skill" / "solar-synthesis-report" / "references" / "outline.js
 # Values produced by an input ordering that the repository's own data.py showed to
 # be wrong (ligand.base.amine.aryl_halide.pd.additive).  They were replaced by the
 # repo ordering in vortioxetine-yield-rxnyields-bh-v2.json and must not reappear.
+# The step-2 ligand was named Xantphos in five places for two report revisions.
+# The SMILES is C44H32P2 with no oxygen: BINAP.  Xantphos (C39H32OP2) is a xanthene,
+# and it IS the right name for Parrot's iodo rank 14 and SynthEx's C-S step, so the
+# word alone is not the finding - naming it as the adopted step-2 ligand is.
+# Xantphos is the correct name in these two places, so a sentence about either is fine.
+LIGAND_OK_CONTEXT = (u"C\u2013S", u"C-S", u"SynthEx", u"\uc544\uc774\uc624\ub3c4", u"\uc694\uc624\ub3c4", u"DIPEA", u"\ub2e4\uc774\uc625\uc138\uc778")
+
+WRONG_LIGAND_NEAR = (
+    (u"Xantphos", (u"2\ub2e8\uacc4", u"ASKCOS", u"\ucc44\ud0dd", u"\ube0c\ub85c\ubaa8", u"\uc544\ubbfc\ud654"),
+     u"2\ub2e8\uacc4 \ub9ac\uac04\ub4dc\ub294 BINAP(C44H32P2)\uc774\ub2e4. Xantphos\ub294 \uc0b0\uc18c\uac00 \ub4e0 \uc794\ud150 \uace8\uaca9(C39H32OP2)\uc73c\ub85c \ub2e4\ub978 \ubb3c\uc9c8\uc774\ub2e4."),
+)
+
 RETRACTED = {
     83.43: "rxn_yields iodo, superseded input ordering (now 77.56)",
     78.85: "rxn_yields bromo, superseded input ordering (now 70.10)",
@@ -247,6 +259,25 @@ def main():
 
     text = Path(args.report).resolve().read_text(encoding="utf-8")
     findings = []
+
+    for word, near, reason in WRONG_LIGAND_NEAR:
+        # One sentence at a time.  A wide window caught SynthEx's own C-S proposal,
+        # where Xantphos is the right name, just because "2단계" sat 80 characters away.
+        for sentence in re.split(r"(?<=[.!?\n])\s*", text):
+            if word not in sentence:
+                continue
+            if any(ok in sentence for ok in LIGAND_OK_CONTEXT):
+                continue
+            if not any(n in sentence for n in near):
+                continue
+            findings.append({
+                "severity": "error",
+                "kind": "wrong_ligand_name",
+                "value": word,
+                "unit": "",
+                "reason": reason,
+                "context": " ".join(sentence.split())[:220],
+            })
 
     for m in COUNT_RE.finditer(text):
         plain = m.group(1).replace(",", "")

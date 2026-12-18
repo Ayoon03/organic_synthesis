@@ -45,7 +45,7 @@
 
 이 장에 아래 내용이 없으면 검증에서 되돌려진다.
 
-- `78`
+- `브로모`
 - `클로로`
 
 ## 이 장의 근거 (JSON)
@@ -170,7 +170,7 @@
       "evidence": [
        {
         "claim": "상위 2건이 Pd 촉매, 포스핀 리간드, NaOtBu 염기를 갖춘 한 벌이다",
-        "values": "Pd(dba) + Xantphos 또는 다이-tert-뷰틸바이페닐포스핀 + NaOtBu",
+        "values": "Pd(dba) + BINAP 또는 다이-tert-뷰틸바이페닐포스핀 + NaOtBu",
         "source": "results/vortioxetine-context-step2-bromo.json"
        }
       ]
@@ -185,7 +185,7 @@
        },
        {
         "claim": "3위는 리간드와 염기를 주지만 금속이 없다",
-        "values": "Xantphos + Cs2CO3",
+        "values": "BINAP + Cs2CO3",
         "source": "results/vortioxetine-parrot-step2-bromo.json"
        }
       ],

@@ -23,11 +23,11 @@
 
 **4.2 성립하지 않는 추천** — 이 소절을 빠뜨리지 않는다. ASKCOS v1이 1단계 상위 3건에서 촉매 칸을 비운 채 염기와 용매만 낸 점을 적고, 촉매 없이 아릴 할라이드와 싸이올을 가열해서는 C–S 결합이 생기지 않으므로 이 조건을 버렸다고 쓴다. `decisions`의 해당 지점에 걸린 근거를 인용한다. 표를 만들지 말고 문장으로 쓴다.
 
-**4.3 채택 조건** — `conditions.step2_adopted`를 그대로 쓴다. 2단계는 **ASKCOS v1의 step2_bromo 순위 1** 한 벌이다. 톨루엔, Pd(dba) 계 전구체, Xantphos 리간드, NaOtBu 염기, 101.5 °C다. 이 한 벌을 고른 까닭(`why_this_one`)을 적는다. 부흐발트–하트비히에 필요한 네 가지를 모두 갖춘 유일한 후보이고, ASKCOS v2의 같은 반응 1순위는 염기가 없고 팔라듐이 `[Pd]`로만 나와 불완전하다는 점이다.
+**4.3 채택 조건** — `conditions.step2_adopted`를 그대로 쓴다. 2단계는 **ASKCOS v1의 step2_bromo 순위 1** 한 벌이다. 톨루엔, Pd(dba) 계 전구체, **BINAP** 리간드, NaOtBu 염기, 101.5 °C다. 이 한 벌을 고른 까닭(`why_this_one`)을 적는다. 부흐발트–하트비히에 필요한 네 가지를 모두 갖춘 유일한 후보이고, ASKCOS v2의 같은 반응 1순위는 염기가 없고 팔라듐이 `[Pd]`로만 나와 불완전하다는 점이다.
 
 **온도를 보정하지 않는다.** 101.5 °C는 이 반응의 통상 범위 안이고 톨루엔 끓는점(110.6 °C)보다 낮다. 모델이 낸 온도를 그대로 쓴다. **"문헌 온도로 보정했다"고 쓰지 않는다.** 그 값은 근거에 없다.
 
-`conditions.step2_adopted.alternative_in_evidence`의 SynthEx 조건(Pd₂(dba)₃ / BINAP / NaOtBu / 80~110 °C)이 같은 방향을 가리킨다는 점을 보강 근거로 한 문장 적는다.
+`conditions.step2_adopted.alternative_in_evidence`를 쓴다. SynthEx가 낸 Pd₂(dba)₃ / BINAP / NaOtBu / 80~110 °C는 **리간드까지 같은 BINAP**이다. 금속과 염기만 겹치는 것이 아니라 촉매계가 사실상 일치한다. 서로 다른 두 방법론이 같은 촉매계에 도달했다는 점이 채택 조건의 가장 강한 근거이므로, 그렇게 쓴다.
 
 1단계 온도는 `extra_analysis.state_analysis`의 용매 끓는점과 대조한 결과를 적는다. 끓는점을 넘는 추천은 상압에서 쓸 수 없다고 쓴다.
 
@@ -473,12 +473,12 @@
    "temperature_c": 101.5,
    "solvent": "톨루엔 (Cc1ccccc1), 끓는점 110.6 C",
    "palladium_source": "Pd(dba) 계 (O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd])",
-   "ligand": "Xantphos",
+   "ligand": "BINAP (C44H32P2, 2,2'-비스(다이페닐포스피노)-1,1'-바이나프틸)",
    "base": "소듐 tert-뷰톡시드 NaOtBu (CC(C)(C)[O-].[Na+])",
    "score": 0.12245175987482071,
    "why_this_one": "부흐발트–하트비히 아민화에 필요한 네 가지(Pd 원료, 포스핀 리간드, 염기, 용매)를 모두 갖춘 한 벌이다. ASKCOS v2의 step2_bromo 순위 1은 염기가 없고 팔라듐이 [Pd]로만 나와 이 반응의 조건으로 불완전하다.",
    "temperature_needs_no_correction": "101.5 C는 부흐발트–하트비히 아민화의 통상 범위 안이고 톨루엔 끓는점 110.6 C보다 낮다. 모델이 낸 온도를 그대로 쓴다. 근거에 없는 '문헌 온도'를 끼워 넣지 않는다.",
-   "alternative_in_evidence": "SynthEx가 낸 Pd2(dba)3 / BINAP / NaOtBu / 80~110 C도 성립하는 한 벌이다. 같은 방향을 가리키므로 보강 근거로 적는다."
+   "alternative_in_evidence": "SynthEx가 낸 Pd2(dba)3 / BINAP / NaOtBu / 80~110 C는 리간드까지 같은 BINAP이다. 금속·염기만 겹치는 것이 아니라 촉매계가 사실상 일치한다. 서로 다른 두 방법론이 같은 촉매계에 도달했으므로 채택 조건의 근거가 그만큼 강하다."
   },
   "notes": [
    "2단계 채택 조건은 step2_adopted 한 곳에만 있다. 다른 모델의 순위는 비교용이다.",
@@ -983,7 +983,7 @@
       "evidence": [
        {
         "claim": "상위 2건이 Pd 촉매, 포스핀 리간드, NaOtBu 염기를 갖춘 한 벌이다",
-        "values": "Pd(dba) + Xantphos 또는 다이-tert-뷰틸바이페닐포스핀 + NaOtBu",
+        "values": "Pd(dba) + BINAP 또는 다이-tert-뷰틸바이페닐포스핀 + NaOtBu",
         "source": "results/vortioxetine-context-step2-bromo.json"
        }
       ]
@@ -998,7 +998,7 @@
        },
        {
         "claim": "3위는 리간드와 염기를 주지만 금속이 없다",
-        "values": "Xantphos + Cs2CO3",
+        "values": "BINAP + Cs2CO3",
         "source": "results/vortioxetine-parrot-step2-bromo.json"
        }
       ],

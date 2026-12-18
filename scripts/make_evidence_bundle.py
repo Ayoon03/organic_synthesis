@@ -197,7 +197,7 @@ def conditions_section():
         "temperature_c": 101.5,
         "solvent": "톨루엔 (Cc1ccccc1), 끓는점 110.6 C",
         "palladium_source": "Pd(dba) 계 (O=C(C=Cc1ccccc1)C=Cc1ccccc1.[Pd])",
-        "ligand": "Xantphos",
+        "ligand": "BINAP (C44H32P2, 2,2'-비스(다이페닐포스피노)-1,1'-바이나프틸)",
         "base": "소듐 tert-뷰톡시드 NaOtBu (CC(C)(C)[O-].[Na+])",
         "score": 0.12245175987482071,
         "why_this_one": (
@@ -208,8 +208,9 @@ def conditions_section():
             "101.5 C는 부흐발트–하트비히 아민화의 통상 범위 안이고 톨루엔 끓는점 110.6 C보다 낮다. "
             "모델이 낸 온도를 그대로 쓴다. 근거에 없는 '문헌 온도'를 끼워 넣지 않는다."),
         "alternative_in_evidence": (
-            "SynthEx가 낸 Pd2(dba)3 / BINAP / NaOtBu / 80~110 C도 성립하는 한 벌이다. "
-            "같은 방향을 가리키므로 보강 근거로 적는다."),
+            "SynthEx가 낸 Pd2(dba)3 / BINAP / NaOtBu / 80~110 C는 리간드까지 같은 BINAP이다. "
+            "금속·염기만 겹치는 것이 아니라 촉매계가 사실상 일치한다. 서로 다른 두 방법론이 같은 "
+            "촉매계에 도달했으므로 채택 조건의 근거가 그만큼 강하다."),
     }
     out["notes"] = [
         "2단계 채택 조건은 step2_adopted 한 곳에만 있다. 다른 모델의 순위는 비교용이다.",
