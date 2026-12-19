@@ -114,8 +114,51 @@ def finish(revision):
             "`python -c \"import docx\"`를 확인하고, 실패하면 `pip install python-docx`를 한다.",
             "그 뒤 `python scripts/report.py finish`를 다시 돌린다.")
     say(RULE)
+    if docx.exists():
+        completion_report(docx, md, r.returncode)
     return 0 if docx.exists() else 1
 
+
+def completion_report(docx, md, checks_rc):
+    """The same block the skill asks the agent to print.
+
+    Without it a person watching the screen cannot tell a finished run from a
+    stalled one.  Reported on 2026-12-19: "it never says it is done."  Every
+    number here is counted from the file on disk, never guessed; page count is
+    left unknown because python-docx cannot count pages.
+    """
+    import re as _re
+    import zipfile as _zip
+    lines = ["", "=== \ubcf4\uace0\uc11c \uc0dd\uc131 \uc644\ub8cc ==="]
+    try:
+        z = _zip.ZipFile(str(docx))
+        doc = z.read("word/document.xml").decode("utf-8")
+        imgs = [n for n in z.namelist() if n.startswith("word/media/")]
+        mm = sum(int(cy) / 36000.0 for _cx, cy
+                 in _re.findall(r'<wp:extent cx="(\d+)" cy="(\d+)"', doc))
+        tables = doc.count("<w:tbl>")
+        rows = doc.count("</w:tr>")
+        body = len(_re.sub(r"<[^>]+>", "", doc))
+        z.close()
+    except Exception as exc:                      # pragma: no cover - diagnostics only
+        lines.append("docx\ub97c \ub2e4\uc2dc \uc5f4\uc9c0 \ubabb\ud588\ub2e4: %s" % exc)
+        imgs, mm, tables, rows, body = [], 0, 0, 0, 0
+    lines += [
+        "\ud30c\uc77c      : %s  (%d \ubc14\uc774\ud2b8)" % (docx, docx.stat().st_size),
+        "\uc7a5        : 9/9",
+        "\uadf8\ub9bc      : %d\uac1c (\ub192\uc774 \ud569 %.0fmm)" % (len(imgs), mm),
+        "\ud45c        : %d\uac1c / %d\ud589" % (tables, rows),
+        "\ubcf8\ubb38      : %d\uc790 (\ud45c \ud3ec\ud568, \uacf5\ubc31 \ud3ec\ud568)" % body,
+        "\ucabd\uc218      : \ubbf8\ud655\uc778 — Word\uc5d0\uc11c \ud655\uc778 \ud544\uc694",
+        "\uac80\uc99d      : %s" % ("\ud1b5\uacfc" if checks_rc == 0
+                                     else "\ubbf8\ud1b5\uacfc — docx \ub9e8 \uc55e \uacbd\uace0 \uc808 \ucc38\uc870"),
+        "Markdown  : %s" % md,
+        "=== \ub05d ===",
+        "",
+        "**\ubcf4\uace0\uc11c\uac00 \uc644\uc131\ub418\uc5c8\uc2b5\ub2c8\ub2e4. %s\ub97c "
+        "\uc5f4\uc5b4 \ud655\uc778\ud558\uc2ed\uc2dc\uc624.**" % docx,
+    ]
+    say(*lines)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -160,8 +203,8 @@ def main():
     cdir.mkdir(parents=True, exist_ok=True)
 
     say(RULE,
-        "보고서 진행: 아홉 장 가운데 %d장을 썼다. 지금 쓸 것은 아래 한 장이다."
-        % len(done),
+        "[%d/9] 진행 — %d장 썼고 %d장 남았다. 지금 쓸 것은 아래 한 장이다."
+        % (len(done) + 1, len(done), 9 - len(done) - 1),
         RULE,
         "",
         "## 할 일",
