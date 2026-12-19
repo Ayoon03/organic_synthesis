@@ -7,7 +7,8 @@
     "ligand_tBuXPhos": "CC(C)C(C=C(C(C)C)C=C1C(C)C)=C1C2=C(P(C(C)(C)C)C(C)(C)C)C=CC=C2",
     "base_MTBD": "CN1CCCN2C1=NCCC2",
     "additive_3-phenylisoxazole": "C1(C2=CC=CC=C2)=NOC=C1",
-    "why": "highest mean-yield ligand/base/additive combination in the Dreher-Doyle FullCV_01 training sheet"
+    "why": "tBuXPhos는 HTE 표에서 평균 수율이 가장 높은 리간드(4종 중 1위, 40.89 %)이고 3-페닐아이소사졸은 첨가제 22종 중 2위(46.76 %)다. 그러나 염기는 그렇게 고르지 않았다. 세 성분을 묶은 칸으로 보면 264개 조합 중 5위(평균 67.14 %)다. 가장 높은 조합은 평균 72.11 %로 따로 있다. 염기로 MTBD를 썼고, MTBD는 세 염기 중 평균이 가장 높다(40.99 %).",
+    "correction_2026_12_19": "이 칸을 'HTE 표에서 평균 수율이 가장 높은 조합'이라고 적어 둔 것은 틀렸다. 표를 다시 집계해 바로잡았다. 집계는 FullCV_01 시트의 iloc[:2767] 구간이고, 성분은 정규 SMILES로 맞추었다."
   },
   "controls": [
     {

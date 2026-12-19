@@ -17,7 +17,9 @@
     "ligand": "CC(C)c1cc(C(C)C)c(-c2ccccc2P(C(C)(C)C)C(C)(C)C)c(C(C)C)c1",
     "base": "CCN=P(N=P(N(C)C)(N(C)C)N(C)C)(N(C)C)N(C)C",
     "additive": "c1ccc(-c2ccon2)cc1",
-    "amine": "C1CNCCN1"
+    "amine": "C1CNCCN1",
+    "why": "tBuXPhos는 HTE 표에서 평균 수율이 가장 높은 리간드(4종 중 1위, 40.89 %)이고 3-페닐아이소사졸은 첨가제 22종 중 2위(46.76 %)다. 그러나 염기는 그렇게 고르지 않았다. 세 성분을 묶은 칸으로 보면 264개 조합 중 128위(평균 35.30 %)다. 염기로 P2Et를 썼고, P2Et는 세 염기 중 평균이 가장 낮다(26.41 %). **이 칸은 표의 중간이지 상위가 아니다.**",
+    "differs_from_drfp": "DRFP는 같은 리간드와 첫가제에 염기만 MTBD로 다르게 물었다(순위 5위). 두 모델의 발표값은 같은 칸이 아니므로 값이 가깝다는 것을 모델 일치의 근거로 쓰지 않는다. 5.5 격자를 본다."
   },
   "predictions": [
     {

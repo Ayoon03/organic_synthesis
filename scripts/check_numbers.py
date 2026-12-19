@@ -344,7 +344,7 @@ def main():
                 (cite_t if row.get("cite_me") else off_t).setdefault(key, []).append(
                     row.get("label") or "%s %s" % (model_key, row.get("step")))
 
-    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:C|\u2103|K)\b", text):
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:C|\u2103|K)(?![A-Za-z0-9])", text):
         key = round(float(m.group(1)), 1)
         if key in off_t and key not in cite_t:
             start = max(0, m.start() - 90)
@@ -378,7 +378,7 @@ def main():
         if says1 == says2:
             continue
         wrong, said = (only1, "2단계") if says2 else (only2, "1단계")
-        for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:C|\u2103|K)\b", line):
+        for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(?:°\s*)?(?:C|\u2103|K)(?![A-Za-z0-9])", line):
             v = round(float(m.group(1)), 1)
             if v in wrong:
                 findings.append({
@@ -391,6 +391,54 @@ def main():
                                % (said, "1단계" if v in only1 else "2단계")),
                     "context": " ".join(line.split())[:150],
                 })
+
+    # Three wordings that were each wrong in a way no per-number check can see.
+    # 2026-12-19: the report argued Pd prefers the MORE negative halogen and then
+    # concluded the LESS negative one reacts first; it claimed both indicators
+    # favour iodo when the evidence says the deciding quantity was not computed;
+    # and chapter 2 offered the literature comparison as a reason for the choice
+    # while chapter 8 said no comparison was made.
+    BAD_CLAIMS = [
+        (r"\uc74c\uc218[^.\n]{0,24}\ud560\ub85c\uc820[^.\n]{0,24}\uc120\ud638",
+         "bad_electronic_premise",
+         "'Pd가 더 음수인 할로젠을 선호한다'는 서술이다. 근거에 없고 통상적 설명도 아니며, "
+         "결론(아이오도 유리)과 전제가 서로 어긋난다. 산화적 부가의 전자적 근거는 결합 해리 "
+         "에너지이고 이 보고서는 그것을 계산하지 않았다. mopac_pm6.how_to_read를 따른다."),
+        (r"\ub450 \uc9c0\ud45c[^.\n]{0,16}\ubaa8\ub450[^.\n]{0,24}\uc544\uc774\uc624\ub3c4",
+         "overstated_agreement",
+         "'두 지표 모두 아이오도가 유리'라고 적었다. 입체 지표만 아이오도를 가리키고 전자 쪽은 "
+         "답이 없다. 정해지지 않은 까닭은 지표 충돌이 아니라 판가름할 양을 재지 않아서다."),
+        (r"\ubb38\ud5cc[^.\n]{0,30}(\ub300\uc870\ud558\uc9c0 \uc54a|\ud655\uc778\ud558\uc9c0 \uc54a|\ubcf4\uace0\ub418\uc5b4 \uc788\ub294\uc9c0\ub294 \ud655\uc778)",
+         "stale_literature_disclaimer",
+         "문헌과 대조하지 않았다고 적었다. 대조했고 결과가 literature_check에 있다. 2장이 문헌 "
+         "대조를 선택 근거로 내세우므로 이 문장은 그 근거를 스스로 무효화한다. 한계로 적을 것은 "
+         "not_verified의 항목들이다."),
+    ]
+    for pat, kind, reason in BAD_CLAIMS:
+        for m in re.finditer(pat, text):
+            start = max(0, m.start() - 70)
+            findings.append({
+                "severity": "error",
+                "kind": kind,
+                "value": 0,
+                "unit": None,
+                "reason": reason,
+                "context": " ".join(text[start:m.end() + 60].split()),
+            })
+
+    # The three halide yields came from a mid-table cell, not the best one.
+    if re.search(r"\ud3c9\uade0 \uc218\uc728\uc774 \uac00\uc7a5 \ub192\uc740 (\uc870\ud569|\ub9ac\uac04\ub4dc\u00b7\uc5fc\uae30)", text):
+        findings.append({
+            "severity": "error",
+            "kind": "wrong_input_condition_basis",
+            "value": 0,
+            "unit": None,
+            "reason": ("수율 모델의 입력을 'HTE에서 평균 수율이 가장 높은 조합'이라고 적었다. "
+                       "틀렸다. 세 성분을 묶은 칸으로 보면 rxn_yields는 264개 중 128위(평균 "
+                       "35.30 %), DRFP는 5위(67.14 %)이고 최고 조합은 72.11 %다. 리간드와 "
+                       "첨가제만 평균이 높은 쪽이고 염기는 두 모델이 다르다."),
+            "context": "",
+        })
 
     # chloro yield must carry its uncertainty
     if re.search(r"43\.0\d?", text):
