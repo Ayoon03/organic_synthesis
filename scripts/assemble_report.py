@@ -71,7 +71,7 @@ def figure_line(fig, captions):
 
     The alt text is kept to '그림 N' on purpose.  Markdown image syntax has no
     escape for brackets, and one manifest caption contains
-    '1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠'; with the caption in the alt text the
+    '1-브로모-2-[(2,4-다이메틸페닐)싸이오]벤젠'; with the caption in the alt text the
     ']' ended the alt early and build_report_docx.py stopped recognising the
     line as an image, so that figure vanished from the docx without a word.
     The caption now sits under the figure where a reader can see it anyway.

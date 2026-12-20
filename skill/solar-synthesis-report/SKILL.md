@@ -292,11 +292,11 @@ https://raw.githubusercontent.com/Ayoon03/organic_synthesis/main/
 | 번호 | 장 | 경로 | 폭 | 높이 |
 |---|---|---|---|---|
 | 1 | 2장 | `results/figures/fig1-target.png` | 75mm | 55mm |
-| 6 | 3장 | `results/figures/fig6-aizynth-disconnections.png` | 94mm | 55mm |
-| 4 | 3장 | `results/figures/fig4-route-overview.png` | 94mm | 55mm |
-| 2 | 3장 | `results/figures/fig2-step1-CS-coupling.png` | 110mm | 37mm |
-| 3 | 3장 | `results/figures/fig3-step2-CN-amination.png` | 110mm | 37mm |
-| 5 | 5장 | `results/figures/fig5-halide-variants.png` | 110mm | 31mm |
+| 2 | 3장 | `results/figures/fig6-aizynth-disconnections.png` | 94mm | 55mm |
+| 3 | 3장 | `results/figures/fig4-route-overview.png` | 94mm | 55mm |
+| 4 | 3장 | `results/figures/fig2-step1-CS-coupling.png` | 110mm | 37mm |
+| 5 | 3장 | `results/figures/fig3-step2-CN-amination.png` | 110mm | 37mm |
+| 6 | 5장 | `results/figures/fig5-halide-variants.png` | 110mm | 31mm |
 | C1 | 6장 | `results/figures/cpk/cpk1-bromoiodobenzene.png` | 55mm | 55mm |
 | C2 | 6장 | `results/figures/cpk/cpk2-step2-substrate.png` | 55mm | 55mm |
 | C3 | 6장 | `results/figures/cpk/cpk3-vortioxetine-nitrogens.png` | 55mm | 55mm |
@@ -390,7 +390,7 @@ https://raw.githubusercontent.com/Ayoon03/organic_synthesis/main/scripts/check_n
 - **6.3의 HOMO/LUMO 값마다 어느 분자인지 적혀 있는지.** 분자 이름 없이 eV 값만 있으면 지어낸 것이다. 근거 `molecules`의 `name_ko`와 짝이 맞는지 본다
 - **각 장이 "이 장은 …"으로 시작하지 않는지.** 그 장이 무엇을 다루는지 설명하는 문단이 앞에 붙어 있으면 지운다. 지시에 적힌 말을 독자에게 되풀이한 것이다
 - **폐기한 수율 세 건이 본문에 없는지.** 근거 묶음 `yields.retracted_values`가 몇 건을 왜 폐기했는지 적어 두었다. **그 값 자체는 묶음에 없다.** 5장과 8장에 적은 수율을 하나씩 묶음에서 찾아보고, 묶음에 없는 값이면 지우고 폐기 사실과 이유만 남긴다
-- **9장이 9.4에서 끝나는지.** "다시 만드는 절차", "재현 방법", "실행 순서" 같은 소절이 있으면 통째로 지우고 다시 저장한다
+- **9장이 9.5에서 끝나는지.** "다시 만드는 절차", "재현 방법", "실행 순서" 같은 소절이 있으면 통째로 지우고 다시 저장한다
 - **보고서 어느 장에도 실행 명령이나 환경변수가 없는지.** `install.ps1`, `run-model.ps1`, `make_figures.py`, `report.py`, `run_report_pipeline.py`, `UPSTAGE_API_KEY`를 본문에서 찾아본다. 있으면 지운다. 저장소 주소와 고정 커밋은 9.1 표에 남긴다
 
 ## 7. 로컬에 저장소가 있을 때의 보조 경로 (선택)

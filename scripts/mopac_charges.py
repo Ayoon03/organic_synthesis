@@ -46,13 +46,13 @@ SEED = 20261215  # same seed as steric_analysis.py, so both look at one geometry
 KEYWORDS = "PM6 PRECISE CHARGE=0"
 
 MOLECULES = [
-    {"key": "bromoiodobenzene", "name_ko": "1-브로모-2-요오도벤젠",
+    {"key": "bromoiodobenzene", "name_ko": "1-브로모-2-아이오도벤젠",
      "smiles": "Brc1ccccc1I",
      "question": "1단계에서 어느 탄소-할로겐 결합이 먼저 끊어지는가"},
-    {"key": "thiol", "name_ko": "3,4-다이메틸벤젠싸이올",
+    {"key": "thiol", "name_ko": "2,4-다이메틸벤젠싸이올",
      "smiles": "Cc1ccc(S)c(C)c1",
      "question": "친핵체인 황이 얼마나 음전하를 띠는가"},
-    {"key": "step2_substrate", "name_ko": "1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+    {"key": "step2_substrate", "name_ko": "1-브로모-2-[(2,4-다이메틸페닐)싸이오]벤젠",
      "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1",
      "question": "2단계 기질의 C-Br 자리 전하"},
     {"key": "piperazine", "name_ko": "피페라진",
@@ -184,7 +184,7 @@ def key_contrasts(results):
     c_i = charge("bromoiodobenzene", "C-I")
     c_br = charge("bromoiodobenzene", "C-Br")
     if c_i is not None and c_br is not None:
-        out.append("- 1-브로모-2-요오도벤젠에서 C–I 결합의 탄소는 %+.3f, C–Br 결합의 탄소는 %+.3f이다. "
+        out.append("- 1-브로모-2-아이오도벤젠에서 C–I 결합의 탄소는 %+.3f, C–Br 결합의 탄소는 %+.3f이다. "
                    "부분 양전하는 브로민 쪽 탄소가 더 크다." % (c_i, c_br))
     n_aryl = charge("vortioxetine", "아릴 결합")
     n_h = charge("vortioxetine", "N-H")

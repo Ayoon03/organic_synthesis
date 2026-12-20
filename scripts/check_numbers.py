@@ -385,8 +385,8 @@ def check_size(text):
         if is_row and not prev:
             tables += 1
         prev = is_row
-    body = len(re.sub(r"\s", "", "\n".join(
-        l for l in text.split("\n") if not l.lstrip().startswith("|"))))
+    body = len("\n".join(
+        l for l in text.split("\n") if not l.lstrip().startswith("|")))
     if body > BODY_LIMIT:
         out.append({
             "severity": "error",

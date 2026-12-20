@@ -130,7 +130,7 @@ def site(mol, sasa, idx, label, attached_to=None):
 def analyse_halide():
     """1-bromo-2-iodobenzene: iodine versus bromine on the same ring."""
     smiles = "Brc1ccccc1I"
-    mol, method = embed(smiles, "1-브로모-2-요오도벤젠")
+    mol, method = embed(smiles, "1-브로모-2-아이오도벤젠")
     sasa = per_atom_sasa(mol)
     sites = []
     for atom in mol.GetAtoms():
@@ -186,7 +186,7 @@ def analyse_piperazine():
 def analyse_step2_substrate():
     """The step-2 aryl bromide: the C–Br sits next to a bulky thioether."""
     smiles = "Cc1ccc(Sc2ccccc2Br)c(C)c1"
-    mol, method = embed(smiles, "1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠")
+    mol, method = embed(smiles, "1-브로모-2-[(2,4-다이메틸페닐)싸이오]벤젠")
     sasa = per_atom_sasa(mol)
     sites = []
     for atom in mol.GetAtoms():
@@ -238,7 +238,7 @@ def main():
              "전자적 이유는 MOPAC 전하 계산 쪽에서 다룬다.", "",
              "측정 규약: " + payload["conventions"]["buried_volume"], "",
              "주의: " + payload["conventions"]["caveat"], "",
-             "## 1단계 — 1-브로모-2-요오도벤젠의 두 할로겐", ""]
+             "## 1단계 — 1-브로모-2-아이오도벤젠의 두 할로겐", ""]
     lines += fmt_sites(payload["step1_halide_selectivity"]["sites"])
     lines += ["", "## 2단계 기질 — 싸이오에터 옆의 C–Br", ""]
     lines += fmt_sites(payload["step2_substrate"]["sites"])

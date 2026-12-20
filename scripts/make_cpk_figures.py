@@ -202,7 +202,7 @@ def main():
                 "1-bromo-2-iodobenzene (CPK)", OUTDIR / "cpk1-bromoiodobenzene.png")
     figures.append({
         "file": p1.name, "smiles": smiles1,
-        "caption": ("그림 C1. 1-브로모-2-요오도벤젠의 CPK 공간 채움 모델. 두 할로겐을 함께 보이도록 "
+        "caption": ("그림 C1. 1-브로모-2-아이오도벤젠의 CPK 공간 채움 모델. 두 할로겐을 함께 보이도록 "
                     "두 C–X 결합의 이등분선 방향에서 본 것이다. 보라색이 요오드, 적갈색이 브로민이며, "
                     "요오드 쪽 매몰 부피가 19.5 %로 브로민의 22.3 %보다 낮아 촉매가 접근할 공간이 더 넓다."),
     })
@@ -218,7 +218,7 @@ def main():
                 "step-2 aryl bromide (CPK)", OUTDIR / "cpk2-step2-substrate.png")
     figures.append({
         "file": p2.name, "smiles": smiles2,
-        "caption": ("그림 C2. 2단계 기질 1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠의 CPK 모델. "
+        "caption": ("그림 C2. 2단계 기질 1-브로모-2-[(2,4-다이메틸페닐)싸이오]벤젠의 CPK 모델. "
                     "브로민 쪽에서 정면으로 본 것이다. 이웃한 싸이오에터 황과 그 아릴기가 브로민 옆을 "
                     "가리고 있어, 같은 C–Br이라도 1단계보다 매몰 부피가 24.9 %로 더 높다."),
     })

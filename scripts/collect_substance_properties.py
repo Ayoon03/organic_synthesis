@@ -36,13 +36,13 @@ PUGVIEW = "https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound"
 # condition models recommended for either step.
 SUBSTANCES = [
     # --- step 1 reactants and product ---
-    {"key": "bromoiodobenzene", "name_ko": "1-브로모-2-요오도벤젠",
+    {"key": "bromoiodobenzene", "name_ko": "1-브로모-2-아이오도벤젠",
      "smiles": "Brc1ccccc1I", "role": "1단계 아릴 할라이드"},
-    {"key": "dimethylbenzenethiol", "name_ko": "3,4-다이메틸벤젠싸이올",
+    {"key": "dimethylbenzenethiol", "name_ko": "2,4-다이메틸벤젠싸이올",
      "smiles": "Cc1ccc(S)c(C)c1", "role": "1단계 싸이올"},
-    {"key": "intermediate_bromo", "name_ko": "1-브로모-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+    {"key": "intermediate_bromo", "name_ko": "1-브로모-2-[(2,4-다이메틸페닐)싸이오]벤젠",
      "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1", "role": "1단계 생성물 / 2단계 기질 (브로모)"},
-    {"key": "intermediate_iodo", "name_ko": "1-요오도-2-[(3,4-다이메틸페닐)싸이오]벤젠",
+    {"key": "intermediate_iodo", "name_ko": "1-아이오도-2-[(2,4-다이메틸페닐)싸이오]벤젠",
      "smiles": "Cc1ccc(Sc2ccccc2I)c(C)c1", "role": "2단계 기질 대안 (아이오도)"},
     # --- step 2 reactant and final product ---
     {"key": "piperazine", "name_ko": "피페라진",
