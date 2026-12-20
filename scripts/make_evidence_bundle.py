@@ -727,6 +727,12 @@ def provenance_section():
             "EPI Suite": "MPBPWIN v1.44 (EPA EPI Suite 4.11)",
             "PubChem": "실측 물성 조회",
             "RDKit": "2024.03.5",
+            "BIOVIA Discovery Studio Visualizer": (
+                "2025. 3차원 구조 열람에 썼다. 보고서 그림은 GUI 화면 "
+                "캡처가 아니라 scripts/make_cpk_figures.py가 같은 구조에서 "
+                "그린 것이며, 그래야 저장소를 돌리는 것만으로 같은 그림이 "
+                "다시 나온다. 열람용 SDF는 results/figures/cpk/에 있다."
+            ),
         },
         "repository": "https://github.com/Ayoon03/organic_synthesis",
     }
