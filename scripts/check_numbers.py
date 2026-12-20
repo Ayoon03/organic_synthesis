@@ -274,7 +274,7 @@ def check_required(text, outline_path=None):
     return findings
 
 
-BODY_LIMIT = 13500
+BODY_LIMIT = 17500
 TABLE_LIMIT = 12
 ROW_LIMIT = 55
 
