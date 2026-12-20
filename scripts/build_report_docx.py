@@ -17,6 +17,9 @@ if hasattr(_sys.stdout, "reconfigure"):
 import argparse
 import json
 import re
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 from docx import Document
@@ -78,7 +81,39 @@ def is_table_separator(line):
     return bool(cells) and all(re.fullmatch(r":?-{2,}:?", c) for c in cells)
 
 
+def check_markdown_gate(md_path):
+    """Refuse every DOCX build unless check_numbers reports zero findings."""
+    from run_report_pipeline import EVIDENCE
+
+    with tempfile.TemporaryDirectory(prefix="organic-synthesis-check-") as tmp:
+        result_path = Path(tmp) / "findings.json"
+        cmd = [sys.executable, str(ROOT / "scripts" / "check_numbers.py"),
+               "--report", str(Path(md_path).resolve()), "--json-out", str(result_path),
+               "--evidence"] + [str(ROOT / item) for item in EVIDENCE]
+        result = subprocess.run(cmd, cwd=str(ROOT), stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True,
+                                encoding="utf-8", errors="replace")
+        if result.stdout:
+            print(result.stdout, end="" if result.stdout.endswith("\n") else "\n")
+        if result.returncode != 0 or not result_path.is_file():
+            print("Checker did not confirm zero findings; DOCX was not saved.")
+            return False
+        try:
+            findings = json.loads(result_path.read_text(encoding="utf-8")).get("findings")
+        except (OSError, ValueError, AttributeError) as exc:
+            print("Checker result could not be read; DOCX was not saved: %s" % exc)
+            return False
+        if findings is None or findings:
+            count = len(findings) if findings is not None else "unknown"
+            print("Checker findings: %s. DOCX was not saved." % count)
+            return False
+        print("Checker findings: 0. DOCX build may continue.")
+        return True
+
+
 def build(md_path, out_path, figdir, title):
+    if not check_markdown_gate(md_path):
+        return None
     text = Path(md_path).read_text(encoding="utf-8")
     lines = text.splitlines()
 
@@ -248,7 +283,9 @@ def main():
     ap.add_argument("--title", default=None)
     args = ap.parse_args()
     s = build(args.markdown, args.output, args.figdir, args.title)
-    raise SystemExit(0 if not s["figures_missing"] else 1)
+    if s is None:
+        return 2
+    return 0 if not s["figures_missing"] else 1
 
 
 if __name__ == "__main__":
