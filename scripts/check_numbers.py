@@ -426,9 +426,13 @@ def check_size(text):
 
 
 def main():
-    from _freshness import check_and_report
-    if not check_and_report():
-        return 1
+    try:
+        from _freshness import check_and_report
+    except ModuleNotFoundError:
+        pass  # 저장소 없이 이 파일만 받아 쓰는 경로. 사본 최신 검사만 건너뛴다.
+    else:
+        if not check_and_report():
+            return 1
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", required=True)
