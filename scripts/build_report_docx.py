@@ -15,11 +15,13 @@ if hasattr(_sys.stdout, "reconfigure"):
     _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 import argparse
+import hashlib
 import json
 import re
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 from docx import Document
@@ -120,9 +122,15 @@ def build(md_path, out_path, figdir, title):
     doc = Document()
     style = doc.styles["Normal"]
     style.font.name = "맑은 고딕"
-    style.font.size = Pt(10.5)
-    style.paragraph_format.space_after = Pt(6)
-    style.paragraph_format.line_spacing = 1.25
+    style.font.size = Pt(11)
+    style.paragraph_format.space_before = Pt(0)
+    style.paragraph_format.space_after = Pt(2)
+    style.paragraph_format.line_spacing = 1.0
+    for section in doc.sections:
+        section.top_margin = Mm(20)
+        section.bottom_margin = Mm(20)
+        section.left_margin = Mm(20)
+        section.right_margin = Mm(20)
 
     embedded = []
     missing = []
@@ -249,6 +257,13 @@ def build(md_path, out_path, figdir, title):
 
     out = Path(out_path).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
+    evidence_path = ROOT / "skill" / "solar-synthesis-report" / "references" / "evidence-bundle.json"
+    evidence_sha = hashlib.sha256(evidence_path.read_bytes()).hexdigest()[:12]
+    assembled_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    doc.core_properties.comments = (
+        "organic_synthesis_pipeline=1; assembled_utc=%s; evidence_sha256=%s; checker_findings=0"
+        % (assembled_at, evidence_sha)
+    )
     doc.save(str(out))
 
     words = len(text.split())

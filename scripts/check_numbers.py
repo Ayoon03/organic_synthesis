@@ -274,9 +274,9 @@ def check_required(text, outline_path=None):
     return findings
 
 
-BODY_LIMIT = 16000
+BODY_LIMIT = 13500
 TABLE_LIMIT = 12
-ROW_LIMIT = 70
+ROW_LIMIT = 55
 
 
 WRONG_TERMS = {

@@ -119,6 +119,10 @@ def finish(revision):
     if not docx.is_file():
         say("검사기는 통과했지만 DOCX가 생성되지 않았다.", RULE)
         return 1
+    verified = run("verify_submission.py", str(docx))
+    if verified.returncode != 0:
+        say("제출 검증에서 파이프라인 표식을 확인하지 못했다. 제출본을 복사하지 않았다.", RULE)
+        return 1
 
     import shutil
     FINAL_DOCX.parent.mkdir(parents=True, exist_ok=True)
@@ -162,6 +166,7 @@ def completion_report(docx, md, finding_count):
         "\ubcf8\ubb38      : %d\uc790 (\ud45c \ud3ec\ud568, \uacf5\ubc31 \ud3ec\ud568)" % body,
         "\ucabd\uc218      : \ubbf8\ud655\uc778 — Word\uc5d0\uc11c \ud655\uc778 \ud544\uc694",
         "\uac80\uc99d      : \uac80\uc0ac\uae30 \uc9c0\uc801 %d\uac74" % finding_count,
+        "\uc81c\ucd9c \ud655\uc778 : verify_submission.py \ud1b5\uacfc",
         "Markdown  : %s" % md,
         "=== \ub05d ===",
         "",
