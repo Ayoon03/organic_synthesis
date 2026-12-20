@@ -67,7 +67,7 @@ CL_SPREAD_MARKERS = ("12.0", "12,0", "63.9", "64", "민감도", "변동", "범�
 NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 # numbers the report states as a quantity worth checking
 CLAIM_RE = re.compile(
-    r"(-?\d+(?:\.\d+)?)\s*(%|퍼센트|K\b|°C|℃)"
+    r"(-?\d+(?:\.\d+)?)\s*(%|퍼센트|K\b|°C|℃|eV)"
 )
 # Counts the report states with a Korean counting suffix, comma grouping included.
 # "노드 1,554개" slipped past CLAIM_RE twice: the comma split the number and the
@@ -240,6 +240,59 @@ def check_required(text):
                 })
 
     return findings
+
+
+BODY_LIMIT = 11800
+TABLE_LIMIT = 9
+ROW_LIMIT = 55
+
+
+def check_size(text):
+    """Flag a report that busts the page budget.
+
+    Nothing counted these before.  The 2026-12-20 report came out at 24,111
+    characters against an 11,800 cap and 11 tables against 9 -- 27 pages, over
+    the assignment's 20 -- and every per-number check still passed.
+    """
+    out = []
+    table_lines = [l for l in text.split("\n") if l.lstrip().startswith("|")]
+    rows = [l for l in table_lines if not re.match(r"^\s*\|[\s|:-]+\|\s*$", l)]
+    tables = 0
+    prev = False
+    for line in text.split("\n"):
+        is_row = line.lstrip().startswith("|")
+        if is_row and not prev:
+            tables += 1
+        prev = is_row
+    body = len(re.sub(r"\s", "", "\n".join(
+        l for l in text.split("\n") if not l.lstrip().startswith("|"))))
+    if body > BODY_LIMIT:
+        out.append({
+            "severity": "error",
+            "kind": "over_length",
+            "value": body,
+            "reason": "\ubcf8\ubb38\uc774 \uc0c1\ud55c %d\uc790\ub97c \ub118\uc5c8\ub2e4. "
+                      "20\ucabd\uc744 \ub118\uae38 \uac83\uc774\ub2e4." % BODY_LIMIT,
+            "context": "\uc138\uc5b4\ubcf4\ub2c8 %d\uc790" % body,
+        })
+    if tables > TABLE_LIMIT:
+        out.append({
+            "severity": "error",
+            "kind": "too_many_tables",
+            "value": tables,
+            "reason": "\ud45c\uac00 \uc0c1\ud55c %d\uac1c\ub97c \ub118\uc5c8\ub2e4." % TABLE_LIMIT,
+            "context": "\uc138\uc5b4\ubcf4\ub2c8 %d\uac1c" % tables,
+        })
+    if len(rows) > ROW_LIMIT:
+        out.append({
+            "severity": "error",
+            "kind": "too_many_rows",
+            "value": len(rows),
+            "reason": "\ud45c\uc758 \uc804\uccb4 \ud589\uc774 \uc0c1\ud55c %d\ud589\uc744 "
+                      "\ub118\uc5c8\ub2e4." % ROW_LIMIT,
+            "context": "\uc138\uc5b4\ubcf4\ub2c8 %d\ud589" % len(rows),
+        })
+    return out
 
 
 def main():
@@ -478,6 +531,8 @@ def main():
             })
 
     findings.extend(check_required(text))
+
+    findings.extend(check_size(text))
 
     report = {
         "report": str(Path(args.report).resolve()),

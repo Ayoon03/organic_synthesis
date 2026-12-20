@@ -1311,7 +1311,6 @@
    }
   },
   "retracted_values": {
-   "file": "results/vortioxetine-yield-rxnyields-bh.json",
    "values": "보고서에 인용할 수 없는 값이므로 근거 묶음에 실지 않는다",
    "retracted_count": 3,
    "reason": "입력 성분 순서를 저장소의 data.py와 다르게 쓴 결과다. 세 값을 모두 폐기했다.",
