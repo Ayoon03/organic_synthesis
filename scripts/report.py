@@ -39,7 +39,8 @@ if str(_here) not in _sys.path:
 import chapter_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT_DIR = ROOT / "results" / "report"
+REPORT_DIR = ROOT / "results" / "report"      # working files, git-ignored
+FINAL_DOCX = ROOT / "report" / "final.docx"    # the one file that is submitted
 BUNDLE = REPORT_DIR / "evidence-bundle.json"
 SKILL_BUNDLE = ROOT / "skill" / "solar-synthesis-report" / "references" / "evidence-bundle.json"
 PY = _sys.executable
@@ -100,6 +101,12 @@ def finish(revision):
             "--skip-generate", "--allow-partial")
     say("", RULE)
     if docx.exists():
+        # The submitted file always lives at report/final.docx; results/report/
+        # only holds the working copies and is not committed.
+        import shutil
+        FINAL_DOCX.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(str(docx), str(FINAL_DOCX))
+        docx = FINAL_DOCX
         say("docx가 생겼다: %s" % docx,
             "Markdown 원문:   %s" % md,
             "",

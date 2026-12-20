@@ -79,7 +79,7 @@ $env:UPSTAGE_API_KEY = "<발급받은 키>"
 python scripts\run_report_pipeline.py --revision 1
 ```
 
-판별로 `results\report\vortioxetine-report-r<판번호>.md`, `.docx`, `.checks.json`, `.provenance.json`이 생긴다. 키가 없으면 전송 없이 요청 자료만 준비한다.
+판별 작업 파일(`.md`, `.docx`, `.checks.json`, `.provenance.json`)은 `results\report\`에 생기고, 이 폴더는 커밋하지 않는다. 제출물은 `report\final.docx`다. 키가 없으면 전송 없이 요청 자료만 준비한다.
 
 개별 실행:
 
