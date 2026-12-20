@@ -38,6 +38,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUTLINE = ROOT / "skill" / "solar-synthesis-report" / "references" / "outline.json"
 
+
+def find_outline(explicit, evidence_paths):
+    """Locate outline.json even when this script was fetched on its own.
+
+    The skill tells an agent without the repository to download just this file
+    from a raw URL.  ROOT is then wherever the download landed, so the default
+    path does not exist and every outline-dependent check used to crash.
+    """
+    candidates = []
+    if explicit:
+        candidates.append(Path(explicit))
+    candidates.append(OUTLINE)
+    for ev in evidence_paths:
+        here = Path(ev).resolve().parent
+        candidates += [here / "outline.json",
+                       here / "references" / "outline.json"]
+    candidates.append(Path.cwd() / "outline.json")
+    for c in candidates:
+        if c.is_file():
+            return c
+    return None
+
 # Values produced by an input ordering that the repository's own data.py showed to
 # be wrong (ligand.base.amine.aryl_halide.pd.additive).  They were replaced by the
 # repo ordering in vortioxetine-yield-rxnyields-bh-v2.json and must not reappear.
@@ -155,7 +177,7 @@ def chapter_slices(text, outline):
     return spans
 
 
-def check_required(text):
+def check_required(text, outline_path=None):
     """What the report must contain, not just what it must not.
 
     The number checks alone cannot tell a report from a repository manual: a
@@ -163,7 +185,17 @@ def check_required(text):
     what is absent — the chapters, the confirmed yields, the figures — which is
     exactly how the 2026-12-17 run went wrong.
     """
-    outline = json.loads(OUTLINE.read_text(encoding="utf-8"))
+    path = outline_path or OUTLINE
+    if not Path(path).is_file():
+        return [{
+            "severity": "error", "kind": "outline_not_found",
+            "value": None, "unit": None,
+            "reason": "outline.json\uc744 \ucc3e\uc9c0 \ubabb\ud574 \uc7a5 \uad6c\uc131 "
+                      "\uac80\uc0ac\ub97c \uac74\ub6f0\uc5c8\ub2e4. --outline\ub85c "
+                      "\uacbd\ub85c\ub97c \uc904 \uc218 \uc788\ub2e4.",
+            "context": str(path),
+        }]
+    outline = json.loads(Path(path).read_text(encoding="utf-8"))
     findings = []
     spans = chapter_slices(text, outline)
 
@@ -389,6 +421,8 @@ def main():
     ap.add_argument("--report", required=True)
     ap.add_argument("--evidence", nargs="+", required=True)
     ap.add_argument("--json-out", default=None)
+    ap.add_argument("--outline", default=None,
+                    help="outline.json\uc758 \uacbd\ub85c. \uc774 \ud30c\uc77c\ub9cc \ubc1b\uc544 \uc4f8 \ub54c \uc4f4\ub2e4.")
     args = ap.parse_args()
 
     raw_values = set()
@@ -619,7 +653,8 @@ def main():
                 "context": ref,
             })
 
-    findings.extend(check_required(text))
+    findings.extend(check_required(
+        text, find_outline(args.outline, args.evidence)))
 
     findings.extend(check_size(text))
     findings.extend(check_readability(text))
