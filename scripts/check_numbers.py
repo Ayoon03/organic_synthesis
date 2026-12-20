@@ -256,6 +256,13 @@ WRONG_TERMS = {
 }
 ENGLISH_IN_KOREAN = re.compile(
     r"(?<![A-Za-z])([a-z]{4,})(\ud55c|\ub41c\ub2e4|\ud588\ub2e4|\ub418\uc5c8\ub2e4)")
+SELF_PRAISE = (
+    "\uccb4\uacc4\uc801\uc774\ub2e4",
+    "\uc2e0\ub8b0\ub3c4\uac00 \ub192\ub2e4",
+    "\ubaa8\ubc94\uc801\uc774\ub2e4",
+    "\uc559\uc0c1\ube14\uc774\ub77c",
+    "\uc6b0\uc218\ud558\ub2e4",
+)
 SELF_ADDRESSED = (
     "\uc801\uc9c0 \uc54a\uace0 \ud310\ub2e8\ub9cc",
     "\uc790\ud3c9\ud558\uc9c0 \uc54a\ub294\ub2e4",
@@ -301,6 +308,12 @@ def check_readability(text):
         add("json_key_in_prose",
             "\uadfc\uac70 JSON\uc758 \ud45c\uc2dd\uc774 \ubb38\uc7a5\uc5d0 \uadf8\ub300\ub85c \ub4e4\uc5b4\uc654\ub2e4: '%s'" % m.group(0),
             m.group(0))
+
+    for phrase in SELF_PRAISE:
+        if phrase in text:
+            add("self_praise",
+                "\ubaa8\ub378\uc744 \uce6d\ucc2c\ud558\ub294 \ud45c\ud604\uc774 "
+                "\uc788\ub2e4: '%s'" % phrase, phrase)
 
     for phrase in SELF_ADDRESSED:
         if phrase in text:
