@@ -588,6 +588,9 @@ def main():
     # and chapter 2 offered the literature comparison as a reason for the choice
     # while chapter 8 said no comparison was made.
     BAD_CLAIMS = [
+        (r"\ub450\s*\uc9c0\ud45c\s*\ubaa8\ub450\s*\uc544\uc774\uc624\ub3c4(?:\uac00)?\s*\uc720\ub9ac",
+         "overstated_agreement",
+         "'두 지표 모두 아이오도가 유리'라는 단정은 근거가 없다. 입체 지표만 아이오도를 가리키고 전자 쪽은 판정할 계산값이 없다."),
         (r"\uc74c\uc218[^.\n]{0,24}\ud560\ub85c\uc820[^.\n]{0,24}\uc120\ud638",
          "bad_electronic_premise",
          "'Pd가 더 음수인 할로젠을 선호한다'는 서술이다. 근거에 없고 통상적 설명도 아니며, "

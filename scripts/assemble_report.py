@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Stitch the per-chapter answers into one report and put the figures in.
+"""Stitch per-chapter answers and insert evidence-backed figures and tables.
 
-Two jobs, both of which used to be the model's and should never have been.
+Assembly handles figures and tables that have fixed, sourced content. Solar
+writes the surrounding explanatory prose; the assembler does not rewrite it.
 
 Figures.  The old prompt asked Solar to write the Markdown image lines itself,
 and build_report_docx.py embedded whatever lines it found.  On 2026-12-17 Solar
@@ -81,6 +82,61 @@ def figure_line(fig, captions):
     if caption:
         return line + "\n\n*" + caption.replace("*", "") + "*"
     return line
+
+
+def evidence_grid_table(bundle):
+    """Format the numeric grid directly from the evidence bundle, in source order."""
+    rows = bundle["yields"]["condition_sensitivity"]["both_models_on_the_same_grid"]
+    if len(rows) != 12:
+        raise ValueError("condition grid must contain 12 evidence rows; found %d" % len(rows))
+    lines = [
+        "| 리간드 | 염기 | rxn_yields (%) | DRFP (%) | 차이 (%p) |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for row in rows:
+        lines.append("| %s | %s | %.2f | %.2f | %.2f |" % (
+            row["ligand"], row["base"], float(row["rxn_yields_percent"]),
+            float(row["drfp_percent"]), float(row["gap_percentage_points"])))
+    return "\n".join(lines)
+
+
+def evidence_homo_lumo_table(bundle):
+    """Format the two named molecules from evidence without rounding or derivation."""
+    wanted = [
+        "1-브로모-2-아이오도벤젠",
+        "1-브로모-2-[(2,4-다이메틸페닐)싸이오]벤젠",
+    ]
+    molecules = bundle["extra_analysis"]["mopac_pm6"]["molecules"]
+    by_name = {m.get("name_ko"): m for m in molecules}
+    missing = [name for name in wanted if name not in by_name]
+    if missing:
+        raise ValueError("MOPAC evidence lacks required molecule(s): " + ", ".join(missing))
+    lines = ["| 분자 | HOMO (eV) | LUMO (eV) |", "|---|---:|---:|"]
+    for name in wanted:
+        molecule = by_name[name]
+        if molecule.get("homo_ev") is None or molecule.get("lumo_ev") is None:
+            raise ValueError("MOPAC evidence lacks HOMO/LUMO for " + name)
+        # JSON number values are rendered directly; no rounding or gap calculation.
+        lines.append("| %s | %s | %s |" % (
+            name, str(molecule["homo_ev"]), str(molecule["lumo_ev"])))
+    return "\n".join(lines)
+
+
+def inject_evidence_table(body, subsection, table, label):
+    """Add a sourced table in an empty Solar-authored section without editing prose."""
+    lines = body.splitlines()
+    pattern = re.compile(r"^#{2,4}\s*" + re.escape(subsection) + r"(?:\s|$)")
+    hits = [i for i, line in enumerate(lines) if pattern.match(line)]
+    if len(hits) != 1:
+        raise ValueError("%s heading must occur exactly once; found %d" % (label, len(hits)))
+    start = hits[0]
+    next_heading = re.compile(r"^#{2,4}\s*(?:\d+\.\d+|\d+\.)\s+")
+    end = next((i for i in range(start + 1, len(lines)) if next_heading.match(lines[i])), len(lines))
+    if any(line.lstrip().startswith("|") for line in lines[start + 1:end]):
+        raise ValueError("%s section already contains a Solar-authored table; refusing duplicate injection" % label)
+    # The table fills a blank slot; Solar's surrounding prose is left byte-for-byte intact.
+    lines[start + 1:start + 1] = ["", table, ""]
+    return "\n".join(lines)
 
 
 def load_captions():
@@ -172,6 +228,12 @@ def main():
 
     outline = chapter_prompt.load_outline()
     captions = load_captions()
+    evidence_path = ROOT / "skill" / "solar-synthesis-report" / "references" / "evidence-bundle.json"
+    try:
+        evidence_bundle = json.loads(evidence_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print("근거표 주입에 필요한 evidence-bundle.json을 읽지 못했다: %s" % exc)
+        return 1
     chapters_dir = Path(args.chapters).resolve()
     target = args.target or outline["target"]["name_ko"]
 
@@ -194,6 +256,16 @@ def main():
         body = strip_model_images(body)
         body = normalise_heading(body, chapter["heading"])
         body = place_figures(body, chapter.get("figures") or [], captions)
+        try:
+            if chapter["id"] == 5:
+                body = inject_evidence_table(
+                    body, "5.5", evidence_grid_table(evidence_bundle), "5.5 condition grid")
+            elif chapter["id"] == 6:
+                body = inject_evidence_table(
+                    body, "6.3", evidence_homo_lumo_table(evidence_bundle), "6.3 HOMO/LUMO")
+        except (KeyError, TypeError, ValueError) as exc:
+            print("근거표 주입 실패; assembled Markdown을 저장하지 않는다: %s" % exc)
+            return 1
         parts.append(body)
 
     if prompts:

@@ -203,24 +203,22 @@ def main():
              "--evidence"] + evidence)
     verify_rc = r.returncode
 
-    # The docx is always built, findings or not.  Blocking it was worse than the
-    # problem it guarded against: the submission *is* the docx, so refusing to
-    # write one leaves nothing to read, nothing to judge and nothing to submit,
-    # and the figures -- the thing the whole redesign was for -- stay invisible.
-    # Findings instead go in a warning section at the front of the document, where
-    # they cannot be missed, and the exit code still reports them.
+    # A DOCX is a submission artifact, so the checker is a hard save gate.
+    # Never prepend findings to Solar's prose or build a document with findings.
     if verify_rc != 0:
-        findings = json.loads(checks.read_text(encoding="utf-8"))["findings"]
-        prepend_warning(md, findings, checks)
-        print("\n검증에서 지적이 %d건 나왔다. docx는 만들되 맨 앞에 경고 절을 넣는다."
-              % len(findings))
-        by_chapter = {}
-        for f in findings:
-            by_chapter.setdefault(f.get("context") or f["kind"], []).append(f["reason"])
-        for where, reasons in list(by_chapter.items())[:12]:
-            print("  [%s]" % where)
-            for reason in reasons[:3]:
-                print("     -", reason)
+        if checks.exists():
+            try:
+                findings = json.loads(checks.read_text(encoding="utf-8")).get("findings", [])
+            except (OSError, ValueError) as exc:
+                print("검사기 결과 파일을 읽지 못했다. DOCX 저장을 중단한다:", exc)
+                return 2
+            print("\n검사기 지적 %d건. DOCX를 저장하지 않는다." % len(findings))
+            for finding in findings:
+                print("  [%s] %s" % (finding.get("kind", "unknown"), finding.get("reason", "")))
+        else:
+            print("검사기가 정상 완료되지 않았거나 결과 파일이 없다. DOCX 저장을 중단한다.")
+        print("지적이 있는 장만 다시 생성한 뒤 assembled Markdown부터 다시 검사한다.")
+        return 2
 
     r = run([PY, ROOT / "scripts" / "build_report_docx.py",
              "--markdown", str(md), "--output", str(docx)])
@@ -230,7 +228,7 @@ def main():
     print("장별 원문 :", chapters_dir)
     print("Markdown  :", md)
     print("docx      :", docx)
-    print("검증 결과 :", "통과" if verify_rc == 0 else "지적 사항 있음 -> " + str(checks))
+    print("검사기 지적 : 0건")
     if verify_rc != 0:
         print("\n보고서 본문을 직접 고쳐서 해결하지 않는다. 고칠 곳은 둘 중 하나다.")
         print("  1. 한두 장만 문제라면 그 장의 지시를 outline.json에서 다듬고 그 장만 다시 생성한다:")

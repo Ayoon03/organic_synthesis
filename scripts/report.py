@@ -93,40 +93,44 @@ def written(revision, chapter):
 
 
 def finish(revision):
-    """Assemble, verify, build.  A docx comes out either way."""
+    """Assemble, verify, and copy only a checker-approved DOCX."""
     md = REPORT_DIR / ("vortioxetine-report-r%d.md" % revision)
     docx = REPORT_DIR / ("vortioxetine-report-r%d.docx" % revision)
-    say("", RULE, "조립하고 검증하고 docx를 만든다.", RULE)
+    checks = REPORT_DIR / ("vortioxetine-report-r%d.checks.json" % revision)
+    say("", RULE, "조립하고 검사한다. 지적이 있으면 DOCX 저장을 중단한다.", RULE)
     r = run("run_report_pipeline.py", "--revision", revision,
             "--skip-generate", "--allow-partial")
     say("", RULE)
-    if docx.exists():
-        # The submitted file always lives at report/final.docx; results/report/
-        # only holds the working copies and is not committed.
-        import shutil
-        FINAL_DOCX.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(str(docx), str(FINAL_DOCX))
-        docx = FINAL_DOCX
-        say("docx가 생겼다: %s" % docx,
-            "Markdown 원문:   %s" % md,
-            "",
-            "이 docx가 제출물이다. 답변에 보고서 본문을 옮겨 적지 않는다.")
-        if r.returncode != 0:
-            say("",
-                "검증에서 지적이 나와 docx 맨 앞에 경고 절이 붙었다.",
-                "그 절은 빌드 스크립트가 넣은 것이지 보고서 본문이 아니다.",
-                "지적된 장을 다시 써서 같은 파일에 덮어쓰고 이 명령을 다시 돌리면 사라진다.")
-    else:
-        say("docx가 만들어지지 않았다.",
-            "`python -c \"import docx\"`를 확인하고, 실패하면 `pip install python-docx`를 한다.",
-            "그 뒤 `python scripts/report.py finish`를 다시 돌린다.")
-    say(RULE)
-    if docx.exists():
-        completion_report(docx, md, r.returncode)
-    return 0 if docx.exists() else 1
+    if r.returncode != 0:
+        say("검증 또는 DOCX 조립이 실패했다. 제출본은 복사하지 않았다.",
+            "검사 지적이 있으면 해당 장만 다시 생성하고 finish를 다시 실행한다.", RULE)
+        return r.returncode
+    if not checks.is_file():
+        say("검사기 결과 파일이 없어 완료 처리하지 않는다.", RULE)
+        return 1
+    try:
+        findings = json.loads(checks.read_text(encoding="utf-8")).get("findings", [])
+    except (OSError, ValueError) as exc:
+        say("검사기 결과를 읽지 못해 완료 처리하지 않는다: %s" % exc, RULE)
+        return 1
+    if findings:
+        say("검사기 지적이 %d건 남아 DOCX를 제출본으로 복사하지 않았다." % len(findings), RULE)
+        return 1
+    if not docx.is_file():
+        say("검사기는 통과했지만 DOCX가 생성되지 않았다.", RULE)
+        return 1
 
+    import shutil
+    FINAL_DOCX.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(str(docx), str(FINAL_DOCX))
+    say("docx가 생겼다: %s" % FINAL_DOCX,
+        "Markdown 원문:   %s" % md,
+        "",
+        "이 docx가 제출물이다. 답변에 보고서 본문을 옮겨 적지 않는다.", RULE)
+    completion_report(FINAL_DOCX, md, len(findings))
+    return 0
 
-def completion_report(docx, md, checks_rc):
+def completion_report(docx, md, finding_count):
     """The same block the skill asks the agent to print.
 
     Without it a person watching the screen cannot tell a finished run from a
@@ -157,8 +161,7 @@ def completion_report(docx, md, checks_rc):
         "\ud45c        : %d\uac1c / %d\ud589" % (tables, rows),
         "\ubcf8\ubb38      : %d\uc790 (\ud45c \ud3ec\ud568, \uacf5\ubc31 \ud3ec\ud568)" % body,
         "\ucabd\uc218      : \ubbf8\ud655\uc778 — Word\uc5d0\uc11c \ud655\uc778 \ud544\uc694",
-        "\uac80\uc99d      : %s" % ("\ud1b5\uacfc" if checks_rc == 0
-                                     else "\ubbf8\ud1b5\uacfc — docx \ub9e8 \uc55e \uacbd\uace0 \uc808 \ucc38\uc870"),
+        "\uac80\uc99d      : \uac80\uc0ac\uae30 \uc9c0\uc801 %d\uac74" % finding_count,
         "Markdown  : %s" % md,
         "=== \ub05d ===",
         "",
