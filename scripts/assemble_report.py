@@ -205,9 +205,9 @@ def normalise_heading(body, heading):
     while lines and not lines[0].strip():
         lines.pop(0)
     if lines and re.match(r"^#{1,3}\s", lines[0]):
-        lines[0] = "## " + heading
+        lines[0] = "# " + heading
     else:
-        lines.insert(0, "## " + heading)
+        lines.insert(0, "# " + heading)
     return "\n".join(lines)
 
 
@@ -305,7 +305,7 @@ def main():
 
     out = Path(args.output).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
-    text = header + "\n" + "\n\n".join(parts) + "\n"
+    text = header.rstrip() + "\n\n" + "\n\n".join(parts) + "\n"
     out.write_text(text, encoding="utf-8")
 
     n_figs = sum(len(c.get("figures") or []) for c in outline["chapters"])
