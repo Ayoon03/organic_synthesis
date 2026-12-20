@@ -37,7 +37,7 @@ FIGURES = [
         "file": "fig2-step1-CS-coupling.png",
         "kind": "rxn",
         "smiles": "Brc1ccccc1I.Cc1ccc(S)c(C)c1>>Cc1ccc(Sc2ccccc2Br)c(C)c1",
-        "caption": "그림 2. 1단계 C–S 교차 커플링. 1-브로모-2-아이오도벤젠의 아이오도 자리가 "
+        "caption": "그림 4. 1단계 C–S 교차 커플링. 1-브로모-2-아이오도벤젠의 아이오도 자리가 "
                    "2,4-다이메틸벤젠싸이올과 선택적으로 반응해 브로모 중간체를 준다.",
         "size": (900, 300),
     },
@@ -45,7 +45,7 @@ FIGURES = [
         "file": "fig3-step2-CN-amination.png",
         "kind": "rxn",
         "smiles": "Cc1ccc(Sc2ccccc2Br)c(C)c1.C1CNCCN1>>Cc1ccc(Sc2ccccc2N2CCNCC2)c(C)c1",
-        "caption": "그림 3. 2단계 C–N 부흐발트–하트비히 아민화. 브로모 중간체와 피페라진이 결합해 "
+        "caption": "그림 5. 2단계 C–N 부흐발트–하트비히 아민화. 브로모 중간체와 피페라진이 결합해 "
                    "보티옥세틴이 된다.",
         "size": (900, 300),
     },
@@ -60,7 +60,7 @@ FIGURES = [
             TARGET,
         ],
         "legends": ["A", "B", "C", "D", "Target"],
-        "caption": "그림 4. 2단계 경로의 전체 구성 요소. "
+        "caption": "그림 3. 2단계 경로의 전체 구성 요소. "
                    "A = 1-브로모-2-아이오도벤젠(출발물질), B = 2,4-다이메틸벤젠싸이올(출발물질), "
                    "C = 브로모 싸이오에터(1단계 생성물이자 2단계 기질), D = 피페라진(출발물질), "
                    "Target = 보티옥세틴. A와 B가 1단계에서 C를 만들고, C와 D가 2단계에서 "
@@ -77,7 +77,7 @@ FIGURES = [
             "Cc1ccc(Sc2ccccc2Cl)c(C)c1",
         ],
         "legends": ["X = I", "X = Br", "X = Cl"],
-        "caption": "그림 5. 2단계 수율 예측에 사용한 세 가지 할라이드 중간체 "
+        "caption": "그림 6. 2단계 수율 예측에 사용한 세 가지 할라이드 중간체 "
                    "(왼쪽부터 아이오도, 브로모, 클로로). 세 구조의 차이는 할로젠 원자 하나뿐이다.",
         "per_row": 3,
         "size": (330, 280),
@@ -94,7 +94,7 @@ FIGURES = [
         ],
         "legends": ["route 1: X = F", "route 2: X = Br", "route 3: X = NH2",
                     "route 4: X = Cl", "route 5: X = SH"],
-        "caption": "그림 6. AiZynthFinder가 제안한 상위 경로의 아릴 파트너. 경로 1~4는 "
+        "caption": "그림 2. AiZynthFinder가 제안한 상위 경로의 아릴 파트너. 경로 1~4는 "
                    "2-할로(또는 2-아미노)페닐피페라진이 2,4-다이메틸벤젠싸이올과 만나는 분해이고, "
                    "경로 5는 싸이올과 아릴 역할이 뒤바뀐 분해다. 상위 경로는 모두 C–S 결합 하나를 "
                    "끊는 1단계 분해이며, 피페라진 고리가 이미 붙어 있는 출발물질을 전제한다.",

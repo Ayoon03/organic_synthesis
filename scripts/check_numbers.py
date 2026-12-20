@@ -247,6 +247,82 @@ TABLE_LIMIT = 9
 ROW_LIMIT = 55
 
 
+WRONG_TERMS = {
+    "\uc2f8\uc774\ud1a8": "\uc2f8\uc774\uc62c",
+    "\uc2f8\uc774\uc624\uc5d0\ud14c\ub974": "\uc2f8\uc774\uc624\uc5d0\ud130",
+    "\uc694\uc624\ub3c4": "\uc544\uc774\uc624\ub3c4",
+    "\ud53c\ud398\ub77c\uc9c4 \uace0\uae30": "\ud53c\ud398\ub77c\uc9c4 \uace0\ub9ac",
+    "\ubc14\uc774\ud398\ub2d0 \uace8\uaca9": "\ub2e4\uc774\uc544\ub9b4 \uc2f8\uc774\uc624\uc5d0\ud130",
+}
+ENGLISH_IN_KOREAN = re.compile(
+    r"(?<![A-Za-z])([a-z]{4,})(\ud55c|\ub41c\ub2e4|\ud588\ub2e4|\ub418\uc5c8\ub2e4)")
+SELF_ADDRESSED = (
+    "\uc801\uc9c0 \uc54a\uace0 \ud310\ub2e8\ub9cc",
+    "\uc790\ud3c9\ud558\uc9c0 \uc54a\ub294\ub2e4",
+    "\ub2e4\uc2dc \uc801\uc9c0 \uc54a\ub294\ub2e4",
+)
+
+
+def check_readability(text):
+    """Defects a reader sees at a glance, which no number check looks at.
+
+    The 2026-12-20 report misspelled thiol 15 times, printed a literal '###',
+    left JSON keys in mid-sentence, and opened two chapters by reciting the
+    instruction it had been given.  Every number in it checked out.
+    """
+    out = []
+    def add(kind, reason, context):
+        out.append({"severity": "error", "kind": kind, "value": None,
+                    "unit": None, "reason": reason, "context": context})
+
+    for wrong, right in WRONG_TERMS.items():
+        n = text.count(wrong)
+        if n:
+            add("wrong_term",
+                "\ud2c0\ub9b0 \uc6a9\uc5b4 '%s' %d\ud68c. '%s'\ub85c \uc4f4\ub2e4." % (wrong, n, right),
+                wrong)
+
+    for line in text.split("\n"):
+        st = line.strip()
+        if st.startswith("#"):
+            add("raw_markdown",
+                "Markdown \ud45c\uc2dd\uc774 \uae00\uc790\ub85c \ub0a8\uc558\ub2e4. "
+                "Word \uc81c\ubaa9 \ubb38\ub2e8\uc73c\ub85c \ub123\ub294\ub2e4.",
+                st[:50])
+            break
+
+    for m in {mm.group(0) for mm in ENGLISH_IN_KOREAN.finditer(text)}:
+        add("english_mixed",
+            "\uc601\uc5b4 \ub0b1\ub9d0\uc5d0 \ud55c\uae00 \uc5b4\ubbf8\ub97c \ubd99\uc600\ub2e4: '%s'" % m,
+            m)
+
+    m = re.search(r"[A-Za-z]+_[A-Za-z0-9_]*\s*=\s*(?:true|false|\d)", text)
+    if m:
+        add("json_key_in_prose",
+            "\uadfc\uac70 JSON\uc758 \ud45c\uc2dd\uc774 \ubb38\uc7a5\uc5d0 \uadf8\ub300\ub85c \ub4e4\uc5b4\uc654\ub2e4: '%s'" % m.group(0),
+            m.group(0))
+
+    for phrase in SELF_ADDRESSED:
+        if phrase in text:
+            add("instruction_voice",
+                "\uc9c0\uce68\ubb38\uc774 \ubcf8\ubb38\uc5d0 \uc12e\uc600\ub2e4: '%s'" % phrase,
+                phrase)
+
+    for line in text.split("\n"):
+        if not line.lstrip().startswith("|"):
+            continue
+        for cell in line.split("|"):
+            tok = cell.strip()
+            if len(tok) > 20 and re.match(r"^[A-Za-z0-9@\[\]()=#\\/+.-]+$", tok) \
+                    and re.search(r"c1|C1|\[", tok):
+                add("smiles_in_table",
+                    "\ud45c \uce78\uc5d0 20\uc790\uac00 \ub118\ub294 SMILES\uac00 \uc788\ub2e4. "
+                    "\uc774\ub984\uc73c\ub85c \ubc14\uafb8\uace0 \ud45c \uc544\ub798\ub85c \ub0b4\ub9b0\ub2e4.",
+                    tok[:40])
+                break
+    return out
+
+
 def check_size(text):
     """Flag a report that busts the page budget.
 
@@ -533,6 +609,7 @@ def main():
     findings.extend(check_required(text))
 
     findings.extend(check_size(text))
+    findings.extend(check_readability(text))
 
     report = {
         "report": str(Path(args.report).resolve()),
