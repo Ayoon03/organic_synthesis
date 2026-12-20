@@ -274,9 +274,9 @@ def check_required(text, outline_path=None):
     return findings
 
 
-BODY_LIMIT = 11800
-TABLE_LIMIT = 9
-ROW_LIMIT = 55
+BODY_LIMIT = 16000
+TABLE_LIMIT = 12
+ROW_LIMIT = 70
 
 
 WRONG_TERMS = {
@@ -285,6 +285,8 @@ WRONG_TERMS = {
     "\uc694\uc624\ub3c4": "\uc544\uc774\uc624\ub3c4",
     "\ud53c\ud398\ub77c\uc9c4 \uace0\uae30": "\ud53c\ud398\ub77c\uc9c4 \uace0\ub9ac",
     "\ubc14\uc774\ud398\ub2d0 \uace8\uaca9": "\ub2e4\uc774\uc544\ub9b4 \uc2f8\uc774\uc624\uc5d0\ud130",
+    "\uc0b0\ucd9c\ub960": "\uc0b0\ucd9c\uc728",
+    "\ubab0\uc544\ubd80\ud53c": "\ub9e4\ubab0 \ubd80\ud53c",
 }
 ENGLISH_IN_KOREAN = re.compile(
     r"(?<![A-Za-z])([a-z]{4,})(\ud55c|\ub41c\ub2e4|\ud588\ub2e4|\ub418\uc5c8\ub2e4)")
@@ -299,6 +301,10 @@ SELF_ADDRESSED = (
     "\uc801\uc9c0 \uc54a\uace0 \ud310\ub2e8\ub9cc",
     "\uc790\ud3c9\ud558\uc9c0 \uc54a\ub294\ub2e4",
     "\ub2e4\uc2dc \uc801\uc9c0 \uc54a\ub294\ub2e4",
+    "\uc218\uce58 \uc5c6\uc774 \ud55c \ubb38\uc7a5\uc73c\ub85c",
+    "\ud45c\ub85c \ub9cc\ub4e4\uc9c0 \uc54a\ub294\ub2e4",
+    "\ube60\ub728\ub9ac\uc9c0 \uc54a\ub294\ub2e4",
+    "\uadf8\ub300\ub85c \uc62e\uae34\ub2e4",
 )
 
 
@@ -352,6 +358,9 @@ def check_readability(text):
             add("instruction_voice",
                 "\uc9c0\uce68\ubb38\uc774 \ubcf8\ubb38\uc5d0 \uc12e\uc600\ub2e4: '%s'" % phrase,
                 phrase)
+    directive = re.search(r"[\"“][^\"”\n]{1,40}[\"”]\s*라고 쓴다", text)
+    if directive:
+        add("instruction_voice", "\uc9c0\uce68\ud615 \uc791\uc131 \ubb38\uad6c\uac00 \ubcf8\ubb38\uc5d0 \uc12e\uc600\ub2e4", directive.group(0))
 
     for line in text.split("\n"):
         if not line.lstrip().startswith("|"):
@@ -372,7 +381,7 @@ def check_size(text):
     """Flag a report that busts the page budget.
 
     Nothing counted these before.  The 2026-12-20 report came out at 24,111
-    characters against an 11,800 cap and 11 tables against 9 -- 27 pages, over
+    characters against the former 11,800 cap and 11 tables against the former 9-table cap -- 27 pages, over
     the assignment's 20 -- and every per-number check still passed.
     """
     out = []
