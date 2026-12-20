@@ -337,7 +337,7 @@ pip install python-docx
 python scripts/report.py
 ```
 
-이 명령이 "지금 몇 장을 써서 어느 파일에 저장하라"를 하나씩 알려준다. 그 파일 하나를 쓰고 같은 명령을 다시 돌린다. 아홉 번이면 끝난다. 산출물은 `results/report/vortioxetine-report-r1.docx`다. 보조 명령은 `status`, `finish`, `reset`이다.
+이 명령이 "지금 몇 장을 써서 어느 파일에 저장하라"를 하나씩 알려준다. 그 파일 하나를 쓰고 같은 명령을 다시 돌린다. 아홉 번이면 끝난다. 산출물은 `report/final.docx`다. 작업 중 생기는 장 파일과 Markdown은 `results/report/`에 남지만 제출물이 아니다. 보조 명령은 `status`, `finish`, `reset`이다.
 
 **이 경로를 쓸 수 없다고 해서 보고서를 포기하지 않는다.** 0~6절만으로 docx가 나온다.
 
