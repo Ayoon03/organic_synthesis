@@ -54,11 +54,11 @@
 
 1. 하네스를 설치하고 각 하네스에 `solar-synthesis-report-skill.zip`을 같은 방식으로 넣는다.
 2. 각 하네스에 같은 한 문장을 입력한다. "보티옥세틴의 합성 경로 보고서를 작성해 줘."
-3. 생성된 보고서를 `results/report/harness/<하네스이름>.md`로 저장한다. 손대지 않는다.
+3. 생성된 보고서를 `results/harness-runs/<하네스이름>.md`로 저장한다. 손대지 않는다.
 4. 비교표를 만든다.
 
 ```powershell
-python scripts\compare_harness_reports.py --reports results\report\harness\*.md
+python scripts\compare_harness_reports.py --reports results\harness-runs\*.md
 ```
 
 5. 표에서 갈린 항목만 골라 원인을 적는다. 원인을 확인하지 못한 차이는 "원인 미확인"으로 남긴다.

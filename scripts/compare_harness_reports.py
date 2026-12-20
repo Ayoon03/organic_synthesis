@@ -8,7 +8,7 @@ measures the differences that can be counted, so the comparison rests on counts
 rather than on an impression of which report "reads better".
 
 Usage:
-  python -I scripts/compare_harness_reports.py --reports results/report/harness/*.md
+  python -I scripts/compare_harness_reports.py --reports results/harness-runs/*.md
 
 Each report's file name (without extension) is taken as the harness name.
 Findings are reported; nothing is rewritten.  A report that scores badly is that
