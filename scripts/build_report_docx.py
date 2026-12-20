@@ -237,6 +237,10 @@ def build(md_path, out_path, figdir, title):
 
 
 def main():
+    from _freshness import check_and_report
+    if not check_and_report():
+        return 1
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--markdown", required=True)
     ap.add_argument("--output", required=True)
@@ -248,4 +252,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -115,6 +115,10 @@ def run(cmd, **kw):
 
 
 def main():
+    from _freshness import check_and_report
+    if not check_and_report():
+        return 1
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--revision", type=int, required=True,
                     help="보고서 판 번호. 매 재생성마다 1씩 올린다.")

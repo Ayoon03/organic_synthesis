@@ -156,6 +156,10 @@ def normalise_heading(body, heading):
 
 
 def main():
+    from _freshness import check_and_report
+    if not check_and_report():
+        return 1
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--chapters", required=True,
                     help="장별 Markdown이 들어 있는 폴더. 파일 이름은 ch<번호>-*.md 형식이다.")

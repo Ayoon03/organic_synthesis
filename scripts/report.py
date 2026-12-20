@@ -168,6 +168,10 @@ def completion_report(docx, md, checks_rc):
     say(*lines)
 
 def main():
+    from _freshness import check_and_report
+    if not check_and_report():
+        return 1
+
     ap = argparse.ArgumentParser()
     ap.add_argument("action", nargs="?", default="next",
                     choices=["next", "finish", "reset", "status"])
