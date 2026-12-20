@@ -15,7 +15,7 @@ https://raw.githubusercontent.com/Ayoon03/organic_synthesis/main/skill/solar-syn
 - **산출물은 `report/final.docx` 파일이다.** 답변창에 쓴 글은 제출물이 아니다.
 - **저장소를 설명하지 않는다.** 구성, 목적, 사용 모델 목록, 커밋 수, 폴더 구조를 정리하는 것은 보고서가 아니다.
 - **`README.md`와 `docs/`는 근거가 아니다.** 수치는 `skill/solar-synthesis-report/references/evidence-bundle.json`에서 읽는다.
-- clone이나 명령 실행이 안 되는 환경이어도 포기하지 않는다. 지침 0절이 raw 주소로 읽는 길을 적어 두었다.
+- 근거 파일을 읽을 수 없는 경우에는 지침 0절의 raw 주소를 사용한다. 파일을 만들 수 없는 환경은 반복 시도하지 말고 지침 0절의 대체 출력 경로 B를 따른다.
 - 보고서 본문은 **Solar Pro 4**가 쓴다. 다른 모델이면 최종 보고서를 대신 쓰지 말고 근거와 지침을 Solar Pro 4에 넘긴다.
 
 ## 로컬에 저장소가 있다면
