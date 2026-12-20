@@ -65,6 +65,8 @@ opencode 1차 환경에는 셸도 파일 쓰기 도구도 없었다. 그 상태�
 
 ## opencode(기준선) ↔ pi
 
+pi 산출물 원본: [`results/harness-runs/pi/report_pi.docx`](../results/harness-runs/pi/report_pi.docx)
+
 | 항목 | opencode | pi |
 |---|---|---|
 | 산출 형태 | DOCX | DOCX |
